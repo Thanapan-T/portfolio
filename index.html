@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thanapan Tiratatri</title>
+<meta name="description" content="Thanapan Tiratatri — multidisciplinary designer: interactive installation, live visuals and illustration.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,300..700;1,100..125,300..700&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- Sticky nav (difference blend) -->
+<nav class="site-nav" aria-label="Main">
+  <div class="left"><a class="name" href="index.html">Thanapan Tiratatri</a><span class="menu"><a href="works.html">Works</a><span class="sep">/</span><a href="about.html">About</a></span></div>
+  <div class="right"><span class="role">Multidisciplinary Designer</span><span class="menu"><a href="works.html">Works</a><span class="sep">/</span><a href="about.html">About</a></span></div>
+</nav>
+<nav class="site-nav-bottom" aria-label="Links">
+  <a href="https://www.instagram.com/im_mbeems/" target="_blank" rel="noopener">Instagram</a>
+  <a href="mailto:thanapan.tiratatri@gmail.com">Contact</a>
+  <a href="about.html">About</a>
+</nav>
+
+<!-- =====================================================================
+     HEADER — nav (Roman-numeral chapters) + index
+====================================================================== -->
+<header class="page" id="top">
+  <!-- Landing: four equal bands — intro/name | I Exhibition | II Live Visuals | III Illustration.
+       Each band holds its chapter on top and its works list below (two sub-columns). -->
+  <div class="landing">
+    <div class="sel-intro">
+      <h2 class="brace">Selected Works</h2>
+      <p>Choose a category,<br>or <button type="button" class="pick-all" data-pick="all">view all</button></p>
+    </div>
+    <div class="band-head b1"><h2><button type="button" class="pick" data-pick="exhibition"><span class="roman">I</span><br><span class="brace">Exhibition</span></button></h2></div>
+    <div class="band-head b2"><h2><button type="button" class="pick" data-pick="live"><span class="roman">II</span><br><span class="brace">Live Visuals<br>&amp; Stage</span></button></h2></div>
+    <div class="band-head b3"><h2><button type="button" class="pick" data-pick="illustration"><span class="roman">III</span><br><span class="brace">Digital Design</span></button></h2></div>
+
+    <!-- NOTE: years for Early Ripe and all Illustration works are DUMMY placeholders -->
+    <!-- Showreel boxes: one per category, cycling through its visuals behind the heading + list -->
+    <div class="reel b1" data-pick="exhibition" aria-hidden="true">
+      <video muted loop playsinline preload="none" poster="media/01/v1.jpg" data-src="media/01/v1.mp4"></video>
+      <img src="media/02/04.jpg" alt="" loading="lazy">
+      <video muted loop playsinline preload="none" poster="media/03/v1.jpg" data-src="media/03/v1.mp4"></video>
+      <img src="media/07/01.jpg" alt="" loading="lazy">
+      <img src="media/01/02.jpg" alt="" loading="lazy">
+    </div>
+    <div class="reel b2" data-pick="live" aria-hidden="true">
+      <video muted loop playsinline preload="none" poster="media/15/v1.jpg" data-src="media/15/v1.mp4"></video>
+      <video muted loop playsinline preload="none" poster="media/04/v4.jpg" data-src="media/04/v4.mp4"></video>
+      <img src="media/06/09.jpg" alt="" loading="lazy">
+      <video muted loop playsinline preload="none" poster="media/04/v1.jpg" data-src="media/04/v1.mp4"></video>
+      <img src="media/05/04.jpg" alt="" loading="lazy">
+      <img src="media/06/04.jpg" alt="" loading="lazy">
+    </div>
+    <div class="reel b3" data-pick="illustration" aria-hidden="true">
+      <img src="media/13/02.jpg" alt="" loading="lazy">
+      <img src="media/10/07.jpg" alt="" loading="lazy">
+      <img src="media/09/01.jpg" alt="" loading="lazy">
+      <img src="media/12/01.jpg" alt="" loading="lazy">
+      <img src="media/14/02.jpg" alt="" loading="lazy">
+      <img src="media/11/03.jpg" alt="" loading="lazy">
+    </div>
+
+    <div class="nav-gap"></div>
+
+    <div class="who">
+      <h2>Thanapan Tiratatri</h2><br>
+      <a href="about.html">About</a><br>
+      <span class="who-icons"><a href="mailto:thanapan.tiratatri@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="1"/><path d="M1.8 3.6 8 8.6l6.2-5"/></svg></a><a href="https://www.instagram.com/im_mbeems/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3.5"/><circle cx="8" cy="8" r="3"/><circle cx="11.9" cy="4.1" r=".6" class="dot"/></svg></a></span>
+    </div>
+
+    <!-- I Exhibition -->
+    <div class="band b1">
+      <div>
+          <div class="entry" data-cat="exhibition"><h2>1</h2><a href="#project-7">Past Forward</a><br><span class="meta">2023</span></div>
+          <div class="entry" data-cat="exhibition"><h2>2</h2><a href="#project-3">Early Ripe,<br>Early Rotten</a><br><span class="meta">2024</span></div>
+      </div>
+      <div>
+          <div class="entry" data-cat="exhibition"><h2>3</h2><a href="#project-1">Dripping Water<br>Wears Away<br>the Stone</a><br><span class="meta">2025</span></div>
+          <div class="entry" data-cat="exhibition"><h2>4</h2><a href="#project-2">Up on<br>the River</a><br><span class="meta">2026</span></div>
+      </div>
+    </div>
+    <!-- II Live Visuals & Stage -->
+    <div class="band b2">
+      <div>
+          <div class="entry" data-cat="live"><h2>1</h2><a href="#project-15">Chaxxi</a><br><span class="meta">2025</span></div>
+          <div class="entry" data-cat="live"><h2>2</h2><a href="#project-5">Freshmen<br>Night</a><br><span class="meta">2026</span></div>
+      </div>
+      <div>
+          <div class="entry" data-cat="live"><h2>3</h2><a href="#project-4">RamaDub</a><br><span class="meta">Ongoing</span></div>
+          <div class="entry" data-cat="live"><h2>4</h2><a href="#project-6">Diage</a><br><span class="meta">Ongoing</span></div>
+      </div>
+    </div>
+    <!-- III Illustration -->
+    <div class="band b3">
+      <div>
+          <div class="entry" data-cat="illustration"><h2>1</h2><a href="#project-9">Grace of<br>Hunter</a><br><span class="meta">2022</span></div>
+          <div class="entry" data-cat="illustration"><h2>2</h2><a href="#project-10">Untie</a><br><span class="meta">2023</span></div>
+          <div class="entry" data-cat="illustration"><h2>3</h2><a href="#project-11">RibbonGaze<br>— Illust Fusion</a><br><span class="meta">2024</span></div>
+      </div>
+      <div>
+          <div class="entry" data-cat="illustration"><h2>4</h2><a href="#project-13">Lilith the<br>Curator</a><br><span class="meta">2025</span></div>
+          <div class="entry" data-cat="illustration"><h2>5</h2><a href="#project-14">Sink</a><br><span class="meta">2026</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- =====================================================================
+     WORKS — description + one card each.
+     Card layouts: .card.one (1 big photo) / .card.two / .card.three
+     Full galleries live in work/0N.html
+====================================================================== -->
+<main>
+
+<!-- 7 — Past Forward · one big photo
+     TODO: no description file was provided — replace the text below. -->
+<section class="page project" id="project-7" data-cat="exhibition">
+  <hr>
+  <div class="cols-12">
+    <div class="span-2">
+      <h2>Past Forward</h2>
+      <h2 class="th">เก่าไม่ไป ใหม่ไม่หนี</h2><br>
+    </div>
+    <div class="span-2 info">
+      Exhibition design<br>
+      Spatial installation<br>
+      Dragon Town<br><br>
+      <p class="lede">An exhibition pavilion where the old does not leave and the new does not run away.</p>
+      <p>A scaffold-and-bamboo structure draped in fabric, holding panels and a hands-on activity table, designed as a meeting place for past and present.</p>
+      I · 01
+    </div>
+    <div class="span-8">
+      <div class="card one">
+        <figure><a class="thumb" href="work/07.html"><img src="media/07/01.jpg" alt="Scaffold and bamboo pavilion at night" loading="lazy" style="--r:16/9"></a><figcaption class="caption">Pavilion</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 — อย่าชิงสุกก่อนห่าม · three thumbnails
+     TODO: no description file was provided — replace the text below. -->
+<section class="page project" id="project-3" data-cat="exhibition" data-featured>
+  <hr>
+  <div class="cols-12">
+    <div class="span-2">
+      <h2>Early Ripe, Early Rotten</h2>
+      <h2 class="th">อย่าชิงสุกก่อนห่าม</h2><br>
+    </div>
+    <div class="span-2 info">
+      Light installation<br>
+      Interactive lanterns<br>
+      Outdoor, night<br><br>
+      <p class="lede">A garden of glowing lanterns based on the Thai idiom “อย่าชิงสุกก่อนห่าม” — don’t pick the fruit before it is ripe.</p>
+      <p>Translucent forms on slender stands shift through colour as people gather around them, inviting patience over haste.</p>
+      I · 02
+    </div>
+    <div class="span-8">
+      <div class="card three">
+        <figure><a class="thumb" href="work/03.html"><img src="media/03/06.jpg" alt="Lanterns in many colours" loading="lazy" style="--r:1/1;object-position:38% 50%"></a><figcaption class="caption">1<br>Colour states</figcaption></figure>
+        <figure><a class="thumb" href="work/03.html"><video data-autoplay muted loop playsinline preload="none" poster="media/03/v1.jpg" src="media/03/v1.mp4"></video></a><figcaption class="caption">2<br>Night — video</figcaption></figure>
+        <figure><a class="thumb" href="work/03.html"><img src="media/03/01.jpg" alt="Single translucent lantern lit from below" loading="lazy"></a><figcaption class="caption">3<br>Lantern</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 1 — Dripping Water Wears Away the Stone · two thumbnails -->
+<section class="page project" id="project-1" data-cat="exhibition" data-featured>
+  <hr>
+  <div class="cols-12">
+    <div class="span-2">
+      <h2>Dripping Water Wears Away the Stone</h2>
+      <h2 class="th">น้ำหยดลงหิน</h2><br>
+    </div>
+    <div class="span-2 info">
+      Interactive installation<br>
+      Media sculpture<br>
+      Contemporary Creative Process, 2025<br><br>
+      <p class="lede">An interactive media installation exploring impermanence, human effort and natural erosion, based on the Thai idiom “น้ำหยดลงหินทุกวัน หินมันยังกร่อน”.</p>
+      <p>A constant stream of water droplets strikes an electronic sensor, driving real-time visuals that shift continuously and mirror gradual decay. Spectators can intervene to stop the flow and shield the sculpture from erosion — but the system always resumes its cycle.</p>
+      I · 03
+    </div>
+    <div class="span-8">
+      <div class="card two">
+        <figure><a class="thumb" href="work/01.html"><img src="media/01/02.jpg" alt="A hand reaching toward the stone" loading="lazy" style="--r:1/1;object-position:50% 35%"></a><figcaption class="caption">1<br>Intervention</figcaption></figure>
+        <figure><a class="thumb" href="work/01.html"><video data-autoplay muted loop playsinline preload="none" poster="media/01/v1.jpg" src="media/01/v1.mp4"></video></a><figcaption class="caption">2<br>Installation — video</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 — Up on the River · one big photo -->
+<section class="page project" id="project-2" data-cat="exhibition" data-featured>
+  <hr>
+  <div class="cols-12">
+    <div class="span-2"><h2>Up on the River</h2><br></div>
+    <div class="span-2 info">
+      Light installation<br>
+      Materials &amp; diorama<br>
+      Display Design, 2026<br><br>
+      <p class="lede">A diorama and light-driven materials installation inspired by the shifting landscape and ecological narrative of the Rio Tinto.</p>
+      <p>The work traces water moving from murky translucency to luminous purity — a symbol of “stop and change”, reminding us that purity is only achieved through deliberate effort and creative reimagination.</p>
+      I · 04
+    </div>
+    <div class="span-8">
+      <div class="card one">
+        <figure><a class="thumb" href="work/02.html"><img src="media/02/04.jpg" alt="Up on the River suspended and lit against black" loading="lazy" style="--r:16/9"></a><figcaption class="caption">Up on the River</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 — Chaxxi — Audio-Reactive Poster · Live Visuals
+     TODO: description written from the video — replace with your own words. -->
+<section class="page project" id="project-15" data-cat="live">
+  <hr>
+  <div class="cols-12">
+    <div class="span-2"><h2>Chaxxi — Audio-Reactive Poster</h2><br></div>
+    <div class="span-2 info">
+      Audio-reactive poster<br>Unofficial<br><br>
+      <p class="lede">An unofficial audio-reactive tour poster for Creepy Nuts’ 2026 Asia Tour.</p>
+      II · 01
+    </div>
+    <div class="span-8">
+      <div class="card three">
+        <figure><a class="thumb" href="work/15.html"><video data-autoplay muted loop playsinline preload="none" poster="media/15/v1.jpg" src="media/15/v1.mp4"></video></a><figcaption class="caption">1<br>Audio-reactive poster</figcaption></figure>
+        <figure><a class="thumb" href="work/15.html"><img src="media/15/02.jpg" alt="Neon heart frame" loading="lazy" style="--r:1/1"></a><figcaption class="caption">2<br>Detail</figcaption></figure>
+        <figure><a class="thumb" href="work/15.html"><img src="media/15/01.jpg" alt="Speaker-wall background frame" loading="lazy"></a><figcaption class="caption">3<br>Background</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 — Freshmen Night · tall photo left, both videos stacked right -->
+<section class="page project" id="project-5" data-cat="live" data-featured>
+  <hr>
+  <div class="cols-12">
+    <div class="span-2"><h2>Freshmen Night</h2><br></div>
+    <div class="span-2 info">
+      Key visual &amp; stage visuals<br>
+      Freshmen Night, 2026<br><br>
+      <div class="parts"><span class="parts-head">Two works, one event</span><br>
+        <span class="part-key">A</span>Event key visual<br>
+        <span class="part-key">B</span>Stage visuals for Violette Wautier
+      </div>
+      <p class="lede">Two pieces for the Freshmen Night 2026 concert: the key visual for the whole event, and the LED stage visuals for Violette Wautier’s set.</p>
+      II · 02
+    </div>
+    <div class="span-8">
+      <div class="card mosaic">
+        <figure class="tall"><a class="thumb" href="work/05.html"><img src="media/05/04.jpg" alt="Violette Wautier in front of the petal visuals" loading="lazy" style="--r:4/5;object-position:62% 50%"></a><figcaption class="caption"><span class="part-key">B</span><br>Violette Wautier — live</figcaption></figure>
+        <figure><a class="thumb" href="work/05.html"><video data-autoplay muted loop playsinline preload="none" poster="media/05/v1.jpg" src="media/05/v1.mp4"></video></a><figcaption class="caption"><span class="part-key">A</span><br>Event key visual</figcaption></figure>
+        <figure><a class="thumb" href="work/05.html"><video data-autoplay muted loop playsinline preload="none" poster="media/05/v2.jpg" src="media/05/v2.mp4"></video></a><figcaption class="caption"><span class="part-key">B</span><br>Violette Wautier — Give up, give in</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 — RamaDub · two thumbnails
+     TODO: no description file was provided — replace the text below. -->
+<section class="page project" id="project-4" data-cat="live">
+  <hr>
+  <div class="cols-12">
+    <div class="span-2"><h2>RamaDub</h2><br></div>
+    <div class="span-2 info">
+      Live visuals<br>
+      Audio-visual performance<br>
+      TouchDesigner<br><br>
+      <p class="lede">Real-time projected visuals for a live dub performance.</p>
+      <p>Mandala-like geometry, scanned forms and generative motion built in TouchDesigner and performed live alongside the music.</p>
+      II · 03
+    </div>
+    <div class="span-8">
+      <div class="card two">
+        <figure><a class="thumb" href="work/04.html"><img src="media/04/04.jpg" alt="Performer at the desk under projection" loading="lazy" style="--r:4/5;object-position:50% 40%"></a><figcaption class="caption">1<br>Live</figcaption></figure>
+        <figure><a class="thumb" href="work/04.html"><video data-autoplay muted loop playsinline preload="none" poster="media/04/v4.jpg" src="media/04/v4.mp4"></video></a><figcaption class="caption">2<br>Live visual — video</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 — Diage · three thumbnails
+     TODO: no description file was provided — replace the text below. -->
+<section class="page project" id="project-6" data-cat="live" data-featured>
+  <hr>
+  <div class="cols-12">
+    <div class="span-2"><h2>Diage</h2><br></div>
+    <div class="span-2 info">
+      Club visuals<br>
+      LED wall content<br><br>
+      <div class="parts"><span class="parts-head">Two artists, one event</span><br>
+        <span class="part-key">A</span>Visuals for Yorsab<br>
+        <span class="part-key">B</span>Visuals for NVST
+      </div>
+      <p class="lede">Visuals for Diage club nights, wrapping the DJ booth and LED wall.</p>
+      <p>Colourful bubble fields and neon line-work for Yorsab; monochrome circuitry and network textures for NVST.</p>
+      II · 04
+    </div>
+    <div class="span-8">
+      <div class="card three">
+        <!-- Row 1 — A: Yorsab -->
+        <figure><a class="thumb" href="work/06.html"><img src="media/06/04.jpg" alt="DJ booth with blue bubble visuals" loading="lazy" style="--r:6/5;object-position:50% 72%"></a><figcaption class="caption"><span class="part-key">A</span><br>Yorsab</figcaption></figure>
+        <figure><a class="thumb" href="work/06.html"><img src="media/06/03.jpg" alt="Red bubble field around the booth" loading="lazy"></a><figcaption class="caption"><span class="part-key">A</span><br>Yorsab</figcaption></figure>
+        <figure><a class="thumb" href="work/06.html"><img src="media/06/05.jpg" alt="DJ booth with colourful bubble visuals" loading="lazy" style="--r:6/5;object-position:50% 72%"></a><figcaption class="caption"><span class="part-key">A</span><br>Yorsab</figcaption></figure>
+        <!-- Row 2 — B: NVST -->
+        <figure><a class="thumb" href="work/06.html"><img src="media/06/09.jpg" alt="NVST at the Diage booth in orange light" loading="lazy" style="--r:6/5;object-position:50% 62%"></a><figcaption class="caption"><span class="part-key">B</span><br>NVST</figcaption></figure>
+        <figure><a class="thumb" href="work/06.html"><img src="media/06/06.jpg" alt="Monochrome circuit visuals with Diage logo" loading="lazy"></a><figcaption class="caption"><span class="part-key">B</span><br>NVST</figcaption></figure>
+        <figure><a class="thumb" href="work/06.html"><img src="media/06/08.jpg" alt="Network texture visuals above the crowd" loading="lazy"></a><figcaption class="caption"><span class="part-key">B</span><br>NVST</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 — Grace of Hunter · Illustration
+     TODO: description written from the images — replace with your own words. -->
+<section class="page project" id="project-9" data-cat="illustration">
+  <hr>
+  <div class="cols-12">
+    <div class="span-2"><h2>Grace of Hunter</h2><br></div>
+    <div class="span-2 info">
+      Digital sculpture<br>3D modelling &amp; rendering<br><br>
+      <p class="lede">A digital sculpture of a huntress caught mid-motion, wrapped in flowing ribbons, fabric and feathers.</p>
+      III · 01
+    </div>
+    <div class="span-8">
+      <div class="card three">
+        <figure><a class="thumb" href="work/09.html"><img src="media/09/01.jpg" alt="Grace of Hunter, front view" loading="lazy"></a><figcaption class="caption">1<br>Main view</figcaption></figure>
+        <figure><a class="thumb" href="work/09.html"><img src="media/09/03.jpg" alt="Side view of the full figure" loading="lazy" style="--r:1/1;object-position:50% 40%"></a><figcaption class="caption">2<br>Side view</figcaption></figure>
+        <figure><a class="thumb" href="work/09.html"><img src="media/09/04.jpg" alt="Close-up of the face" loading="lazy"></a><figcaption class="caption">3<br>Detail</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 — Untie · Illustration
+     TODO: description written from the images — replace with your own words. -->
+<section class="page project" id="project-10" data-cat="illustration">
+  <hr>
+  <div class="cols-12">
+    <div class="span-2"><h2>Untie</h2><br></div>
+    <div class="span-2 info">
+      Postcard series<br>Digital painting<br><br>
+      <p class="lede">A series of illustrated postcards built around ribbons, wings and hearts coming undone.</p>
+      III · 02
+    </div>
+    <div class="span-8">
+      <div class="card two">
+        <figure><a class="thumb" href="work/10.html"><img src="media/10/07.jpg" alt="Pink-haired figure tying a red thread" loading="lazy"></a><figcaption class="caption">1<br>Untie</figcaption></figure>
+        <figure><a class="thumb" href="work/10.html"><img src="media/10/06.jpg" alt="Figure in pink light with dark wings" loading="lazy" style="--r:1/1;object-position:40% 50%"></a><figcaption class="caption">2<br>Untie</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 — RibbonGaze — Illust Fusion EXPO · Illustration
+     TODO: description written from the images — replace with your own words. -->
+<section class="page project" id="project-11" data-cat="illustration">
+  <hr>
+  <div class="cols-12">
+    <div class="span-2"><h2>RibbonGaze — Illust Fusion EXPO</h2><br></div>
+    <div class="span-2 info">
+      Artist booth<br>Illust Fusion EXPO<br><br>
+      <p class="lede">RibbonGaze, an artist booth at Illust Fusion EXPO.</p>
+      III · 03
+    </div>
+    <div class="span-8">
+      <div class="card three">
+        <figure><a class="thumb" href="work/11.html"><img src="media/11/03.jpg" alt="Prints on wooden stands" loading="lazy"></a><figcaption class="caption">1<br>Prints</figcaption></figure>
+        <figure><a class="thumb" href="work/11.html"><img src="media/11/05.jpg" alt="Keychains hanging over prints" loading="lazy"></a><figcaption class="caption">2<br>Keychains</figcaption></figure>
+        <figure><a class="thumb" href="work/11.html"><img src="media/11/07.jpg" alt="Keychain with greenery" loading="lazy" style="--r:1/1"></a><figcaption class="caption">3<br>Detail</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 — Lilith the Curator · Illustration
+     TODO: description written from the images — replace with your own words. -->
+<section class="page project" id="project-13" data-cat="illustration">
+  <hr>
+  <div class="cols-12">
+    <div class="span-2"><h2>Lilith the Curator</h2><br></div>
+    <div class="span-2 info">
+      Digital sculpture<br>From sketch to 3D<br><br>
+      <p class="lede">Lilith, a sorceress–paladin seated on her throne, sculpted in 3D from an original character sketch.</p>
+      III · 04
+    </div>
+    <div class="span-8">
+      <div class="card three">
+        <figure><a class="thumb" href="work/13.html"><img src="media/13/02.jpg" alt="Lilith the Curator, close-up render" loading="lazy" style="--r:1/1;object-position:55% 45%"></a><figcaption class="caption">1<br>Render</figcaption></figure>
+        <figure><a class="thumb" href="work/13.html"><video data-autoplay muted loop playsinline preload="none" poster="media/13/v1.jpg" src="media/13/v1.mp4"></video></a><figcaption class="caption">2<br>Turntable</figcaption></figure>
+        <figure><a class="thumb" href="work/13.html"><img src="media/13/01.jpg" alt="Original character sketch of Lilith" loading="lazy"></a><figcaption class="caption">3<br>Original sketch</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 — Sink · Illustration
+     TODO: description written from the images — replace with your own words. -->
+<section class="page project" id="project-14" data-cat="illustration">
+  <hr>
+  <div class="cols-12">
+    <div class="span-2"><h2>Sink</h2><br></div>
+    <div class="span-2 info">
+      3D-printed sculpture<br>Mixed media<br><br>
+      <p class="lede">A 3D-printed figure rising from a pile of sinking objects, marked with red paper and pins.</p>
+      III · 05
+    </div>
+    <div class="span-8">
+      <div class="card three">
+        <figure><a class="thumb" href="work/14.html"><img src="media/14/02.jpg" alt="Sink on its plinth by the window" loading="lazy"></a><figcaption class="caption">1<br>Sculpture</figcaption></figure>
+        <figure><a class="thumb" href="work/14.html"><img src="media/14/07.jpg" alt="Close-up of the face" loading="lazy" style="--r:1/1;object-position:50% 35%"></a><figcaption class="caption">2<br>Detail</figcaption></figure>
+        <figure><a class="thumb" href="work/14.html"><img src="media/14/04.jpg" alt="Printed objects and red pin" loading="lazy" style="--r:4/5"></a><figcaption class="caption">3<br>Base</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="page site-foot">
+  <div class="foot-links">
+    <p class="foot-name">Thanapan Tiratatri</p>
+    <ul>
+      <li><a href="https://www.instagram.com/im_mbeems/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="mailto:thanapan.tiratatri@gmail.com">thanapan.tiratatri<wbr>@gmail.com</a></li>
+      <!-- Add when ready:
+      <li><a href="files/cv.pdf" target="_blank">CV (PDF)</a></li>
+      <li><a href="files/portfolio.pdf" target="_blank">Portfolio (PDF)</a></li> -->
+    </ul>
+    <ul>
+      <li><a href="#top">Home</a></li>
+      <li><a href="works.html">Works</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a class="hl" href="mailto:thanapan.tiratatri@gmail.com">Contact</a></li>
+    </ul>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 Thanapan Tiratatri</span>
+    <span>Bangkok, Thailand</span>
+    <a href="#top">Top ↑</a>
+  </div>
+</footer>
+
+<!-- Quick view (used on work pages; kept here so site.js has its elements) -->
+<div class="quick-view" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <a class="qv-close" href="#" aria-label="Close">Close</a>
+  <img alt="">
+  <div class="qv-cap"></div>
+  <div class="qv-zone prev"></div>
+  <div class="qv-zone next"></div>
+</div>
+
+<script src="i18n.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
