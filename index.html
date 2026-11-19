@@ -7,14 +7,15 @@
 <meta name="description" content="Thanapan Tiratatri — multidisciplinary designer: interactive installation, live visuals and illustration.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,300..700;1,100..125,300..700&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,300..700;1,100..125,300..700&family=Noto+Sans+Thai:wght@400;600&display=block" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&(sessionStorage.getItem("curtain")||!sessionStorage.getItem("introSeen")))document.documentElement.classList.add("curtain-on")}catch(e){}</script>
 </head>
 <body>
 <!-- Sticky nav (difference blend) -->
 <nav class="site-nav" aria-label="Main">
   <div class="left"><a class="name" href="index.html">Thanapan Tiratatri</a><span class="menu"><a href="works.html">Works</a><span class="sep">/</span><a href="about.html">About</a></span></div>
-  <div class="right"><span class="role">Multidisciplinary Designer</span><span class="menu"><a href="works.html">Works</a><span class="sep">/</span><a href="about.html">About</a></span></div>
+  <div class="right"><a class="role" href="works.html">Multidisciplinary Designer</a><span class="menu"><a href="works.html">Works</a><span class="sep">/</span><a href="about.html">About</a></span></div>
 </nav>
 <nav class="site-nav-bottom" aria-label="Links">
   <a href="https://www.instagram.com/im_mbeems/" target="_blank" rel="noopener">Instagram</a>
@@ -31,11 +32,11 @@
   <div class="landing">
     <div class="sel-intro">
       <h2 class="brace">Selected Works</h2>
-      <p>Choose a category,<br>or <button type="button" class="pick-all" data-pick="all">view all</button></p>
+      <p>Choose a category</p>
     </div>
-    <div class="band-head b1"><h2><button type="button" class="pick" data-pick="exhibition"><span class="roman">I</span><br><span class="brace">Exhibition</span></button></h2></div>
-    <div class="band-head b2"><h2><button type="button" class="pick" data-pick="live"><span class="roman">II</span><br><span class="brace">Live Visuals<br>&amp; Stage</span></button></h2></div>
-    <div class="band-head b3"><h2><button type="button" class="pick" data-pick="illustration"><span class="roman">III</span><br><span class="brace">Digital Design</span></button></h2></div>
+    <div class="band-head b1"><h2><button type="button" class="pick" data-pick="exhibition"><span class="roman"><svg class="cat-icon ic-hex" viewBox="-20 -20 40 40" aria-hidden="true"><path fill-rule="evenodd" d="M0-18 15.588-9V9L0 18-15.588 9V-9ZM0-12.934-11.202-6.468V6.468L0 12.934 11.202 6.468V-6.468ZM0-7.38 6.391-3.69V3.69L0 7.38-6.391 3.69V-3.69Z"/></svg></span><br><span class="brace">Exhibition</span></button></h2></div>
+    <div class="band-head b2"><h2><button type="button" class="pick" data-pick="live"><span class="roman"><svg class="cat-icon ic-circle" viewBox="-20 -20 40 40" aria-hidden="true"><path fill-rule="evenodd" d="M18 0A18 18 0 1 1-18 0 18 18 0 1 1 18 0ZM12.829 0A12.829 12.829 0 1 0-12.829 0 12.829 12.829 0 1 0 12.829 0Z"/><path class="core" d="M6.351 0A6.351 6.351 0 1 1-6.351 0 6.351 6.351 0 1 1 6.351 0Z"/></svg></span><br><span class="brace">Live Visuals<br>&amp; Stage</span></button></h2></div>
+    <div class="band-head b3"><h2><button type="button" class="pick" data-pick="illustration"><span class="roman"><svg class="cat-icon ic-square" viewBox="-20 -20 40 40" aria-hidden="true"><path fill-rule="evenodd" d="M-18-18H18V18H-18ZM-13.077-13.077V13.077H13.077V-13.077ZM-5.426-5.426H5.426V5.426H-5.426Z"/></svg></span><br><span class="brace">Digital Design</span></button></h2></div>
 
     <!-- NOTE: years for Early Ripe and all Illustration works are DUMMY placeholders -->
     <!-- Showreel boxes: one per category, cycling through its visuals behind the heading + list -->
@@ -68,7 +69,7 @@
     <div class="who">
       <h2>Thanapan Tiratatri</h2><br>
       <a href="about.html">About</a><br>
-      <span class="who-icons"><a href="mailto:thanapan.tiratatri@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="1"/><path d="M1.8 3.6 8 8.6l6.2-5"/></svg></a><a href="https://www.instagram.com/im_mbeems/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3.5"/><circle cx="8" cy="8" r="3"/><circle cx="11.9" cy="4.1" r=".6" class="dot"/></svg></a></span>
+      <span class="who-icons"><a href="mailto:thanapan.tiratatri@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="1"/><path d="M1.8 3.6 8 8.6l6.2-5"/></svg></a><a href="https://www.instagram.com/im_mbeems/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3.5"/><circle cx="8" cy="8" r="3"/><circle cx="11.9" cy="4.1" r=".6" class="dot"/></svg></a><a href="https://www.youtube.com/@Im_makitr" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="3"/><path d="M6.6 5.7v4.6L10.4 8z" class="dot"/></svg></a></span>
     </div>
 
     <!-- I Exhibition -->
@@ -78,18 +79,18 @@
           <div class="entry" data-cat="exhibition"><h2>2</h2><a href="#project-3">Early Ripe,<br>Early Rotten</a><br><span class="meta">2024</span></div>
       </div>
       <div>
-          <div class="entry" data-cat="exhibition"><h2>3</h2><a href="#project-1">Dripping Water<br>Wears Away<br>the Stone</a><br><span class="meta">2025</span></div>
+          <div class="entry" data-cat="exhibition"><h2>3</h2><a href="#project-1" data-videos="media/01/v1.mp4 media/01/v2.mp4">Dripping Water<br>Wears Away<br>the Stone</a><br><span class="meta">2025</span></div>
           <div class="entry" data-cat="exhibition"><h2>4</h2><a href="#project-2">Up on<br>the River</a><br><span class="meta">2026</span></div>
       </div>
     </div>
     <!-- II Live Visuals & Stage -->
     <div class="band b2">
       <div>
-          <div class="entry" data-cat="live"><h2>1</h2><a href="#project-15">Chaxxi</a><br><span class="meta">2025</span></div>
-          <div class="entry" data-cat="live"><h2>2</h2><a href="#project-5">Freshmen<br>Night</a><br><span class="meta">2026</span></div>
+          <div class="entry" data-cat="live"><h2>1</h2><a href="#project-15" data-videos="media/15/v1.mp4 media/15/v2.mp4">Chaxxi</a><br><span class="meta">2025</span></div>
+          <div class="entry" data-cat="live"><h2>2</h2><a href="#project-5" data-image="media/05/04.jpg" data-pos="72% 45%">Freshmen<br>Night</a><br><span class="meta">2026</span></div>
       </div>
       <div>
-          <div class="entry" data-cat="live"><h2>3</h2><a href="#project-4">RamaDub</a><br><span class="meta">Ongoing</span></div>
+          <div class="entry" data-cat="live"><h2>3</h2><a href="#project-4" data-videos="media/04/v1.mp4 media/04/v2.mp4 media/04/v3.mp4 media/04/v4.mp4">RamaDub</a><br><span class="meta">Ongoing</span></div>
           <div class="entry" data-cat="live"><h2>4</h2><a href="#project-6">Diage</a><br><span class="meta">Ongoing</span></div>
       </div>
     </div>
@@ -115,6 +116,35 @@
 ====================================================================== -->
 <main>
 
+<!-- Capabilities (before the projects) -->
+<section class="page capabilities" aria-label="Capabilities">
+  <hr>
+  <div class="cols-12">
+    <div class="span-2"><h2><span class="brace">Capabilities</span></h2></div>
+    <div class="cap-list">
+      <div class="cap-group">
+        <p class="cap-head"><svg class="cat-icon sm ic-hex" viewBox="-20 -20 40 40" aria-hidden="true"><path fill-rule="evenodd" d="M0-18 15.588-9V9L0 18-15.588 9V-9ZM0-12.934-11.202-6.468V6.468L0 12.934 11.202 6.468V-6.468ZM0-7.38 6.391-3.69V3.69L0 7.38-6.391 3.69V-3.69Z"/></svg>Exhibition</p>
+        <p>New Media Art</p>
+        <p>Light Installation</p>
+        <p>Immersive Experience</p>
+        <p>Creative Technology</p>
+      </div>
+      <div class="cap-group">
+        <p class="cap-head"><svg class="cat-icon sm ic-circle" viewBox="-20 -20 40 40" aria-hidden="true"><path fill-rule="evenodd" d="M18 0A18 18 0 1 1-18 0 18 18 0 1 1 18 0ZM12.829 0A12.829 12.829 0 1 0-12.829 0 12.829 12.829 0 1 0 12.829 0Z"/><path class="core" d="M6.351 0A6.351 6.351 0 1 1-6.351 0 6.351 6.351 0 1 1 6.351 0Z"/></svg>Live Visuals &amp; Stage</p>
+        <p>Live Audio Visual</p>
+        <p>Projection Mapping</p>
+        <p>Motion Graphic</p>
+      </div>
+      <div class="cap-group">
+        <p class="cap-head"><svg class="cat-icon sm ic-square" viewBox="-20 -20 40 40" aria-hidden="true"><path fill-rule="evenodd" d="M-18-18H18V18H-18ZM-13.077-13.077V13.077H13.077V-13.077ZM-5.426-5.426H5.426V5.426H-5.426Z"/></svg>Digital Design</p>
+        <p>Illustration</p>
+        <p>Sculpting</p>
+        <p>3D Modelling &amp; Rendering</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- 7 — Past Forward · one big photo
      TODO: no description file was provided — replace the text below. -->
 <section class="page project" id="project-7" data-cat="exhibition">
@@ -122,15 +152,12 @@
   <div class="cols-12">
     <div class="span-2">
       <h2>Past Forward</h2>
-      <h2 class="th">เก่าไม่ไป ใหม่ไม่หนี</h2><br>
+      <h2 class="th">เก่าไม่ไป ใหม่ไม่หนี</h2>
+      <p class="kind"><svg class="cat-icon sm ic-hex" viewBox="-20 -20 40 40" aria-hidden="true"><path fill-rule="evenodd" d="M0-18 15.588-9V9L0 18-15.588 9V-9ZM0-12.934-11.202-6.468V6.468L0 12.934 11.202 6.468V-6.468ZM0-7.38 6.391-3.69V3.69L0 7.38-6.391 3.69V-3.69Z"/></svg>Exhibition design</p>
     </div>
     <div class="span-2 info">
-      Exhibition design<br>
-      Spatial installation<br>
-      Dragon Town<br><br>
       <p class="lede">An exhibition pavilion where the old does not leave and the new does not run away.</p>
       <p>A scaffold-and-bamboo structure draped in fabric, holding panels and a hands-on activity table, designed as a meeting place for past and present.</p>
-      I · 01
     </div>
     <div class="span-8">
       <div class="card one">
@@ -147,15 +174,12 @@
   <div class="cols-12">
     <div class="span-2">
       <h2>Early Ripe, Early Rotten</h2>
-      <h2 class="th">อย่าชิงสุกก่อนห่าม</h2><br>
+      <h2 class="th">อย่าชิงสุกก่อนห่าม</h2>
+      <p class="kind"><svg class="cat-icon sm ic-hex" viewBox="-20 -20 40 40" aria-hidden="true"><path fill-rule="evenodd" d="M0-18 15.588-9V9L0 18-15.588 9V-9ZM0-12.934-11.202-6.468V6.468L0 12.934 11.202 6.468V-6.468ZM0-7.38 6.391-3.69V3.69L0 7.38-6.391 3.69V-3.69Z"/></svg>Light installation</p>
     </div>
     <div class="span-2 info">
-      Light installation<br>
-      Interactive lanterns<br>
-      Outdoor, night<br><br>
       <p class="lede">A garden of glowing lanterns based on the Thai idiom “อย่าชิงสุกก่อนห่าม” — don’t pick the fruit before it is ripe.</p>
       <p>Translucent forms on slender stands shift through colour as people gather around them, inviting patience over haste.</p>
-      I · 02
     </div>
     <div class="span-8">
       <div class="card three">
@@ -173,15 +197,12 @@
   <div class="cols-12">
     <div class="span-2">
       <h2>Dripping Water Wears Away the Stone</h2>
-      <h2 class="th">น้ำหยดลงหิน</h2><br>
+      <h2 class="th">น้ำหยดลงหิน</h2>
+      <p class="kind"><svg class="cat-icon sm ic-hex" viewBox="-20 -20 40 40" aria-hidden="true"><path fill-rule="evenodd" d="M0-18 15.588-9V9L0 18-15.588 9V-9ZM0-12.934-11.202-6.468V6.468L0 12.934 11.202 6.468V-6.468ZM0-7.38 6.391-3.69V3.69L0 7.38-6.391 3.69V-3.69Z"/></svg>Interactive installation</p>
     </div>
     <div class="span-2 info">
-      Interactive installation<br>
-      Media sculpture<br>
-      Contemporary Creative Process, 2025<br><br>
       <p class="lede">An interactive media installation exploring impermanence, human effort and natural erosion, based on the Thai idiom “น้ำหยดลงหินทุกวัน หินมันยังกร่อน”.</p>
       <p>A constant stream of water droplets strikes an electronic sensor, driving real-time visuals that shift continuously and mirror gradual decay. Spectators can intervene to stop the flow and shield the sculpture from erosion — but the system always resumes its cycle.</p>
-      I · 03
     </div>
     <div class="span-8">
       <div class="card two">
@@ -196,14 +217,10 @@
 <section class="page project" id="project-2" data-cat="exhibition" data-featured>
   <hr>
   <div class="cols-12">
-    <div class="span-2"><h2>Up on the River</h2><br></div>
+    <div class="span-2"><h2>Up on the River</h2><p class="kind"><svg class="cat-icon sm ic-hex" viewBox="-20 -20 40 40" aria-hidden="true"><path fill-rule="evenodd" d="M0-18 15.588-9V9L0 18-15.588 9V-9ZM0-12.934-11.202-6.468V6.468L0 12.934 11.202 6.468V-6.468ZM0-7.38 6.391-3.69V3.69L0 7.38-6.391 3.69V-3.69Z"/></svg>Light installation</p></div>
     <div class="span-2 info">
-      Light installation<br>
-      Materials &amp; diorama<br>
-      Display Design, 2026<br><br>
       <p class="lede">A diorama and light-driven materials installation inspired by the shifting landscape and ecological narrative of the Rio Tinto.</p>
       <p>The work traces water moving from murky translucency to luminous purity — a symbol of “stop and change”, reminding us that purity is only achieved through deliberate effort and creative reimagination.</p>
-      I · 04
     </div>
     <div class="span-8">
       <div class="card one">
@@ -218,11 +235,9 @@
 <section class="page project" id="project-15" data-cat="live">
   <hr>
   <div class="cols-12">
-    <div class="span-2"><h2>Chaxxi — Audio-Reactive Poster</h2><br></div>
+    <div class="span-2"><h2>Chaxxi — Audio-Reactive Poster</h2><p class="kind"><svg class="cat-icon sm ic-circle" viewBox="-20 -20 40 40" aria-hidden="true"><path fill-rule="evenodd" d="M18 0A18 18 0 1 1-18 0 18 18 0 1 1 18 0ZM12.829 0A12.829 12.829 0 1 0-12.829 0 12.829 12.829 0 1 0 12.829 0Z"/><path class="core" d="M6.351 0A6.351 6.351 0 1 1-6.351 0 6.351 6.351 0 1 1 6.351 0Z"/></svg>Audio-reactive poster</p></div>
     <div class="span-2 info">
-      Audio-reactive poster<br>Unofficial<br><br>
       <p class="lede">An unofficial audio-reactive tour poster for Creepy Nuts’ 2026 Asia Tour.</p>
-      II · 01
     </div>
     <div class="span-8">
       <div class="card three">
@@ -238,16 +253,13 @@
 <section class="page project" id="project-5" data-cat="live" data-featured>
   <hr>
   <div class="cols-12">
-    <div class="span-2"><h2>Freshmen Night</h2><br></div>
+    <div class="span-2"><h2>Freshmen Night</h2><p class="kind"><svg class="cat-icon sm ic-circle" viewBox="-20 -20 40 40" aria-hidden="true"><path fill-rule="evenodd" d="M18 0A18 18 0 1 1-18 0 18 18 0 1 1 18 0ZM12.829 0A12.829 12.829 0 1 0-12.829 0 12.829 12.829 0 1 0 12.829 0Z"/><path class="core" d="M6.351 0A6.351 6.351 0 1 1-6.351 0 6.351 6.351 0 1 1 6.351 0Z"/></svg>Key visual &amp; stage visuals</p></div>
     <div class="span-2 info">
-      Key visual &amp; stage visuals<br>
-      Freshmen Night, 2026<br><br>
       <div class="parts"><span class="parts-head">Two works, one event</span><br>
         <span class="part-key">A</span>Event key visual<br>
         <span class="part-key">B</span>Stage visuals for Violette Wautier
       </div>
       <p class="lede">Two pieces for the Freshmen Night 2026 concert: the key visual for the whole event, and the LED stage visuals for Violette Wautier’s set.</p>
-      II · 02
     </div>
     <div class="span-8">
       <div class="card mosaic">
@@ -264,19 +276,19 @@
 <section class="page project" id="project-4" data-cat="live">
   <hr>
   <div class="cols-12">
-    <div class="span-2"><h2>RamaDub</h2><br></div>
+    <div class="span-2"><h2>RamaDub</h2><p class="kind"><svg class="cat-icon sm ic-circle" viewBox="-20 -20 40 40" aria-hidden="true"><path fill-rule="evenodd" d="M18 0A18 18 0 1 1-18 0 18 18 0 1 1 18 0ZM12.829 0A12.829 12.829 0 1 0-12.829 0 12.829 12.829 0 1 0 12.829 0Z"/><path class="core" d="M6.351 0A6.351 6.351 0 1 1-6.351 0 6.351 6.351 0 1 1 6.351 0Z"/></svg>Live visuals</p></div>
     <div class="span-2 info">
-      Live visuals<br>
-      Audio-visual performance<br>
-      TouchDesigner<br><br>
       <p class="lede">Real-time projected visuals for a live dub performance.</p>
       <p>Mandala-like geometry, scanned forms and generative motion built in TouchDesigner and performed live alongside the music.</p>
-      II · 03
     </div>
     <div class="span-8">
-      <div class="card two">
-        <figure><a class="thumb" href="work/04.html"><img src="media/04/04.jpg" alt="Performer at the desk under projection" loading="lazy" style="--r:4/5;object-position:50% 40%"></a><figcaption class="caption">1<br>Live</figcaption></figure>
-        <figure><a class="thumb" href="work/04.html"><video data-autoplay muted loop playsinline preload="none" poster="media/04/v4.jpg" src="media/04/v4.mp4"></video></a><figcaption class="caption">2<br>Live visual — video</figcaption></figure>
+      <div class="card three">
+        <figure><a class="thumb" href="work/04.html"><img src="media/04/04.jpg" alt="Performer at the desk under projection" loading="lazy" style="--r:4/3;object-position:50% 40%"></a><figcaption class="caption">1<br>Live</figcaption></figure>
+        <figure><a class="thumb" href="work/04.html"><video data-autoplay muted loop playsinline preload="none" poster="media/04/v4.jpg" src="media/04/v4.mp4" style="--r:4/3"></video></a><figcaption class="caption">2<br>Live visual — video</figcaption></figure>
+        <figure><a class="thumb" href="work/04.html"><img src="media/04/05.jpg" alt="Performers on stage under projection" loading="lazy" style="--r:4/3;object-position:65% 50%"></a><figcaption class="caption">3<br>On stage</figcaption></figure>
+        <figure><a class="thumb" href="work/04.html"><img src="media/04/01.jpg" alt="Projected mandala visual" loading="lazy" style="--r:4/3"></a><figcaption class="caption">4<br>Mandala</figcaption></figure>
+        <figure><a class="thumb" href="work/04.html"><img src="media/04/02.jpg" alt="Projected symmetrical structure" loading="lazy" style="--r:4/3"></a><figcaption class="caption">5<br>Structure</figcaption></figure>
+        <figure><a class="thumb" href="work/04.html"><img src="media/04/03.jpg" alt="Projected scanned face" loading="lazy" style="--r:4/3"></a><figcaption class="caption">6<br>Scanned face</figcaption></figure>
       </div>
     </div>
   </div>
@@ -287,17 +299,14 @@
 <section class="page project" id="project-6" data-cat="live" data-featured>
   <hr>
   <div class="cols-12">
-    <div class="span-2"><h2>Diage</h2><br></div>
+    <div class="span-2"><h2>Diage</h2><p class="kind"><svg class="cat-icon sm ic-circle" viewBox="-20 -20 40 40" aria-hidden="true"><path fill-rule="evenodd" d="M18 0A18 18 0 1 1-18 0 18 18 0 1 1 18 0ZM12.829 0A12.829 12.829 0 1 0-12.829 0 12.829 12.829 0 1 0 12.829 0Z"/><path class="core" d="M6.351 0A6.351 6.351 0 1 1-6.351 0 6.351 6.351 0 1 1 6.351 0Z"/></svg>Club visuals</p></div>
     <div class="span-2 info">
-      Club visuals<br>
-      LED wall content<br><br>
       <div class="parts"><span class="parts-head">Two artists, one event</span><br>
         <span class="part-key">A</span>Visuals for Yorsab<br>
         <span class="part-key">B</span>Visuals for NVST
       </div>
       <p class="lede">Visuals for Diage club nights, wrapping the DJ booth and LED wall.</p>
       <p>Colourful bubble fields and neon line-work for Yorsab; monochrome circuitry and network textures for NVST.</p>
-      II · 04
     </div>
     <div class="span-8">
       <div class="card three">
@@ -319,11 +328,9 @@
 <section class="page project" id="project-9" data-cat="illustration">
   <hr>
   <div class="cols-12">
-    <div class="span-2"><h2>Grace of Hunter</h2><br></div>
+    <div class="span-2"><h2>Grace of Hunter</h2><p class="kind"><svg class="cat-icon sm ic-square" viewBox="-20 -20 40 40" aria-hidden="true"><path fill-rule="evenodd" d="M-18-18H18V18H-18ZM-13.077-13.077V13.077H13.077V-13.077ZM-5.426-5.426H5.426V5.426H-5.426Z"/></svg>Digital sculpture</p></div>
     <div class="span-2 info">
-      Digital sculpture<br>3D modelling &amp; rendering<br><br>
       <p class="lede">A digital sculpture of a huntress caught mid-motion, wrapped in flowing ribbons, fabric and feathers.</p>
-      III · 01
     </div>
     <div class="span-8">
       <div class="card three">
@@ -340,11 +347,9 @@
 <section class="page project" id="project-10" data-cat="illustration">
   <hr>
   <div class="cols-12">
-    <div class="span-2"><h2>Untie</h2><br></div>
+    <div class="span-2"><h2>Untie</h2><p class="kind"><svg class="cat-icon sm ic-square" viewBox="-20 -20 40 40" aria-hidden="true"><path fill-rule="evenodd" d="M-18-18H18V18H-18ZM-13.077-13.077V13.077H13.077V-13.077ZM-5.426-5.426H5.426V5.426H-5.426Z"/></svg>Postcard series</p></div>
     <div class="span-2 info">
-      Postcard series<br>Digital painting<br><br>
       <p class="lede">A series of illustrated postcards built around ribbons, wings and hearts coming undone.</p>
-      III · 02
     </div>
     <div class="span-8">
       <div class="card two">
@@ -360,11 +365,9 @@
 <section class="page project" id="project-11" data-cat="illustration">
   <hr>
   <div class="cols-12">
-    <div class="span-2"><h2>RibbonGaze — Illust Fusion EXPO</h2><br></div>
+    <div class="span-2"><h2>RibbonGaze — Illust Fusion EXPO</h2><p class="kind"><svg class="cat-icon sm ic-square" viewBox="-20 -20 40 40" aria-hidden="true"><path fill-rule="evenodd" d="M-18-18H18V18H-18ZM-13.077-13.077V13.077H13.077V-13.077ZM-5.426-5.426H5.426V5.426H-5.426Z"/></svg>Artist booth</p></div>
     <div class="span-2 info">
-      Artist booth<br>Illust Fusion EXPO<br><br>
       <p class="lede">RibbonGaze, an artist booth at Illust Fusion EXPO.</p>
-      III · 03
     </div>
     <div class="span-8">
       <div class="card three">
@@ -381,11 +384,9 @@
 <section class="page project" id="project-13" data-cat="illustration">
   <hr>
   <div class="cols-12">
-    <div class="span-2"><h2>Lilith the Curator</h2><br></div>
+    <div class="span-2"><h2>Lilith the Curator</h2><p class="kind"><svg class="cat-icon sm ic-square" viewBox="-20 -20 40 40" aria-hidden="true"><path fill-rule="evenodd" d="M-18-18H18V18H-18ZM-13.077-13.077V13.077H13.077V-13.077ZM-5.426-5.426H5.426V5.426H-5.426Z"/></svg>Digital sculpture</p></div>
     <div class="span-2 info">
-      Digital sculpture<br>From sketch to 3D<br><br>
       <p class="lede">Lilith, a sorceress–paladin seated on her throne, sculpted in 3D from an original character sketch.</p>
-      III · 04
     </div>
     <div class="span-8">
       <div class="card three">
@@ -402,11 +403,9 @@
 <section class="page project" id="project-14" data-cat="illustration">
   <hr>
   <div class="cols-12">
-    <div class="span-2"><h2>Sink</h2><br></div>
+    <div class="span-2"><h2>Sink</h2><p class="kind"><svg class="cat-icon sm ic-square" viewBox="-20 -20 40 40" aria-hidden="true"><path fill-rule="evenodd" d="M-18-18H18V18H-18ZM-13.077-13.077V13.077H13.077V-13.077ZM-5.426-5.426H5.426V5.426H-5.426Z"/></svg>3D-printed sculpture</p></div>
     <div class="span-2 info">
-      3D-printed sculpture<br>Mixed media<br><br>
       <p class="lede">A 3D-printed figure rising from a pile of sinking objects, marked with red paper and pins.</p>
-      III · 05
     </div>
     <div class="span-8">
       <div class="card three">
@@ -453,6 +452,7 @@
   <div class="qv-zone next"></div>
 </div>
 
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="i18n.js"></script>
 <script src="site.js"></script>
 </body>

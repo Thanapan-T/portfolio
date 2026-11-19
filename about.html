@@ -7,14 +7,15 @@
 <meta name="description" content="About Thanapan Tiratatri — multidisciplinary designer working across installation, live visuals and exhibition.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,300..700;1,100..125,300..700&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,300..700;1,100..125,300..700&family=Noto+Sans+Thai:wght@400;600&display=block" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&(sessionStorage.getItem("curtain")||!sessionStorage.getItem("introSeen")))document.documentElement.classList.add("curtain-on")}catch(e){}</script>
 </head>
 <body class="about-page">
 <!-- Sticky nav (difference blend) -->
 <nav class="site-nav" aria-label="Main">
   <div class="left"><a class="name" href="index.html">Thanapan Tiratatri</a><span class="menu"><a href="works.html">Works</a><span class="sep">/</span><a href="about.html">About</a></span></div>
-  <div class="right"><span class="role">Multidisciplinary Designer</span><span class="menu"><a href="works.html">Works</a><span class="sep">/</span><a href="about.html">About</a></span></div>
+  <div class="right"><a class="role" href="works.html">Multidisciplinary Designer</a><span class="menu"><a href="works.html">Works</a><span class="sep">/</span><a href="about.html">About</a></span></div>
 </nav>
 <nav class="site-nav-bottom" aria-label="Links">
   <a href="https://www.instagram.com/im_mbeems/" target="_blank" rel="noopener">Instagram</a>
@@ -26,17 +27,18 @@
 
   <!-- =====================================================================
        LEFT — label, links, portrait
-       TODO: put your real Vimeo link (or remove it)
   ====================================================================== -->
   <aside class="about-side">
     <p class="bio-label brace">Bio</p>
     <ul class="link-list">
       <li><a href="https://www.instagram.com/im_mbeems/" target="_blank" rel="noopener">
         <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3.5"/><circle cx="8" cy="8" r="3"/><circle cx="11.9" cy="4.1" r=".6" class="dot"/></svg>Instagram</a></li>
-      <li><a href="https://vimeo.com/" target="_blank" rel="noopener">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M6.5 5.4v5.2L10.8 8z" class="dot"/></svg>Vimeo</a></li>
+      <li><a href="https://www.youtube.com/@Im_makitr" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="3"/><path d="M6.6 5.7v4.6L10.4 8z" class="dot"/></svg>YouTube</a></li>
       <li><a href="mailto:thanapan.tiratatri@gmail.com">
         <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="1"/><path d="M1.8 3.6 8 8.6l6.2-5"/></svg><span class="lower">thanapan.tiratatri@gmail.com</span></a></li>
+      <li><a href="media/Thanapan_Tiratatri_Resume.pdf" download="Thanapan_Tiratatri_Resume.pdf" data-cursor="Download PDF">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8.5M4.5 7.2 8 10.7l3.5-3.5M2.5 13.5h11"/></svg>Résumé (PDF)</a></li>
     </ul>
 
     <figure class="portrait">
@@ -51,7 +53,8 @@
   ====================================================================== -->
   <article class="about-main">
     <div class="bio">
-      <p><strong class="bio-name">Thanapan Tiratatri</strong> is a multidisciplinary designer working between installation, real-time visuals and exhibition space. The work often begins with a Thai idiom or a landscape — water wearing away stone, fruit picked before it ripens, a river slowly clearing — and turns it into something people can stand inside, touch or interrupt.</p>
+      <h2 class="bio-name"><span class="brace">Thanapan Tiratatri</span></h2>
+      <p>A multidisciplinary designer working between installation, real-time visuals and exhibition space. The work often begins with a Thai idiom or a landscape — water wearing away stone, fruit picked before it ripens, a river slowly clearing — and turns it into something people can stand inside, touch or interrupt.</p>
       <p>Using physical computing, sensors, light, material and TouchDesigner, the work treats the audience as part of the system: their presence changes the visuals, pauses the process, or shifts the colour of a space. Alongside installation, Thanapan creates live visuals for dub and club nights, key visuals and LED stage content for concerts, and designs exhibition spaces.</p>
     </div>
 
@@ -60,20 +63,20 @@
       <!-- Bright = main focus (class="focus"); dim = supporting skills -->
       <div class="expertise">
         <div>
-          <p class="ex-group"><span class="ex-num">I</span><span class="brace">Exhibition</span></p>
+          <p class="ex-group"><span class="ex-num"><svg class="cat-icon ic-hex" viewBox="-20 -20 40 40" aria-hidden="true"><path fill-rule="evenodd" d="M0-18 15.588-9V9L0 18-15.588 9V-9ZM0-12.934-11.202-6.468V6.468L0 12.934 11.202 6.468V-6.468ZM0-7.38 6.391-3.69V3.69L0 7.38-6.391 3.69V-3.69Z"/></svg></span><span class="brace">Exhibition</span></p>
           <p class="focus">New Media Art</p>
           <p class="focus">Light Installation</p>
           <p class="focus">Immersive Experience</p>
           <p>Creative Technology</p>
         </div>
         <div>
-          <p class="ex-group"><span class="ex-num">II</span><span class="brace">Live Visuals &amp; Stage</span></p>
+          <p class="ex-group"><span class="ex-num"><svg class="cat-icon ic-circle" viewBox="-20 -20 40 40" aria-hidden="true"><path fill-rule="evenodd" d="M18 0A18 18 0 1 1-18 0 18 18 0 1 1 18 0ZM12.829 0A12.829 12.829 0 1 0-12.829 0 12.829 12.829 0 1 0 12.829 0Z"/><path class="core" d="M6.351 0A6.351 6.351 0 1 1-6.351 0 6.351 6.351 0 1 1 6.351 0Z"/></svg></span><span class="brace">Live Visuals &amp; Stage</span></p>
           <p class="focus">Live Audio Visual</p>
           <p class="focus">Projection Mapping</p>
           <p>Motion Graphic</p>
         </div>
         <div>
-          <p class="ex-group"><span class="ex-num">III</span><span class="brace">Digital Design</span></p>
+          <p class="ex-group"><span class="ex-num"><svg class="cat-icon ic-square" viewBox="-20 -20 40 40" aria-hidden="true"><path fill-rule="evenodd" d="M-18-18H18V18H-18ZM-13.077-13.077V13.077H13.077V-13.077ZM-5.426-5.426H5.426V5.426H-5.426Z"/></svg></span><span class="brace">Digital Design</span></p>
           <p>Illustration</p>
           <p>Sculpting</p>
           <p>3D Modelling &amp; Rendering</p>
@@ -132,11 +135,11 @@
   <div class="cols">
     <div class="c1">Thanapan Tiratatri</div>
     <div class="c3">2025–2026</div>
-    <div class="c4"><span id="clock">00:00:00</span></div>
     <div class="c6"><a href="#">Top ↑</a></div>
   </div>
 </footer>
 
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="i18n.js"></script>
 <script src="site.js"></script>
 </body>
