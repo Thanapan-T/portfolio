@@ -166,6 +166,35 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
     workCols.insertBefore(hero, workCols.firstElementChild);
   }
 
+  /* Phones, work pages: in each picture group the first (visible) picture runs full width,
+     the rest pair up two by two; an odd one out at the end runs full width too,
+     so no picture is ever left alone at half size (styles: .m-full) */
+  document.querySelectorAll('.work-page #work .grid:not(.video-grid)').forEach(g => {
+    const figs = [...g.children].filter(f => f.matches('figure') && !f.classList.contains('hero-src'));
+    if (!figs.length) return;
+    figs[0].classList.add('m-full');
+    if ((figs.length - 1) % 2 === 1) figs[figs.length - 1].classList.add('m-full');
+    /* pair the rest; each takes a share of the row in proportion to its ratio */
+    const ratio = f => new Promise(res => {
+      const m = f.querySelector('img, video');
+      const src = m && (m.tagName === 'IMG' ? m.currentSrc || m.src : m.poster);
+      if (!src) return res(1.5);
+      if (m.tagName === 'IMG' && m.naturalWidth) return res(m.naturalWidth / m.naturalHeight);
+      const im = new Image();
+      im.onload = () => res(im.naturalWidth / im.naturalHeight || 1.5);
+      im.onerror = () => res(1.5);
+      im.src = src;
+    });
+    const rest = figs.slice(1).filter(f => !f.classList.contains('m-full'));
+    for (let i = 0; i + 1 < rest.length; i += 2) {
+      const a = rest[i], b = rest[i + 1];
+      Promise.all([ratio(a), ratio(b)]).then(([ra, rb]) => {
+        a.style.setProperty('--w', `calc((100% - 8px) * ${ra / (ra + rb)})`);
+        b.style.setProperty('--w', `calc((100% - 8px) * ${rb / (ra + rb)})`);
+      });
+    }
+  });
+
   /* Slideshows: click left/right half, numbered "1 / 5" captions */
   document.querySelectorAll('.slideshow').forEach(show => {
     const slides = [...show.querySelectorAll('.slide')];

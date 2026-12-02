@@ -1596,10 +1596,11 @@ html.curtain-on::before { position: fixed; z-index: 10001; }
    group spans the full width, the rest stack in two columns at their own ratio,
    with small dim tags (Khon's video grid keeps its own one-column layout) */
 @media (max-width: 900px) {
-  .work-page #work .grid:not(.video-grid) { display: block; column-count: 2; column-gap: 8px; }
-  .work-page #work .grid:not(.video-grid) > figure { break-inside: avoid; margin: 0 0 8px; }
-  .work-page #work .grid:not(.video-grid) > figure:first-child,
-  .work-page #work .grid:not(.video-grid) > .hero-src:first-child + figure { column-span: all; }   /* the cover photo moved to the top: the next one leads */
+  /* rows of two at one shared height: site.js sets each picture's share of the row (--w)
+     from its ratio, so both keep their full shape and there are no gaps */
+  .work-page #work .grid:not(.video-grid) { display: flex; flex-wrap: wrap; gap: 0 8px; align-items: flex-start; }
+  .work-page #work .grid:not(.video-grid) > figure { width: var(--w, calc(50% - 4px)); margin: 0 0 10px; }
+  .work-page #work .grid:not(.video-grid) > figure.m-full { width: 100%; }   /* the lead picture, and a last one that would sit alone */
   .work-page #work .media .caption { margin-top: 3px; font-size: 8px; letter-spacing: .08em; color: var(--swatch-5); }
   .work-page #work .grid:not(.video-grid) > figure .caption { margin-bottom: 6px; }
 }
