@@ -1468,7 +1468,10 @@ html.curtain-on::before { position: fixed; z-index: 10001; }
   /* three-up cards: two balanced masonry columns (pictures stack down each
      column at full ratio, so no picture is left alone beside an empty gap) */
   body:not(.work-page) .card.three { display: block; column-count: 2; column-gap: 8px; }
-  body:not(.work-page) .card.three > figure { break-inside: avoid; margin-bottom: 1.1rem; }
+  body:not(.work-page) .card.three > figure { break-inside: avoid; margin-bottom: 8px; }
+  /* pictures are the focus: no caption tags under them, tight even gaps */
+  body:not(.work-page) .card .caption { display: none; }
+  body:not(.work-page) .card { row-gap: 8px; }
   /* Freshmen Night: its two LED-wall videos are ~4.3:1, so the card stacks full width */
   body:not(.work-page) .card.mosaic { grid-template-columns: 1fr; grid-template-rows: auto; }
   body:not(.work-page) .card.mosaic .tall { grid-row: auto; }
