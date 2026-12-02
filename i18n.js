@@ -309,8 +309,8 @@
       'เครื่องดื่ม 100 เมนูจากตลาดไทยถูกจัดวางตามราคาและแคลอรี พร้อมแยกส่วนผสมเป็นน้ำตาล นม คาเฟอีน วัตถุดิบธรรมชาติ และแอลกอฮอล์ เผยให้เห็นว่าสมูทตี้ที่ดู “เฮลตี้” นั้นแท้จริงเป็นน้ำตาลและสารเติมแต่งมากแค่ไหน',
     // ---- about
     'Bio': 'ประวัติ',
-    'A multidisciplinary designer working between installation, real-time visuals and exhibition space. The work often begins with a Thai idiom or a landscape — water wearing away stone, fruit picked before it ripens, a river slowly clearing — and turns it into something people can stand inside, touch or interrupt.':
-      'เป็นนักออกแบบสหสาขาที่ทำงานระหว่างอินสตอลเลชัน ภาพเรียลไทม์ และพื้นที่นิทรรศการ ผลงานมักเริ่มจากสำนวนไทยหรือภูมิทัศน์ — น้ำหยดลงหิน ผลไม้ที่ถูกเด็ดก่อนสุก สายน้ำที่ค่อย ๆ ใสขึ้น — แล้วเปลี่ยนให้เป็นสิ่งที่ผู้คนเข้าไปยืนอยู่ภายใน สัมผัส หรือขัดขวางได้',
+    'A multidisciplinary designer working between installation, real-time visuals and exhibition space. The work often begins with a Thai idiom or a landscape, such as water wearing away stone, fruit picked before it ripens or a river slowly clearing, and turns it into something people can stand inside, touch or interrupt.':
+      'เป็นนักออกแบบสหสาขาที่ทำงานระหว่างอินสตอลเลชัน ภาพเรียลไทม์ และพื้นที่นิทรรศการ ผลงานมักเริ่มจากสำนวนไทยหรือภูมิทัศน์ เช่น น้ำหยดลงหิน ผลไม้ที่ถูกเด็ดก่อนสุก หรือสายน้ำที่ค่อย ๆ ใสขึ้น แล้วเปลี่ยนให้เป็นสิ่งที่ผู้คนเข้าไปยืนอยู่ภายใน สัมผัส หรือขัดขวางได้',
     'Using physical computing, sensors, light, material and TouchDesigner, the work treats the audience as part of the system: their presence changes the visuals, pauses the process, or shifts the colour of a space. Alongside installation, Thanapan creates live visuals for dub and club nights, key visuals and LED stage content for concerts, and designs exhibition spaces.':
       'ด้วยฟิสิคัลคอมพิวติง เซนเซอร์ แสง วัสดุ และ TouchDesigner ผลงานมองผู้ชมเป็นส่วนหนึ่งของระบบ การมีอยู่ของพวกเขาเปลี่ยนภาพ หยุดกระบวนการ หรือเปลี่ยนสีของพื้นที่ นอกจากอินสตอลเลชัน Thanapan ยังสร้างภาพสดสำหรับค่ำคืนดนตรีดับและคลับ คีย์วิชวลและคอนเทนต์จอ LED สำหรับคอนเสิร์ต และออกแบบพื้นที่นิทรรศการ',
     'Space & Installation': 'พื้นที่และอินสตอลเลชัน',
