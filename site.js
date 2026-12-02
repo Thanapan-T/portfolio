@@ -372,7 +372,7 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
   document.querySelectorAll('.landing .band').forEach((band, b) => {
     let cols = [...band.children].filter(c => c.querySelector('.entry'));
     /* phones: one list down the left half, so the reel shows on the right */
-    if (phone && cols.length > 1) {
+    if (cols.length > 1) {
       cols.slice(1).forEach(c => { c.querySelectorAll('.entry').forEach(e => cols[0].appendChild(e)); c.remove(); });
       cols = [cols[0]];
     }

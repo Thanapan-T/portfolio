@@ -253,10 +253,10 @@
       'โปสเตอร์ทัวร์ตอบสนองเสียง (ไม่เป็นทางการ) สำหรับ Creepy Nuts 2026 Asia Tour',
     'The poster breathes with the music: a curved wall of speakers, striped light and red type pulse, warp and glitch in time with the track, turning a static tour announcement into a moving visual.':
       'โปสเตอร์หายใจไปพร้อมดนตรี: กำแพงลำโพงโค้ง แสงลายเส้น และตัวอักษรสีแดงเต้น บิด และกลิตช์ตามจังหวะเพลง เปลี่ยนประกาศทัวร์ธรรมดาให้กลายเป็นภาพเคลื่อนไหว',
-    'Two pieces for the Freshmen Night 2026 concert: the key visual for the whole event, and the LED stage visuals for Violette Wautier’s set.':
-      'สองผลงานสำหรับคอนเสิร์ต Freshmen Night 2026: คีย์วิชวลของทั้งงาน และภาพบนจอ LED สำหรับการแสดงของ Violette Wautier',
-    'The key visual carries the event identity across the opening sequence and the ultra-wide stage screen. For Violette Wautier, drifting petal fields accompany “Give up, give in” behind the performance.':
-      'คีย์วิชวลถ่ายทอดอัตลักษณ์ของงานตั้งแต่ช่วงเปิดไปจนถึงจอเวทีขนาดกว้างพิเศษ ส่วนการแสดงของ Violette Wautier มีทุ่งกลีบดอกไม้ล่องลอยประกอบเพลง “Give up, give in”',
+    'Two pieces for the Freshmen Night 2026 concert, under the theme “รับเพื่อนก้าวใหม่ Doll House”: the key visual for the whole event, and the LED stage visuals for Violette Wautier’s set.':
+      'สองผลงานสำหรับคอนเสิร์ต Freshmen Night 2026 ภายใต้ธีม “รับเพื่อนก้าวใหม่ Doll House”: คีย์วิชวลของทั้งงาน และภาพบนจอ LED สำหรับการแสดงของ Violette Wautier',
+    'The key visual carries the event identity across the opening sequence and the ultra-wide stage screen. For Violette Wautier, drifting petal fields accompany her song “Give Up Give In” behind the performance.':
+      'คีย์วิชวลถ่ายทอดอัตลักษณ์ของงานตั้งแต่ช่วงเปิดไปจนถึงจอเวทีขนาดกว้างพิเศษ ส่วนการแสดงของ Violette Wautier มีทุ่งกลีบดอกไม้ล่องลอยประกอบเพลง “Give Up Give In”',
     'Real-time projected visuals for a live dub performance.':
       'ภาพฉายแบบเรียลไทม์สำหรับการแสดงดนตรีดับสด',
     'Mandala-like geometry, scanned forms and generative motion built in TouchDesigner and performed live alongside the music.':
@@ -358,6 +358,7 @@
     'Brand identity & interaction design for Tephasadin Stadium': 'อัตลักษณ์แบรนด์และการออกแบบปฏิสัมพันธ์สำหรับสนามเทพหัสดิน',
     'Head graphics design & art direction': 'หัวหน้าฝ่ายออกแบบกราฟิกและกำกับศิลป์',
     'Head video design & space design': 'หัวหน้าฝ่ายออกแบบวิดีโอและออกแบบพื้นที่',
+    'Head video editing team & space design': 'หัวหน้าทีมตัดต่อวิดีโอและออกแบบพื้นที่',
     'Awakening Bangkok 2027, Bangkok, Thailand': 'Awakening Bangkok 2027 กรุงเทพฯ',
     'Bangkok Design Week 2022, Bangkok, Thailand': 'Bangkok Design Week 2022 กรุงเทพฯ',
     'Routes of Roots, Department of Botany, Faculty of Science, Chulalongkorn University':

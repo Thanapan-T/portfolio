@@ -18,7 +18,7 @@
     /* Cargo's base size = 1.44% of viewport height (measured on the reference) */
     /* Cargo's base = 1.44vh; capped by width so narrow/tall windows don't balloon,
        and clamped so it stays readable on small laptops and sane on big screens. */
-    font-size: clamp(11px, min(1.44vh, 0.95vw), 16px);
+    font-size: clamp(12.25px, calc(min(1.44vh, 0.95vw) + 1.25px), 17.25px);   /* +1.25px for everything */
     background: var(--bg);
     scroll-behavior: smooth;
   }
@@ -206,7 +206,7 @@
   /* Phones + tablets: one fixed base so text is the same size on every device
      (body 13.2px, headings 15.6px) */
   @media (max-width: 900px) {
-    html { font-size: 12px; }
+    html { font-size: 13.25px; }
     :root { --pad: 16px; }
     .cols, .cols-12 { display: block; }
     .cols > *, .cols-12 > * { margin-bottom: 1.375rem; }
@@ -295,7 +295,7 @@
     grid-template-columns: 1fr auto 1fr;
     align-items: baseline;
     padding: 20px;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 600;
     line-height: 1;
     letter-spacing: .05em;
@@ -337,7 +337,7 @@
     .site-nav {
       grid-template-columns: 1fr auto;
       padding: calc(16px + env(safe-area-inset-top)) 16px 16px;
-      font-size: 13px;
+      font-size: 14px;
     }
     .site-nav .center { display: none; }
     .site-nav .left .menu { display: none; }
@@ -352,7 +352,7 @@
       display: flex;
       justify-content: space-between;
       padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 600;
       line-height: 1;
       letter-spacing: .05em;
@@ -411,13 +411,13 @@
   }
   .works .post-title {
     margin-top: 1.4em;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 600;
     letter-spacing: .05em;
     line-height: 1.2;
   }
   .works .post-tag {
-    font-size: 11px;
+    font-size: 12px;
     letter-spacing: .1em;
     line-height: 1.4;
     color: var(--swatch-4);
@@ -440,8 +440,8 @@
   @media (max-width: 900px)  {
     .works { padding: 64px 16px 16px; }
     .works .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 16px; }
-    .works .post-title { font-size: 12px; }
-    .works .post-tag { font-size: 10px; }
+    .works .post-title { font-size: 13px; }
+    .works .post-tag { font-size: 11px; }
     .works-page .works { padding-top: 70px; }
   }
 
@@ -728,7 +728,7 @@
       display: block;
       text-align: center;
       margin: 0 0 2.5rem;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 600;
       letter-spacing: .05em;
       text-transform: uppercase;
@@ -1112,7 +1112,7 @@
   .works-filter a, .site-nav .center a { display: inline-block; white-space: nowrap; }
   .site-nav .center { margin-bottom: -3px; }   /* underline room must not make this bar taller than on other pages */
   @media (max-width: 900px) {
-    .works-filter { font-size: 11px; letter-spacing: .04em; }
+    .works-filter { font-size: 12px; letter-spacing: .04em; }
     .works-filter .sep { margin: 0 .45em; }
   }
 
@@ -1127,7 +1127,7 @@
     border: 0;
     cursor: pointer;
     font: inherit;
-    font-size: 14px;
+    font-size: 15px;
     font-stretch: 115%;
     line-height: 1;
     letter-spacing: .05em;
@@ -1149,7 +1149,7 @@
       left: 50%;
       transform: translateX(-50%);
       bottom: calc(16px + env(safe-area-inset-bottom));
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 600;
       mix-blend-mode: normal;
       color: var(--swatch-2);
@@ -1476,7 +1476,7 @@ html.curtain-on::before { position: fixed; z-index: 10001; }
   /* two-picture cards: both full width, so every project's lead pictures are the same size */
   body:not(.work-page) .card.two { grid-template-columns: 1fr; }
   body:not(.work-page) .card .caption {
-    margin-top: 3px; font-size: 8px; letter-spacing: .08em; color: var(--swatch-5);
+    margin-top: 3px; font-size: 9px; letter-spacing: .08em; color: var(--swatch-5);
   }
   /* Freshmen Night: its two LED-wall videos are ~4.3:1, so the card stacks full width */
   body:not(.work-page) .card.mosaic { grid-template-columns: 1fr; grid-template-rows: auto; }
@@ -1601,7 +1601,7 @@ html.curtain-on::before { position: fixed; z-index: 10001; }
   .work-page #work .grid:not(.video-grid) { display: flex; flex-wrap: wrap; gap: 0 8px; align-items: flex-start; }
   .work-page #work .grid:not(.video-grid) > figure { width: var(--w, calc(50% - 4px)); margin: 0 0 10px; }
   .work-page #work .grid:not(.video-grid) > figure.m-full { width: 100%; }   /* the lead picture, and a last one that would sit alone */
-  .work-page #work .media .caption { margin-top: 3px; font-size: 8px; letter-spacing: .08em; color: var(--swatch-5); }
+  .work-page #work .media .caption { margin-top: 3px; font-size: 9px; letter-spacing: .08em; color: var(--swatch-5); }
   .work-page #work .grid:not(.video-grid) > figure .caption { margin-bottom: 6px; }
 }
 /* Nav: the page you are on is bright and underlined; the other places are dimmed
@@ -1635,3 +1635,117 @@ body.work-page .w-text p:not(.w-sec) { line-height: 1.9; margin: 0 0 1.8em; }
 @media (min-width: 901px) { body.work-page .w-head { padding-right: 1rem; } body.work-page .info.w-text { padding-right: 2.4rem; } }
 body.work-page .w-meta dd.names-2 { columns: 2; column-gap: 1rem; }
 @media (min-width: 901px) and (max-width: 1599px) { body.work-page .w-meta dd.names-2 { columns: 1; } }
+
+/* Landing: running list in one column, each work on one larger line */
+.landing .band.carousel { grid-template-columns: minmax(0,1fr); min-width: 0; }
+.landing .band .entry { display: flex; align-items: baseline; gap: .45em; white-space: nowrap; min-width: 0; }
+.landing .band .entry h2, .landing .band .entry > br, .landing .band .entry a br { display: none; }
+.landing .band .entry a { font-size: 1.25rem; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.landing .band .entry .meta { flex: none; font-size: var(--t-label); color: var(--swatch-4); }
+.landing .band-track .entry { padding-bottom: 2.1rem !important; }
+@media (max-width: 900px) {
+  .landing .band.carousel { width: auto; }
+  .landing .band .entry a { font-size: 1.15rem; }
+}
+
+/* About: more air between lines and groups */
+.about-page .bio p { line-height: 1.8; margin-bottom: 1.6em; }
+.about-page .cv { margin-top: 3.6rem; }
+.about-page .cv h3 { margin-bottom: 1.6em; }
+.about-page .cv p { line-height: 1.8; }
+.about-page .cv .cv-year { margin-top: 2.4em; margin-bottom: .4em; }
+.about-page .cv h3 + .cv-year { margin-top: 0; }
+.about-page .cap-group p { line-height: 2; }
+.about-page .cap-group .cap-head { margin-bottom: .8em; }
+.about-page .cv-table { line-height: 1.6; }
+.about-page .cv-table th, .about-page .cv-table td { padding-top: .95em; padding-bottom: .95em; }
+.about-page .link-list li { margin-bottom: .6em; }
+.about-page .portrait { margin-top: 3rem; }
+
+/* Index type system: four steps only
+   Display  = category names, {Selected Works}, project titles
+   Title    = 1.25rem: running-list works, {Capabilities}, About link
+   Body     = var(--t-body): descriptions, capability items, Thai subtitles
+   Label    = var(--t-label) uppercase grey: kickers, years, captions, small heads */
+body:not(.work-page) .project .span-2 > h2:not(.th) { font-size: var(--t-display); line-height: 1.02; letter-spacing: -.01em; font-stretch: 112%; }
+body:not(.work-page) .project .span-2 > h2.th { font-size: var(--t-body); font-weight: 500; color: var(--swatch-3); margin-top: .6em; }
+body:not(.work-page) .capabilities h2 { font-size: 1.25rem; }
+body:not(.work-page) .landing .who a { font-size: 1.25rem; }
+body:not(.work-page) .project .info,
+body:not(.work-page) .cap-group .cap-head,
+body:not(.work-page) .landing .band .entry .meta,
+body:not(.work-page) .project .caption { font-size: var(--t-label); font-weight: 400; letter-spacing: .07em; text-transform: uppercase; color: var(--swatch-4); }
+body:not(.work-page) .cap-group p:not(.cap-head),
+body:not(.work-page) .project .info p { font-size: var(--t-body); font-weight: 500; color: var(--swatch-1); }
+
+/* Index (laptop): the category label sits at the bottom of the text column,
+   on the line of the picture captions. Rows: title | Thai title | text | label */
+@media (min-width: 901px) {
+  body:not(.work-page) .project .cols-12 { grid-template-rows: auto auto auto 1fr; }
+  body:not(.work-page) .project .cols-12 > .span-2:first-child { display: contents; }
+  body:not(.work-page) .project .cols-12 > .span-2:first-child > * { grid-column: 1 / 4; padding-right: 1.5rem; }
+  body:not(.work-page) .project .cols-12 > .span-2:first-child > h2:not(.th) { grid-row: 1; margin: 0; }
+  body:not(.work-page) .project .cols-12 > .span-2:first-child > h2.th { grid-row: 2; }
+  body:not(.work-page) .project .cols-12 > .span-2:first-child > br { display: none; }
+  body:not(.work-page) .project .cols-12 > .span-2:first-child > .kind { grid-row: 4; align-self: end; margin: 0; }
+  body:not(.work-page) .project .cols-12 > .info { grid-row: 3; }
+  body:not(.work-page) .project .cols-12 > .span-8 { grid-row: 1 / span 4; }
+}
+
+/* Work pages keep the earlier, smaller text size */
+html:has(body.work-page) { font-size: clamp(11px, min(1.44vh, 0.95vw), 16px); }
+@media (max-width: 900px) {
+  html:has(body.work-page) { font-size: 12px; }
+  .work-page #work .media .caption { font-size: 8px; }
+}
+
+/* Scrollbar: thin, dark, in the site's greys */
+@supports not selector(::-webkit-scrollbar) { html { scrollbar-width: thin; scrollbar-color: #fff var(--bg); } }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-button { display: none; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: #fff; border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background: #fff; }
+::-webkit-scrollbar-corner { background: var(--bg); }
+
+/* Running-list works = capability items (body size) */
+.landing .band .entry a { font-size: var(--t-body); letter-spacing: .033em; }
+@media (max-width: 900px) { .landing .band .entry a { font-size: var(--t-body); } }
+.landing .band-track .entry { padding-bottom: 1.6rem !important; }
+@media (min-width: 901px) { .about-page .portrait { width: 66%; } }
+
+/* One body style for paragraphs: the About page follows the index descriptions */
+body:not(.work-page) .project .info p,
+.about-page .bio p,
+.about-page .cv p:not(.cv-year),
+.about-page .cv-table { font-size: var(--t-body); font-weight: 500; line-height: 1.7; letter-spacing: 0; color: var(--swatch-1); }
+
+/* About on phones: tighter lines and groups */
+@media (max-width: 900px) {
+  .about-page .bio p,
+  .about-page .cv p:not(.cv-year),
+  .about-page .cv-table { line-height: 1.45; }
+  .about-page .bio p { margin-bottom: 1em; }
+  .about-page .cap-group p { line-height: 1.5; }
+  .about-page .cv { margin-top: 2.6rem; }
+  .about-page .cv h3 { margin-bottom: 1.1em; }
+  .about-page .cv .cv-year { margin-top: 1.4em; }
+  .about-page .cv-table th, .about-page .cv-table td { padding-top: .55em; padding-bottom: .55em; }
+  .about-page .link-list li { margin-bottom: 0; }
+}
+@media (max-width: 900px) {
+  .landing .band .entry a { font-size: calc(var(--t-body) * .85); }
+  .landing .band .entry .meta { font-size: calc(var(--t-label) * .9); }
+  .landing .band-track .entry { padding-bottom: 1.15rem !important; }
+}
+/* phones: the running list shows two works at a time */
+@media (max-width: 900px) {
+  .landing .band.carousel { height: 6.4rem !important; min-height: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; margin: .9rem 0 1.1rem !important; align-self: start !important;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 75%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 75%, transparent); }
+  .landing .band-track .entry { padding-bottom: 1.7rem !important; }
+}
+@media (max-width: 900px) {
+  .landing .band.carousel { height: 4.4rem !important; align-self: end !important; margin: 0 0 1.6rem !important;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent); }
+  .landing .band-track .entry { padding-bottom: .75rem !important; }
+}
