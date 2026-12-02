@@ -1749,3 +1749,7 @@ body:not(.work-page) .project .info p,
     -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent); }
   .landing .band-track .entry { padding-bottom: .75rem !important; }
 }
+/* Works filter: always one line; the type shrinks on narrow phones */
+@media (max-width: 900px) {
+  .works-filter { white-space: nowrap; font-size: min(12px, 2.95vw); }
+}
