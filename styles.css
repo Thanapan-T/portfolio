@@ -1469,9 +1469,15 @@ html.curtain-on::before { position: fixed; z-index: 10001; }
      column at full ratio, so no picture is left alone beside an empty gap) */
   body:not(.work-page) .card.three { display: block; column-count: 2; column-gap: 8px; }
   body:not(.work-page) .card.three > figure { break-inside: avoid; margin-bottom: 8px; }
-  /* pictures are the focus: no caption tags under them, tight even gaps */
-  body:not(.work-page) .card .caption { display: none; }
-  body:not(.work-page) .card { row-gap: 8px; }
+  /* pictures are the focus: they run almost to the screen edges (8px margin),
+     the first picture of a three-up card spans the full width, and the tags stay but tiny */
+  body:not(.work-page) .project .card { margin-left: -20px; margin-right: -20px; row-gap: 8px; }
+  body:not(.work-page) .card.three > figure:first-child { column-span: all; }
+  /* two-picture cards: both full width, so every project's lead pictures are the same size */
+  body:not(.work-page) .card.two { grid-template-columns: 1fr; }
+  body:not(.work-page) .card .caption {
+    margin-top: 3px; font-size: 8px; letter-spacing: .08em; color: var(--swatch-5);
+  }
   /* Freshmen Night: its two LED-wall videos are ~4.3:1, so the card stacks full width */
   body:not(.work-page) .card.mosaic { grid-template-columns: 1fr; grid-template-rows: auto; }
   body:not(.work-page) .card.mosaic .tall { grid-row: auto; }
