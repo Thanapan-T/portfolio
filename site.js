@@ -876,3 +876,42 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
     io.observe(sec);
   });
 })();
+
+/* Every page: text fades and rises into place as it comes into view
+   (after the curtain lifts). Blocks that already animate are left alone. */
+(() => {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (document.body.classList.contains('works-page')) return;   /* the Works grid has no text animation */
+  const SEL = 'main h1, main h2, main h3, main p, main dt, main dd, main li, main .caption, main td, main .tags, main .kind, main .w-kicker, main .post-title, main .post-tag,' +
+              'section h2, section h3, section p, section dt, section dd, section .caption, section .tags, footer p, footer li, footer .foot-bottom > *, .works-filter';
+  const SKIP = '.site-nav, .site-nav-bottom, .lang-toggle, .landing .band, .band-track, .bio, .cap-list, .see-more, .curtain, .reel, figure figure';
+  const els = [];
+  document.querySelectorAll(SEL).forEach(el => {          /* document order: outer blocks first */
+    if (el.closest(SKIP) || !el.textContent.trim() || el.parentElement.closest('.tx')) return;
+    el.classList.add('tx'); els.push(el);
+  });
+  let batch = [];
+  const flush = () => {
+    batch.sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top || a.getBoundingClientRect().left - b.getBoundingClientRect().left)
+         .forEach((el, i) => {
+           const d = Math.min(i * 0.06, 0.6);
+           el.style.setProperty('--tx-d', d.toFixed(2) + 's');
+           el.classList.add('tx-in');
+           setTimeout(() => el.classList.add('tx-done'), (d + 1) * 1000);   /* drop the mask once in place */
+         });
+    batch = [];
+  };
+  Promise.resolve(window.curtainDone).then(() => {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); batch.push(e.target); } });
+      if (batch.length) flush();
+    }, { rootMargin: '0px 0px -6% 0px' });
+    /* what is already on screen shows straight away; the rest as it scrolls in */
+    const vh = innerHeight * 0.94;
+    els.forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.height && r.top < vh && r.bottom > 0) batch.push(el); else io.observe(el);
+    });
+    if (batch.length) flush();
+  });
+})();
