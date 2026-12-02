@@ -263,6 +263,8 @@
       'เรขาคณิตคล้ายมณฑล รูปทรงจากการสแกน และการเคลื่อนไหวแบบเจเนอเรทีฟ สร้างใน TouchDesigner และเล่นสดไปพร้อมกับดนตรี',
     'Visuals for Diage club nights, wrapping the DJ booth and LED wall.':
       'ภาพสำหรับค่ำคืนของคลับ Diage ห่อหุ้มทั้งบูธดีเจและจอ LED',
+    'Visuals for the DJ booth and LED wall at Diage 2026, a digital arts and electronic music festival at CLOUD 11, Bangkok (31 Oct – 1 Nov 2026).':
+      'ภาพสำหรับบูธดีเจและจอ LED ในงาน Diage 2026 เทศกาลดิจิทัลอาร์ตและดนตรีอิเล็กทรอนิกส์ ที่ CLOUD 11 กรุงเทพฯ (31 ต.ค. – 1 พ.ย. 2026)',
     'Colourful bubble fields and neon line-work for Yorsab; monochrome circuitry and network textures for NVST.':
       'ทุ่งฟองสีสันและเส้นนีออนสำหรับ Yorsab ลายวงจรและเครือข่ายขาวดำสำหรับ NVST',
     'Two sets of shows: colourful bubble fields and neon line-work for Yorsab, and monochrome circuitry and network textures for NVST.':

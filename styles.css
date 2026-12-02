@@ -1540,35 +1540,16 @@ html.curtain-on::before { position: fixed; z-index: 10001; }
 /* Phones: if hiding the hero's original leaves one photo alone in its row, let it span the full width */
 @media (max-width: 900px) { #work .grid > .hero-src:first-child + figure:last-child { grid-column: 1 / -1; } }
 
-/* Laptop / desktop index: each project reads like a Cargo archive page —
-   a small one-line label (title · Thai name · type), then the description as one
-   block of body text across the right half, pictures full width below */
+/* Laptop / desktop index: each project's name + description sit in the first
+   column (under {Capabilities}), its pictures fill the rest from the Exhibition line */
 @media (min-width: 901px) {
-  body:not(.work-page) .project .cols-12 > .span-2:first-child {
-    grid-column: 7 / -1; grid-row: 1;
-    display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1.1em;
-  }
-  /* type follows {Selected Works}: the name in braces at the same size, and the
-     Thai name + type underneath like "Choose a category" */
-  body:not(.work-page) .project .span-2:first-child > h2:not(.th) {
-    flex: 0 0 100%;
-    font-size: 1.15rem; font-weight: 500; font-stretch: 100%; letter-spacing: 0; line-height: 1.3; color: var(--swatch-1);
-  }
-  body:not(.work-page) .project .span-2:first-child > h2:not(.th)::before { content: "{"; }
-  body:not(.work-page) .project .span-2:first-child > h2:not(.th)::after  { content: "}"; }
-  body:not(.work-page) .project .span-2:first-child > h2.th,
-  body:not(.work-page) .project .span-2:first-child > .kind {
-    margin: .5em 0 0; font-size: var(--t-label); font-weight: 400; line-height: 1.5;
-    text-transform: uppercase; letter-spacing: .07em; color: var(--swatch-4);
-  }
-  body:not(.work-page) .project .cols-12 > .info { grid-column: 7 / -1; grid-row: 2; margin-top: 1rem; }
+  body:not(.work-page) .project .cols-12 > .span-2:first-child { grid-column: 1 / 4; grid-row: 1; padding-right: 1.5rem; }   /* keeps long names off the pictures */
+  body:not(.work-page) .project .cols-12 > .info { grid-column: 1 / 4; grid-row: 2; margin-top: 1.6rem; padding-right: 1.5rem; }
   body:not(.work-page) .project .info p {
     margin: 0; font-size: var(--t-body); font-weight: 500; line-height: 1.55; letter-spacing: 0;
     color: var(--swatch-1); font-style: normal;
   }
   body:not(.work-page) .project .info p + p { text-indent: 3em; }   /* Cargo-style paragraph break */
-  body:not(.work-page) .project .cols-12 > .span-8 { grid-column: 1 / -1; grid-row: 3; margin-top: 2rem; }
-  /* same 1rem inset as the landing panels and Capabilities columns above, so the text lines up with theirs */
-  body:not(.work-page) .project .cols-12 > .span-2:first-child,
-  body:not(.work-page) .project .cols-12 > .info { padding: 0 1rem; }
+  body:not(.work-page) .project .cols-12 > .span-8 { grid-column: 4 / -1; grid-row: 1 / span 3; }
+  body:not(.work-page) .project .cols-12 { grid-template-rows: auto auto 1fr; }
 }
