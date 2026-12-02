@@ -1469,9 +1469,9 @@ html.curtain-on::before { position: fixed; z-index: 10001; }
      column at full ratio, so no picture is left alone beside an empty gap) */
   body:not(.work-page) .card.three { display: block; column-count: 2; column-gap: 8px; }
   body:not(.work-page) .card.three > figure { break-inside: avoid; margin-bottom: 8px; }
-  /* pictures are the focus: they run almost to the screen edges (8px margin),
+  /* pictures are the focus: they run close to the screen edges (16px margin),
      the first picture of a three-up card spans the full width, and the tags stay but tiny */
-  body:not(.work-page) .project .card { margin-left: -20px; margin-right: -20px; row-gap: 8px; }
+  body:not(.work-page) .project .card { margin-left: -12px; margin-right: -12px; row-gap: 8px; }   /* 16px from the screen edge */
   body:not(.work-page) .card.three > figure:first-child { column-span: all; }
   /* two-picture cards: both full width, so every project's lead pictures are the same size */
   body:not(.work-page) .card.two { grid-template-columns: 1fr; }
@@ -1592,3 +1592,19 @@ html.curtain-on::before { position: fixed; z-index: 10001; }
 .site-nav .left a:hover, .site-nav .right a:hover, .site-nav-bottom a:hover { background-size: 100% 1px; opacity: 1; }
 .site-nav a[aria-current], .site-nav-bottom a[aria-current] { background-size: 100% 1px; }
 .site-nav a[aria-current]:hover { opacity: .3; }
+/* Phones, work pages: same rhythm as the index — the first picture of each gallery
+   group spans the full width, the rest stack in two columns at their own ratio,
+   with small dim tags (Khon's video grid keeps its own one-column layout) */
+@media (max-width: 900px) {
+  .work-page #work .grid:not(.video-grid) { display: block; column-count: 2; column-gap: 8px; }
+  .work-page #work .grid:not(.video-grid) > figure { break-inside: avoid; margin: 0 0 8px; }
+  .work-page #work .grid:not(.video-grid) > figure:first-child,
+  .work-page #work .grid:not(.video-grid) > .hero-src:first-child + figure { column-span: all; }   /* the cover photo moved to the top: the next one leads */
+  .work-page #work .media .caption { margin-top: 3px; font-size: 8px; letter-spacing: .08em; color: var(--swatch-5); }
+  .work-page #work .grid:not(.video-grid) > figure .caption { margin-bottom: 6px; }
+}
+/* Nav: the page you are on is bright and underlined; the other places are dimmed
+   and brighten on hover */
+.site-nav a[aria-current], .site-nav a[aria-current]:hover { opacity: 1; }
+.site-nav .menu a:not([aria-current]), .site-nav .left .name:not([aria-current]) { opacity: .4; }
+.site-nav .menu a:not([aria-current]):hover, .site-nav .left .name:not([aria-current]):hover { opacity: 1; }
