@@ -820,9 +820,9 @@
   }
 
   /* Index category filter: show only the chosen category's works, dim the other list entries */
-  body[data-filter="exhibition"]   .project:not([data-cat="exhibition"]),
-  body[data-filter="live"]         .project:not([data-cat="live"]),
-  body[data-filter="illustration"] .project:not([data-cat="illustration"]) { display: none; }
+  body[data-filter="exhibition"]   .project:not([data-cat="exhibition"]):not([data-also~="exhibition"]),
+  body[data-filter="live"]         .project:not([data-cat="live"]):not([data-also~="live"]),
+  body[data-filter="illustration"] .project:not([data-cat="illustration"]):not([data-also~="illustration"]) { display: none; }
   body[data-filter="exhibition"]   .entry:not([data-cat="exhibition"]),
   body[data-filter="live"]         .entry:not([data-cat="live"]),
   body[data-filter="illustration"] .entry:not([data-cat="illustration"]) { opacity: .25; }
@@ -1045,7 +1045,7 @@
   .caption .part-key { color: var(--swatch-2); }
 
   /* About */
-  .bio-name { font-size: 1.6rem; font-weight: 500; }
+  .bio-name { font-size: 1.25rem; font-weight: 500; }
   .bio p { font-size: var(--t-lede); line-height: 1.45; }
   .cv h3 { font-size: 1.25rem; font-weight: 500; color: var(--swatch-1); }
   .cv .cv-year { font-size: var(--t-label); text-transform: uppercase; color: var(--swatch-4); margin-top: 1.4em; }
@@ -1516,6 +1516,59 @@ html.curtain-on::before { position: fixed; z-index: 10001; }
 @keyframes sm-breathe-r { 0%, 60%, 100% { transform: none; } 30% { transform: translateX(.25em); } }
 @media (max-width: 900px) { .see-more { padding-top: 2.5rem; } .see-more > hr { margin-top: 3rem; } }
 /* About: the Capabilities block, same as the index (title = body size) */
-.cv .cap-title { font-size: var(--t-body); font-weight: 500; color: var(--swatch-1); }
+.cv .cap-title { font-size: 1.25rem; font-weight: 500; color: var(--swatch-1); }
 .cv .cap-list { grid-column: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); }
 .cv .cap-group { padding: 0; }
+/* desktop / laptop: the intro and section headings keep their original, larger size */
+@media (min-width: 901px) {
+  .sel-intro h2, .capabilities h2 { font-size: 1.15rem; }
+}
+/* phones: the category icon sits in proportion with its heading (one cap-height-ish square) */
+@media (max-width: 900px) {
+  .landing .band-head .cat-icon { width: 1.2rem; height: 1.2rem; vertical-align: -.18em; }
+  .landing .band-head .roman { margin-right: .4em; }
+}
+/* Khon: low-res (960px) clips sit two across on desktop instead of full width;
+   on phones one across is already near their own size */
+@media (max-width: 900px) { .grid.video-grid { --columns: 1 !important; } }
+
+/* Work pages: photos stacked on the left, a portrait video on the right filling the same height */
+.split-video { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.2rem; align-items: stretch; }
+.split-video > .pf-video { display: flex; flex-direction: column; margin: 0 0 1.2em; }
+.split-video > .pf-video video { flex: 1 1 0; min-height: 0; height: 100%; object-fit: cover; }
+.split-video figure { margin: 0 0 1.2em; }
+/* Phones: if hiding the hero's original leaves one photo alone in its row, let it span the full width */
+@media (max-width: 900px) { #work .grid > .hero-src:first-child + figure:last-child { grid-column: 1 / -1; } }
+
+/* Laptop / desktop index: each project reads like a Cargo archive page —
+   a small one-line label (title · Thai name · type), then the description as one
+   block of body text across the right half, pictures full width below */
+@media (min-width: 901px) {
+  body:not(.work-page) .project .cols-12 > .span-2:first-child {
+    grid-column: 7 / -1; grid-row: 1;
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1.1em;
+  }
+  /* type follows {Selected Works}: the name in braces at the same size, and the
+     Thai name + type underneath like "Choose a category" */
+  body:not(.work-page) .project .span-2:first-child > h2:not(.th) {
+    flex: 0 0 100%;
+    font-size: 1.15rem; font-weight: 500; font-stretch: 100%; letter-spacing: 0; line-height: 1.3; color: var(--swatch-1);
+  }
+  body:not(.work-page) .project .span-2:first-child > h2:not(.th)::before { content: "{"; }
+  body:not(.work-page) .project .span-2:first-child > h2:not(.th)::after  { content: "}"; }
+  body:not(.work-page) .project .span-2:first-child > h2.th,
+  body:not(.work-page) .project .span-2:first-child > .kind {
+    margin: .5em 0 0; font-size: var(--t-label); font-weight: 400; line-height: 1.5;
+    text-transform: uppercase; letter-spacing: .07em; color: var(--swatch-4);
+  }
+  body:not(.work-page) .project .cols-12 > .info { grid-column: 7 / -1; grid-row: 2; margin-top: 1rem; }
+  body:not(.work-page) .project .info p {
+    margin: 0; font-size: var(--t-body); font-weight: 500; line-height: 1.55; letter-spacing: 0;
+    color: var(--swatch-1); font-style: normal;
+  }
+  body:not(.work-page) .project .info p + p { text-indent: 3em; }   /* Cargo-style paragraph break */
+  body:not(.work-page) .project .cols-12 > .span-8 { grid-column: 1 / -1; grid-row: 3; margin-top: 2rem; }
+  /* same 1rem inset as the landing panels and Capabilities columns above, so the text lines up with theirs */
+  body:not(.work-page) .project .cols-12 > .span-2:first-child,
+  body:not(.work-page) .project .cols-12 > .info { padding: 0 1rem; }
+}

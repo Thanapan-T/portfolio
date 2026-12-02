@@ -114,6 +114,7 @@
 
     // ---- captions
     'Pavilion': 'พาวิลเลียน',
+    'Pavilion — video': 'พาวิลเลียน — วิดีโอ',
     'Colour states': 'สีที่เปลี่ยนไป',
     'Night — video': 'ยามค่ำคืน — วิดีโอ',
     'Lantern': 'โคมไฟ',
@@ -165,6 +166,17 @@
     'Floor projection — video': 'การฉายภาพบนพื้น — วิดีโอ',
     'Palace scene — video': 'ฉากพระราชวัง — วิดีโอ',
     'Forest scene — video': 'ฉากป่า — วิดีโอ',
+    'Palace scene —': 'ฉากพระราชวัง —',
+    'Water floor —': 'ผืนน้ำบนพื้นเวที —',
+    'Blue spirit scene —': 'ฉากวิญญาณสีน้ำเงิน —',
+    'Fire scene —': 'ฉากไฟ —',
+    'Scene sequence —': 'ลำดับฉาก —',
+    'Whole stage —': 'มุมมองทั้งเวที —',
+    'Fire scene — video': 'ฉากไฟ — วิดีโอ',
+    'Whole stage — video': 'มุมมองทั้งเวที — วิดีโอ',
+    'Interactive stage visuals': 'ภาพบนเวทีแบบมีปฏิสัมพันธ์',
+    'Projected visuals for a Khon stage production. UWB tags track each performer, and TouchDesigner turns their positions into light on the floor that follows every dancer.': 'ภาพฉายสำหรับการแสดงโขนบนเวที นักแสดงแต่ละคนติดแท็ก UWB และ TouchDesigner เปลี่ยนตำแหน่งเป็นแสงบนพื้นที่เคลื่อนตามนักแสดงทุกคน',
+    'Passage Upon the Sea': 'นฤมิตรข้ามสมุทร',
     'Poster — fishing-tool wisdom': 'โปสเตอร์ — ภูมิปัญญาอุปกรณ์ตกปลา',
     'Identity guide': 'คู่มืออัตลักษณ์',
     'Poster — fish of the Chao Phraya estuary': 'โปสเตอร์ — ปลาปากแม่น้ำเจ้าพระยา',
@@ -217,7 +229,7 @@
       'พาวิลเลียนนิทรรศการที่ซึ่งของเก่าไม่จากไป และของใหม่ไม่หนีหาย',
     'A scaffold-and-bamboo structure draped in fabric, holding panels and a hands-on activity table, designed as a meeting place for past and present.':
       'โครงสร้างนั่งร้านและไม้ไผ่คลุมด้วยผ้า รองรับแผงนิทรรศการและโต๊ะกิจกรรมให้ลงมือทำ ออกแบบให้เป็นจุดพบกันของอดีตและปัจจุบัน',
-    'A garden of glowing lanterns based on the Thai idiom “อย่าชิงสุกก่อนห่าม” — don’t pick the fruit before it is ripe.':
+    'A garden of glowing lanterns based on the Thai idiom “อย่าชิงสุกก่อนห่าม”: don’t pick the fruit before it is ripe.':
       'สวนโคมไฟเรืองแสงที่ตีความจากสำนวนไทย “อย่าชิงสุกก่อนห่าม”',
     'Translucent forms on slender stands shift through colour as people gather around them, inviting patience over haste.':
       'รูปทรงโปร่งแสงบนเสาเรียวเปลี่ยนสีไปเมื่อผู้คนเข้ามาล้อมรอบ ชวนให้รอคอยมากกว่าเร่งรีบ',
@@ -312,6 +324,8 @@
     '3D Modelling': 'การขึ้นโมเดล 3D',
     'Education': 'การศึกษา',
     'Communication Design, Faculty of Architecture': 'สาขาการออกแบบนิเทศศิลป์ คณะสถาปัตยกรรมศาสตร์',
+    'Assumption Samutprakarn (ACSP)': 'โรงเรียนอัสสัมชัญสมุทรปราการ (ACSP)',
+    'Business-Math Major': 'แผนการเรียนศิลป์คำนวณ (ธุรกิจ-คณิต)',
     'Visual performance & Live A/V': 'การแสดงภาพและภาพ-เสียงสด',
     ', live visuals for Cool Dub Club, Bangkok, Thailand': ' ภาพสดสำหรับ Cool Dub Club กรุงเทพฯ',
     'DJ, Switzerland': 'ดีเจ สวิตเซอร์แลนด์',
@@ -324,6 +338,7 @@
     'Title': 'ชื่อผลงาน',
     'Role': 'บทบาท',
     'Location': 'สถานที่',
+    'Artist location': 'ประเทศของศิลปิน',
     'Thailand': 'ประเทศไทย',
     'Switzerland': 'สวิตเซอร์แลนด์',
     'Fabrication Design': 'การออกแบบงานประดิษฐ์',

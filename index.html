@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,300..700;1,100..125,300..700&family=Noto+Sans+Thai:wght@400;600&display=block" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&(sessionStorage.getItem("curtain")||!sessionStorage.getItem("introSeen")||(performance.getEntriesByType("navigation")[0]||{}).type==="reload"))document.documentElement.classList.add("curtain-on")}catch(e){}</script>
+<script>try{var g=sessionStorage.getItem("grain");if(g)document.documentElement.style.setProperty("--grain","url("+g+")")}catch(e){}try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&(sessionStorage.getItem("curtain")||!sessionStorage.getItem("introSeen")||(performance.getEntriesByType("navigation")[0]||{}).type==="reload"))document.documentElement.classList.add("curtain-on")}catch(e){}</script>
 </head>
 <body>
 <!-- Sticky nav (difference blend) -->
@@ -48,6 +48,7 @@
       <img style="--pos-m:50% 58%" src="media/01/02.jpg" alt="" loading="lazy">
     </div>
     <div class="reel b2" data-pick="live" aria-hidden="true">
+      <video style="--pos-m:50% 50%" muted loop playsinline preload="none" poster="media/17/v2.jpg" data-src="media/17/v2.mp4"></video>
       <video style="--pos-m:50% 50%" muted loop playsinline preload="none" poster="media/15/v1.jpg" data-src="media/15/v1.mp4"></video>
       <video style="--pos-m:50% 50%" muted loop playsinline preload="none" poster="media/04/v4.jpg" data-src="media/04/v4.mp4"></video>
       <img style="--pos-m:50% 55%" src="media/06/09.jpg" alt="" loading="lazy">
@@ -79,18 +80,20 @@
       </div>
       <div>
           <div class="entry" data-cat="exhibition"><h2>3</h2><a href="#project-1" data-videos="media/01/v1.mp4 media/01/v2.mp4">Dripping Water<br>Wears Away<br>the Stone</a><br><span class="meta">2025</span></div>
-          <div class="entry" data-cat="exhibition"><h2>4</h2><a href="#project-2">Up on<br>the River</a><br><span class="meta">2026</span></div>
+          <div class="entry" data-cat="exhibition"><h2>4</h2><a href="#project-2" data-videos="media/02/v1.mp4 media/02/v2.mp4">Up on<br>the River</a><br><span class="meta">2026</span></div>
+          <div class="entry" data-cat="exhibition"><h2>5</h2><a href="#project-17" data-videos="media/17/v2.mp4 media/17/v6.mp4 media/17/v8.mp4">Passage Upon<br>the Sea</a><br><span class="meta">2026</span></div>
       </div>
     </div>
     <!-- II Live Visuals & Stage -->
     <div class="band b2">
       <div>
-          <div class="entry" data-cat="live"><h2>1</h2><a href="#project-15" data-videos="media/15/v1.mp4 media/15/v2.mp4">Chaxxi</a><br><span class="meta">2025</span></div>
-          <div class="entry" data-cat="live"><h2>2</h2><a href="#project-5" data-image="media/05/04.jpg" data-pos="72% 45%">Freshmen<br>Night</a><br><span class="meta">2026</span></div>
+          <div class="entry" data-cat="live"><h2>1</h2><a href="#project-17" data-videos="media/17/v2.mp4 media/17/v6.mp4 media/17/v8.mp4">Passage Upon<br>the Sea</a><br><span class="meta">2026</span></div>
+          <div class="entry" data-cat="live"><h2>2</h2><a href="#project-15" data-videos="media/15/v1.mp4 media/15/v2.mp4">Chaxxi</a><br><span class="meta">2025</span></div>
+          <div class="entry" data-cat="live"><h2>3</h2><a href="#project-5" data-image="media/05/04.jpg" data-pos="72% 45%">Freshmen<br>Night</a><br><span class="meta">2026</span></div>
       </div>
       <div>
-          <div class="entry" data-cat="live"><h2>3</h2><a href="#project-4" data-videos="media/04/v1.mp4 media/04/v2.mp4 media/04/v3.mp4 media/04/v4.mp4">RamaDub</a><br><span class="meta">Ongoing</span></div>
-          <div class="entry" data-cat="live"><h2>4</h2><a href="#project-6">Diage</a><br><span class="meta">Ongoing</span></div>
+          <div class="entry" data-cat="live"><h2>4</h2><a href="#project-4" data-videos="media/04/v1.mp4 media/04/v2.mp4 media/04/v3.mp4 media/04/v4.mp4">RamaDub</a><br><span class="meta">Ongoing</span></div>
+          <div class="entry" data-cat="live"><h2>5</h2><a href="#project-6">Diage</a><br><span class="meta">Ongoing</span></div>
       </div>
     </div>
     <!-- III Illustration -->
@@ -177,7 +180,7 @@
       <p class="kind"><svg class="cat-icon sm ic-hex" viewBox="-20 -20 40 40" aria-hidden="true"><path fill-rule="evenodd" d="M0-18 15.588-9V9L0 18-15.588 9V-9ZM0-12.934-11.202-6.468V6.468L0 12.934 11.202 6.468V-6.468ZM0-7.38 6.391-3.69V3.69L0 7.38-6.391 3.69V-3.69Z"/></svg>Light installation</p>
     </div>
     <div class="span-2 info">
-      <p class="lede">A garden of glowing lanterns based on the Thai idiom “อย่าชิงสุกก่อนห่าม” — don’t pick the fruit before it is ripe.</p>
+      <p class="lede">A garden of glowing lanterns based on the Thai idiom “อย่าชิงสุกก่อนห่าม”: don’t pick the fruit before it is ripe.</p>
       <p>Translucent forms on slender stands shift through colour as people gather around them, inviting patience over haste.</p>
     </div>
     <div class="span-8">
@@ -222,8 +225,9 @@
       <p>The work traces water moving from murky translucency to luminous purity — a symbol of “stop and change”, reminding us that purity is only achieved through deliberate effort and creative reimagination.</p>
     </div>
     <div class="span-8">
-      <div class="card one">
-        <figure><a class="thumb" href="work/02.html"><img src="media/02/04.jpg" alt="Up on the River suspended and lit against black" loading="lazy" style="--r:16/9"></a><figcaption class="caption">Up on the River</figcaption></figure>
+      <div class="card two">
+        <figure><a class="thumb" href="work/02.html"><img src="media/02/04.jpg" alt="Up on the River suspended and lit against black" loading="lazy"></a><figcaption class="caption">Up on the River</figcaption></figure>
+        <figure><a class="thumb" href="work/02.html"><video data-autoplay muted loop playsinline preload="none" poster="media/02/v1.jpg" src="media/02/v1.mp4"></video></a><figcaption class="caption">Installation — video</figcaption></figure>
       </div>
     </div>
   </div>
@@ -231,6 +235,24 @@
 
 <!-- 15 — Chaxxi Audio-Reactive Poster · Live Visuals
      TODO: description written from the video — replace with your own words. -->
+<!-- 17 — Passage Upon the Sea (Khon) · first of Live Visuals -->
+<section class="page project" id="project-17" data-cat="live" data-also="exhibition" data-featured>
+  <hr>
+  <div class="cols-12">
+    <div class="span-2"><h2>Passage Upon the Sea</h2><p class="kind"><svg class="cat-icon sm ic-circle" viewBox="-20 -20 40 40" aria-hidden="true"><path fill-rule="evenodd" d="M18 0A18 18 0 1 1-18 0 18 18 0 1 1 18 0ZM12.829 0A12.829 12.829 0 1 0-12.829 0 12.829 12.829 0 1 0 12.829 0Z"/><path class="core" d="M6.351 0A6.351 6.351 0 1 1-6.351 0 6.351 6.351 0 1 1 6.351 0Z"/></svg>Interactive stage visuals</p></div>
+    <div class="span-2 info">
+      <p class="lede">Projected visuals for a Khon stage production. UWB tags track each performer, and TouchDesigner turns their positions into light on the floor that follows every dancer.</p>
+    </div>
+    <div class="span-8">
+      <div class="card three">
+        <figure><a class="thumb" href="work/17.html"><video data-autoplay muted loop playsinline preload="none" poster="media/17/v2.jpg" src="media/17/v2.mp4"></video></a><figcaption class="caption">Palace scene — video</figcaption></figure>
+        <figure><a class="thumb" href="work/17.html"><video data-autoplay muted loop playsinline preload="none" poster="media/17/v6.jpg" src="media/17/v6.mp4"></video></a><figcaption class="caption">Fire scene — video</figcaption></figure>
+        <figure><a class="thumb" href="work/17.html"><video data-autoplay muted loop playsinline preload="none" poster="media/17/v8.jpg" src="media/17/v8.mp4"></video></a><figcaption class="caption">Whole stage — video</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="page project" id="project-15" data-cat="live">
   <hr>
   <div class="cols-12">
@@ -254,10 +276,6 @@
   <div class="cols-12">
     <div class="span-2"><h2>Freshmen Night</h2><p class="kind"><svg class="cat-icon sm ic-circle" viewBox="-20 -20 40 40" aria-hidden="true"><path fill-rule="evenodd" d="M18 0A18 18 0 1 1-18 0 18 18 0 1 1 18 0ZM12.829 0A12.829 12.829 0 1 0-12.829 0 12.829 12.829 0 1 0 12.829 0Z"/><path class="core" d="M6.351 0A6.351 6.351 0 1 1-6.351 0 6.351 6.351 0 1 1 6.351 0Z"/></svg>Key visual &amp; stage visuals</p></div>
     <div class="span-2 info">
-      <div class="parts"><span class="parts-head">Two works, one event</span><br>
-        Event key visual<br>
-        Stage visuals for Violette Wautier
-      </div>
       <p class="lede">Two pieces for the Freshmen Night 2026 concert: the key visual for the whole event, and the LED stage visuals for Violette Wautier’s set.</p>
     </div>
     <div class="span-8">
@@ -300,10 +318,6 @@
   <div class="cols-12">
     <div class="span-2"><h2>Diage</h2><p class="kind"><svg class="cat-icon sm ic-circle" viewBox="-20 -20 40 40" aria-hidden="true"><path fill-rule="evenodd" d="M18 0A18 18 0 1 1-18 0 18 18 0 1 1 18 0ZM12.829 0A12.829 12.829 0 1 0-12.829 0 12.829 12.829 0 1 0 12.829 0Z"/><path class="core" d="M6.351 0A6.351 6.351 0 1 1-6.351 0 6.351 6.351 0 1 1 6.351 0Z"/></svg>Club visuals</p></div>
     <div class="span-2 info">
-      <div class="parts"><span class="parts-head">Two artists, one event</span><br>
-        Visuals for Yorsab<br>
-        Visuals for NVST
-      </div>
       <p class="lede">Visuals for Diage club nights, wrapping the DJ booth and LED wall.</p>
       <p>Colourful bubble fields and neon line-work for Yorsab; monochrome circuitry and network textures for NVST.</p>
     </div>

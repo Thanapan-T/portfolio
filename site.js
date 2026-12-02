@@ -29,7 +29,11 @@ window.curtainDone = (() => {
   const line = curtain.firstChild;
 
   /* film grain on the curtain: one small noise tile, made once, shared as --grain */
+  /* the tile is kept for the session so every page shows the same grain, and the
+     <head> snippet can put it on the black cover from the very first frame */
   try {
+    const kept = read('grain');
+    if (kept) { root.style.setProperty('--grain', `url(${kept})`); throw 0; }
     const c = document.createElement('canvas');
     c.width = c.height = 160;
     const g = c.getContext('2d'), img = g.createImageData(160, 160), d = img.data;
@@ -40,7 +44,9 @@ window.curtainDone = (() => {
       d[i + 3] = 255;
     }
     g.putImageData(img, 0, 0);
-    root.style.setProperty('--grain', `url(${c.toDataURL()})`);
+    const url = c.toDataURL();
+    root.style.setProperty('--grain', `url(${url})`);
+    store('grain', url);
   } catch (e) {}
   const fill = (text, letters) => {
     const chars = ['{', ...(letters ? [...text] : [text]), '}'];
@@ -201,7 +207,8 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
       let cat = location.hash.slice(1);
       cat = alias[cat] || cat;
       if (!cats.includes(cat)) cat = 'all';
-      posts.forEach(p => { p.hidden = cat !== 'all' && p.dataset.cat !== cat; });
+      /* data-also lists any extra categories a work belongs to (e.g. Passage Upon the Sea: live + exhibition) */
+      posts.forEach(p => { p.hidden = cat !== 'all' && p.dataset.cat !== cat && !(p.dataset.also || '').split(' ').includes(cat); });
       const empty = document.querySelector('.works-empty');
       if (empty) empty.classList.toggle('show', ![...posts].some(p => !p.hidden));
       document.querySelectorAll('.site-nav .center a, .works-filter a').forEach(a => {
