@@ -66,9 +66,11 @@ window.curtainDone = (() => {
     if (still || (!label && !first)) { root.classList.remove('curtain-on'); return; }
     document.body.appendChild(curtain);
     root.classList.remove('curtain-on');
+    /* let the new page paint once before the curtain moves, so the slide starts smoothly */
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
     if (label) {                                   /* continuing a page change: text already in place */
       if (label === '-') line.innerHTML = ''; else fill(tr(label), false);
-      await new Promise(r => setTimeout(r, 80));
+      if (label !== '-') await new Promise(r => setTimeout(r, 80));   /* work pages ('-'): no pause */
     } else {                                       /* opening sequence: letters rise in */
       const chars = fill('Thanapan Tiratatri', true);
       if (document.fonts) await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 700))]);
@@ -76,9 +78,10 @@ window.curtainDone = (() => {
       await new Promise(r => setTimeout(r, 200));
     }
     const chars = [...line.children];
+    const quick = label === '-';                   /* opening a work page: a quicker plain slide */
     run(chars, [{ transform: 'none' }, { transform: 'translateY(-110%)' }], { duration: 400, easing: 'cubic-bezier(.55, 0, .75, .2)' }, 10);
     await curtain.animate([{ transform: 'none' }, { transform: 'translateY(-100%)' }],
-      { duration: 700, easing: EASE_IO, delay: 120, fill: 'both' }).finished;
+      { duration: quick ? 400 : 700, easing: EASE_IO, delay: quick ? 30 : 120, fill: 'both' }).finished;
     curtain.remove();
   };
 
@@ -100,14 +103,15 @@ window.curtainDone = (() => {
     leaving = true;
     store('curtain', label || '-');                 /* '-' = curtain with no word */
     if (window.lenis) window.lenis.stop();
+    document.querySelectorAll('video').forEach(v => v.pause());   /* free the GPU for the slide */
     const chars = label ? fill(tr(label), false) : (line.innerHTML = '', []);
     chars.forEach(c => (c.style.transform = 'translateY(110%)'));
     document.body.appendChild(curtain);
     const go = () => { location.href = a.href; };
-    curtain.animate([{ transform: 'translateY(100%)' }, { transform: 'none' }], { duration: 550, easing: EASE_IO, fill: 'both' })
+    curtain.animate([{ transform: 'translateY(100%)' }, { transform: 'none' }], { duration: label ? 550 : 340, easing: EASE_IO, fill: 'both' })
       .finished.then(() => run(chars, [{ transform: 'translateY(110%)' }, { transform: 'none' }], { duration: 400, easing: EASE_OUT }, 25))
       .then(go);
-    setTimeout(go, 1500);   /* safety if animations stall */
+    setTimeout(go, label ? 1500 : 900);   /* safety if animations stall */
   }, true);
 
   /* back/forward cache: never come back to a closed curtain */
@@ -185,7 +189,8 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
       else v.pause();
     });
   }, { threshold: 0.25 });
-  vids.forEach(v => io.observe(v));
+  /* start only once the curtain has lifted: loading and decoding videos under it makes the slide stutter */
+  Promise.resolve(window.curtainDone).then(() => vids.forEach(v => io.observe(v)));
 
   /* Sound toggle */
   document.querySelectorAll('.sound-btn').forEach(btn => {
