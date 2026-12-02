@@ -229,10 +229,10 @@
       'พาวิลเลียนนิทรรศการที่ซึ่งของเก่าไม่จากไป และของใหม่ไม่หนีหาย',
     'A scaffold-and-bamboo structure draped in fabric, holding panels and a hands-on activity table, designed as a meeting place for past and present.':
       'โครงสร้างนั่งร้านและไม้ไผ่คลุมด้วยผ้า รองรับแผงนิทรรศการและโต๊ะกิจกรรมให้ลงมือทำ ออกแบบให้เป็นจุดพบกันของอดีตและปัจจุบัน',
-    'A garden of glowing lanterns based on the Thai idiom “อย่าชิงสุกก่อนห่าม”: don’t pick the fruit before it is ripe.':
-      'สวนโคมไฟเรืองแสงที่ตีความจากสำนวนไทย “อย่าชิงสุกก่อนห่าม”',
-    'Translucent forms on slender stands shift through colour as people gather around them, inviting patience over haste.':
-      'รูปทรงโปร่งแสงบนเสาเรียวเปลี่ยนสีไปเมื่อผู้คนเข้ามาล้อมรอบ ชวนให้รอคอยมากกว่าเร่งรีบ',
+    'A light interactive installation about patience between people and nature. It looks at how rushing for more spoils the result, using the growth of fruit as a lesson: things turn out best when they are given time to grow.':
+      'งานศิลปะจัดวางแสงแบบอินเทอร์แอคทีฟ ว่าด้วยความอดทนระหว่างมนุษย์กับธรรมชาติ ผลงานใช้การเติบโตของผลไม้เป็นบทเรียนว่า การเร่งรีบเพราะอยากได้มากเกินไปทำให้ผลลัพธ์เสีย สิ่งต่าง ๆ จะดีที่สุดเมื่อได้เวลาเติบโต',
+    'Light and sound mark each stage of growth. When visitors step too close, the growth stops; when they step back, it starts again. Rushing nature does harm, while patience lets life flourish.':
+      'แสงและเสียงบอกแต่ละระยะของการเติบโต เมื่อผู้ชมเข้าใกล้เกินไป การเติบโตจะหยุดลง และเมื่อถอยออกมา ก็เริ่มต้นอีกครั้ง การเร่งธรรมชาติก่อให้เกิดผลเสีย ส่วนความอดทนช่วยให้ชีวิตงอกงาม',
     'An interactive media installation exploring impermanence, human effort and natural erosion, based on the Thai idiom “น้ำหยดลงหินทุกวัน หินมันยังกร่อน”.':
       'อินสตอลเลชันสื่อแบบมีปฏิสัมพันธ์ที่สำรวจความไม่เที่ยง ความพยายามของมนุษย์ และการกัดกร่อนตามธรรมชาติ จากสำนวนไทย “น้ำหยดลงหินทุกวัน หินมันยังกร่อน”',
     'A constant stream of water droplets strikes an electronic sensor, driving real-time visuals that shift continuously and mirror gradual decay. Spectators can intervene to stop the flow and shield the sculpture from erosion, but the system always resumes its cycle.':

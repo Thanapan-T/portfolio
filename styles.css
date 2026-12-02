@@ -1609,3 +1609,29 @@ html.curtain-on::before { position: fixed; z-index: 10001; }
 .site-nav a[aria-current], .site-nav a[aria-current]:hover { opacity: 1; }
 .site-nav .menu a:not([aria-current]), .site-nav .left .name:not([aria-current]) { opacity: .4; }
 .site-nav .menu a:not([aria-current]):hover, .site-nav .left .name:not([aria-current]):hover { opacity: 1; }
+/* Work pages: "Overview" is a label like CLIENT / PARTNER and EXPERTISE above it */
+.work-page .project .w-text p.w-sec {
+  margin: 0 0 .35rem; font-size: var(--t-label); text-transform: uppercase;
+  letter-spacing: .07em; line-height: 1.5; color: var(--swatch-4);
+}
+
+/* Work pages: roomier text column (rows breathe like a spec sheet) */
+.work-page .w-head h2 { margin-bottom: .4rem; }
+.work-page .w-meta { margin: 2.6rem 0 2rem; }
+.work-page .w-meta dt { padding-top: 1.3rem; }
+.work-page .w-meta dd { margin-top: .55rem; padding-bottom: 1.3rem; line-height: 1.6; }
+.work-page .project .w-text p.w-sec { margin-bottom: 1rem; }
+.work-page .w-text p:not(.w-sec) { line-height: 1.75; margin: 0 0 1.4em; }
+@media (min-width: 901px) { .work-page .w-head, .work-page .info.w-text { padding-right: 1.6rem; } }
+body.work-page .project .span-2.w-head > h2:not(.th) { font-size: clamp(2.4rem, 3.2vw, 3.6rem); line-height: 1; letter-spacing: -.015em; font-stretch: 110%; margin: 0 0 .8rem; overflow-wrap: break-word; }
+body.work-page .w-head .w-kicker { margin-bottom: 1.4rem; }
+@media (max-width: 900px) { body.work-page .project .span-2.w-head > h2:not(.th) { font-size: 2.6rem; } }
+/* more air in the work-page text column */
+body.work-page .w-meta { margin: 3.4rem 0 2.6rem; }
+body.work-page .w-meta dt { padding-top: 2rem; }
+body.work-page .w-meta dd { margin-top: .9rem; padding-bottom: 2rem; line-height: 1.75; }
+body.work-page .project .w-text p.w-sec { margin-bottom: 1.6rem; }
+body.work-page .w-text p:not(.w-sec) { line-height: 1.9; margin: 0 0 1.8em; }
+@media (min-width: 901px) { body.work-page .w-head { padding-right: 1rem; } body.work-page .info.w-text { padding-right: 2.4rem; } }
+body.work-page .w-meta dd.names-2 { columns: 2; column-gap: 1rem; }
+@media (min-width: 901px) and (max-width: 1599px) { body.work-page .w-meta dd.names-2 { columns: 1; } }
