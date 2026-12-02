@@ -1561,7 +1561,8 @@ html.curtain-on::before { position: fixed; z-index: 10001; }
 @media (min-width: 901px) {
   body:not(.work-page) .landing .band-head { padding-top: 2.6rem; }
   /* {Selected Works} drops to the same line as the category names */
-  body:not(.work-page) .landing .sel-intro { padding-top: 5.1rem; }   /* same line as the category names */
+  body:not(.work-page) .landing .sel-intro { padding-top: 3.5rem; display: flex; flex-direction: column-reverse; justify-content: flex-end; }   /* {Selected Works} on the category-name line */
+  body:not(.work-page) .landing .sel-intro p { margin: 0 0 .5em; }   /* "Choose a category" sits above it */
   /* {Selected Works} at the same size and cut as the category names */
   body:not(.work-page) .landing .sel-intro h2 {
     font-size: var(--t-display); font-weight: 500; line-height: 1.02;
