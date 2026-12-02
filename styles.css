@@ -309,6 +309,10 @@
   .site-nav .sep { margin: 0 .35em; }
   .site-nav .left   { justify-self: start; }
   .site-nav .left .name { margin-right: 20px; }
+  /* the page you are on is greyed out, so the places you can go stand out */
+  .site-nav a[aria-current] { opacity: .3; }
+  .site-nav a[aria-current]:hover { opacity: .5; }
+  .site-nav .menu .sep { opacity: .3; margin: 0 .4em; }
   .site-nav .center { justify-self: center; }
   .site-nav .right  { justify-self: end; grid-column: -2 / -1; }   /* always the last column, even with no centre */
   /* push page content below the bar */
@@ -316,13 +320,6 @@
 
   .site-nav .right .menu { display: none; }
   .site-nav .right { text-align: right; }
-  .site-nav .nav-local {
-    display: block; margin-top: 8px;
-    font-size: 11px; color: #8a8a8a;
-    font-variant-numeric: tabular-nums;   /* seconds tick without the line jiggling */
-  }
-  .site-nav .nav-clock { margin-left: 1em; }
-  @media (max-width: 900px) { .site-nav .nav-local { display: none; } }
 
   /* Small laptops / landscape tablets: drop the role so the bar fits one line */
   @media (max-width: 1200px) and (min-width: 901px) {
@@ -539,8 +536,7 @@
     gap: .55em;
     padding: .9em 0;
     border-bottom: 1px solid var(--swatch-5);
-    text-transform: uppercase;
-    letter-spacing: .03em;
+    letter-spacing: .02em;
   }
   .link-list .lower { text-transform: none; letter-spacing: .02em; }
   .link-list svg {
@@ -567,7 +563,27 @@
   .cv p { margin: 0; }
   .cv .cv-year { margin-top: 1.25em; font-weight: 600; color: var(--swatch-2); }
   .cv h3 + .cv-year { margin-top: 0; }
+  .cv .cv-role { display: block; margin: .15em 0 .7em; color: var(--swatch-4); }   /* role under a project */
   .cv a { text-decoration: underline; text-decoration-color: var(--swatch-5); text-underline-offset: .2em; }
+
+  /* About: Exhibition & Events — ruled table with an inverted header row */
+  .cv-table { width: 100%; border-collapse: collapse; font-size: .9em; line-height: 1.35; }
+  .cv-table th, .cv-table td { padding: .3em .6em .3em 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--swatch-5); }
+  .cv-table th { background: none; color: var(--swatch-4); font-weight: 400; font-size: var(--t-label); text-transform: uppercase; letter-spacing: .07em; padding-left: .4em; border-bottom-color: var(--swatch-4); }   /* header = grey label over a line, like the years */
+  .cv-table td:first-child { padding-left: .4em; white-space: nowrap; color: var(--swatch-3); font-variant-numeric: tabular-nums; }
+  .cv-table th:first-child { width: 7em; }
+  .cv-table th:last-child { width: 38%; }
+  .cv-table td:last-child { color: var(--swatch-3); }
+  .cv-table a { text-decoration: none; color: var(--swatch-1); }
+  .cv-table a:hover { color: #fff; text-decoration: underline; text-decoration-color: var(--swatch-4); }
+  @media (max-width: 600px) {
+    /* phones: role drops under the title instead of a squeezed third column */
+    .cv-table th:last-child { display: none; }
+    .cv-table tr { display: grid; grid-template-columns: 4.5em 1fr; border-bottom: 1px solid var(--swatch-5); }
+    .cv-table th, .cv-table td { border-bottom: 0; }
+    .cv-table thead tr { background: none; border-bottom-color: var(--swatch-4); }
+    .cv-table td:last-child { grid-column: 2; padding-top: 0; }
+  }
 
   @media (max-width: 900px) {
     .about-wrap { grid-template-columns: 1fr; row-gap: 3rem; padding: 64px 16px 0; }
@@ -607,8 +623,8 @@
   .mw-grid { columns: 4; column-gap: .6rem; }
   .mw-card { display: block; break-inside: avoid; margin-bottom: 1.2rem; text-align: center; }
   .mw-card:hover { opacity: 1; }
-  .mw-card img { display: block; width: 100%; height: auto; opacity: .45; filter: saturate(.6); transition: opacity .3s ease, filter .3s ease; }
-  .mw-card:hover img { opacity: 1; filter: none; }
+  .mw-card img, .mw-card video { display: block; width: 100%; height: auto; opacity: .45; filter: saturate(.6); transition: opacity .3s ease, filter .3s ease; }
+  .mw-card:hover img, .mw-card:hover video { opacity: 1; filter: none; }
   .mw-title { margin: .6em 0 0; font-size: .85rem; color: var(--swatch-4); transition: color .3s ease; }
   .mw-card:hover .mw-title { color: var(--swatch-1); }
 
@@ -699,7 +715,10 @@
   @media (max-width: 900px) {
     .foot-links, .foot-bottom { grid-template-columns: 1fr 1fr; row-gap: 1rem; }
     .foot-links > *, .foot-bottom > * { grid-column: auto; }
-    .foot-name { grid-column: 1 / -1; }
+    .foot-name { grid-column: 1 / -1; margin-bottom: 1.4rem; }   /* the name stands apart from the link groups */
+    /* bottom line: © and place on the left, Top ↑ at the right end, one row */
+    .foot-bottom { display: flex; align-items: baseline; gap: 0 .8rem; flex-wrap: wrap; font-size: .85em; }
+    .foot-bottom > a { margin-left: auto; }
   }
 
   /* Works page filter on phones: centred under the top bar */
@@ -908,12 +927,14 @@
   /* Landing: works lists as vertical carousels (site.js builds .band-track
      with the list twice and loops it) — desktop and phones */
   .landing .band.carousel {
-    display: block;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     height: 17rem;
     overflow: hidden;
     -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
             mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
   }
+  .band-col { min-width: 0; overflow: hidden; }
   .band-track { will-change: transform; }
   .band-track .entry { margin: 0 !important; padding-bottom: 1.6rem; }
   /* the work being pointed at slides to the middle; the rest step back */
@@ -980,7 +1001,7 @@
   }
 
   /* Landing */
-  .sel-intro h2 { font-size: 1.15rem; font-weight: 500; }
+  .sel-intro h2 { font-size: var(--t-body); font-weight: 500; }   /* same as the work titles below */
   .sel-intro p  { font-size: var(--t-label); text-transform: uppercase; color: var(--swatch-4); line-height: 1.5; }
   .landing .band-head h2 {
     font-size: var(--t-display); font-weight: 500; line-height: 1.02;
@@ -1228,16 +1249,27 @@
   /* Index: Capabilities block + "Selected Works" heading before the projects.
      Label sits in the title column; the lists start where the images do. */
   .capabilities { padding-top: 0; padding-bottom: 3rem; }
-  .capabilities h2 { margin: 0; font-size: 1.15rem; font-weight: 500; color: var(--swatch-1); }
+  .capabilities h2 { margin: 0; font-size: var(--t-body); font-weight: 500; color: var(--swatch-1); }   /* = {Selected Works} */
   .cap-list {
     grid-column: 5 / -1;
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter);
   }
-  .cap-group p { margin: 0; font-size: var(--t-body); line-height: 1.55; color: var(--swatch-2); }
+  .cap-group p { margin: 0; font-size: var(--t-body); font-weight: 500; line-height: 1.55; color: var(--swatch-1); }   /* = work titles */
   .cap-group .cap-head {
     margin-bottom: .9em; font-size: var(--t-label); text-transform: uppercase;
     letter-spacing: .07em; color: var(--swatch-4);
   }
+  /* slide-in (site.js wraps each line in .cap-line): the line glides in from
+     the left behind a mask, staggered by --d */
+  .cap-anim .cap-mask { overflow: hidden; }
+  .cap-anim .cap-line {
+    display: inline-block;
+    transform: translateX(-105%);
+    opacity: 0;
+    transition: transform .9s cubic-bezier(.22, 1, .36, 1), opacity .5s ease;
+    transition-delay: var(--d, 0s);
+  }
+  .cap-anim.in .cap-line { transform: none; opacity: 1; }
   /* desktop: the same four columns as the landing above, each group under its
      category band and inset like the band text */
   @media (min-width: 901px) {
@@ -1247,7 +1279,16 @@
     .cap-group { padding: 0 1rem; }
   }
   @media (max-width: 900px) {
-    .cap-list { grid-template-columns: 1fr 1fr; row-gap: 1.6rem; }
+    /* phones: the three groups side by side in one row */
+    .cap-list { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 12px; }
+    /* same type sizes as the landing lists (titles = body, heads = label) */
+    .cap-group .cap-head { line-height: 1.4; }
+    .cap-group .cap-head .cat-icon { display: block; margin-bottom: .45em; }
+  }
+  @media (max-width: 600px) {
+    /* "Live Visuals & Stage" takes two lines here: give every head that room
+       (icon + two lines) so the three lists start level */
+    .cap-group .cap-head { min-height: 4.5em; }
   }
 
   /* Custom cursor (site.js): dot → category icon over a work, plus an action
@@ -1284,6 +1325,9 @@
   }
   .cursor.is-cat .cursor-label { left: 26px; }
   .cursor.is-action .cursor-label { opacity: 1; transform: translate(0, -50%); }
+  /* over "{ See more }": the dot swells into a disc that inverts the text under it */
+  .cursor.is-blob:not(.is-cat) .cursor-dot { scale: 6; transition: opacity .3s ease, scale .5s cubic-bezier(.22, 1, .36, 1); }
+  .cursor.is-blob .cursor-label { opacity: 0; }
   /* Expertise: list items rest dimmed; hovering a category lights up only its items */
   .expertise > div { cursor: default; }
   .expertise > div p:not(.ex-group) { color: var(--swatch-4); transition: color .3s ease; }
@@ -1316,13 +1360,14 @@
 /* Curtain: opening sequence + page transitions (site.js). html.curtain-on is
    set in <head> so the page never flashes before the curtain is up. */
 html.curtain-on::after {
-  content: ""; position: fixed; inset: 0; z-index: 10000; background: var(--bg);
+  content: ""; position: fixed; inset: 0; z-index: 10000; background: #000;
 }
 .curtain {
   position: fixed; inset: 0; z-index: 10000;
   display: flex; align-items: center; justify-content: center;
-  background: var(--bg); color: #e6e6e6;
+  background: #000; color: #e6e6e6;          /* pure black under the grain */
   pointer-events: all; will-change: transform;
+  overflow: hidden;                 /* keeps the oversized grain layer inside the curtain */
 }
 .curtain-line {
   display: flex; overflow: hidden; padding: .08em .1em .14em;
@@ -1330,4 +1375,147 @@ html.curtain-on::after {
   letter-spacing: -.01em; line-height: 1; white-space: nowrap;
 }
 .curtain-ch { display: inline-block; will-change: transform; }
+/* film grain over the curtain (tile made in site.js as --grain); it jumps
+   to a new offset a few times a second so it flickers like film */
+.curtain::after,
+html.curtain-on::before {
+  content: ""; position: absolute; inset: -15%;   /* just enough overscan for the jitter; a 4x-screen layer was heavy on the GPU */
+  background-image: var(--grain, none);
+  opacity: .2; pointer-events: none;
+  animation: grain .6s steps(6) infinite;
+}
+html.curtain-on::before { position: fixed; z-index: 10001; }
+@keyframes grain {                  /* offsets stay inside the 15% overscan (11% of 1.3x = 14.3%) */
+  0%   { transform: translate(0, 0); }
+  17%  { transform: translate(-8%, 5%); }
+  33%  { transform: translate(6%, -9%); }
+  50%  { transform: translate(-4%, 11%); }
+  67%  { transform: translate(10%, 3%); }
+  83%  { transform: translate(-11%, -6%); }
+  100% { transform: translate(3%, 8%); }
+}
 .cursor { z-index: 10001; }
+
+/* Phones: the landing fits one screen — intro + name side by side on top,
+   then the three categories as three equal panels (reel behind heading + list) */
+@media (max-width: 900px) {
+  body:not(.work-page) > header#top {
+    height: 100vh; height: 100svh;
+    display: flex; flex-direction: column;
+    padding-bottom: 0;              /* no empty strip before Capabilities */
+  }
+  /* the last panel's reel runs under the bottom bar; its list stops above it */
+  .landing .band.b3 { padding-bottom: calc(52px + env(safe-area-inset-bottom)) !important; }
+  body:not(.work-page) > header#top > .landing {
+    flex: 1; min-height: 0;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+    column-gap: var(--gutter);
+  }
+  .landing .sel-intro { grid-column: 1 !important; grid-row: 1 !important; margin: 0 0 .9rem; }
+  .landing .who       { grid-column: 2 !important; grid-row: 1 !important; margin: 0 0 .9rem; text-align: right; }
+  .landing .band-head.b1 { grid-row: 2 !important; }  .landing .band.b1 { grid-row: 3 !important; }
+  .landing .band-head.b2 { grid-row: 4 !important; }  .landing .band.b2 { grid-row: 5 !important; }
+  .landing .band-head.b3 { grid-row: 6 !important; }  .landing .band.b3 { grid-row: 7 !important; }
+  .landing .reel.b1 { grid-row: 2 / 4 !important; }
+  .landing .reel.b2 { grid-row: 4 / 6 !important; }
+  .landing .reel.b3 { grid-row: 6 / 8 !important; }
+  .landing .band-head .brace br { display: none; }
+
+  /* immersive: each category's reel runs edge to edge across the screen,
+     the three panels meeting at a hairline; text keeps its roomy inset */
+  .landing .sel-intro, .landing .who { margin-bottom: 1.1rem; }
+  .landing .reel {
+    margin: 0 calc(-1 * var(--pad)) !important;
+    border: 0;
+    border-top: 1px solid var(--swatch-5);
+  }
+  .landing .band-head { margin-top: 0; padding: 1.1rem 12px .6rem; }
+  .landing .band-head h2 { font-size: 1.25rem; }
+  .landing .band,
+  .landing .band.carousel { height: auto; min-height: 0; align-self: stretch; margin: 0; padding: 0 12px .6rem; }
+  .landing .band-track .entry { padding-bottom: 1.3rem; }
+  .landing .entry h2 { display: none; }            /* index numbers: clutter at this size */
+}
+/* phones with reduced motion (no carousel): the static list also keeps to the left half */
+@media (max-width: 900px) and (prefers-reduced-motion: reduce) {
+  .landing .band { grid-template-columns: 1fr; width: 50%; overflow: hidden; }
+}
+/* phones: the wide, short reel panels crop each visual top and bottom;
+   --pos-m (set per item in index.html) keeps faces and subjects in frame */
+@media (max-width: 900px) {
+  .landing .reel > .fg { object-position: var(--pos-m, 50% 50%); }
+}
+/* phones: the section dividers on the index run edge to edge, like the landing panels */
+@media (max-width: 900px) {
+  body:not(.work-page) main > .page { padding-left: 28px; padding-right: 28px; }   /* text sits in from the edge */
+  body:not(.work-page) main > .page > hr { margin-left: -28px; margin-right: -28px; }
+}
+/* phones (index): the pictures lead — no description text under the title */
+@media (max-width: 900px) {
+  body:not(.work-page) .project .info { display: none; }
+  body:not(.work-page) .project .cols-12 > .span-2:first-child { margin-bottom: 1rem; }
+}
+/* phones (index): pictures a little larger (three-up cards become two-up)
+   and always shown at their own full ratio, never cropped */
+@media (max-width: 900px) {
+  /* three-up cards: two balanced masonry columns (pictures stack down each
+     column at full ratio, so no picture is left alone beside an empty gap) */
+  body:not(.work-page) .card.three { display: block; column-count: 2; column-gap: 8px; }
+  body:not(.work-page) .card.three > figure { break-inside: avoid; margin-bottom: 1.1rem; }
+  /* Freshmen Night: its two LED-wall videos are ~4.3:1, so the card stacks full width */
+  body:not(.work-page) .card.mosaic { grid-template-columns: 1fr; grid-template-rows: auto; }
+  body:not(.work-page) .card.mosaic .tall { grid-row: auto; }
+  body:not(.work-page) .card .thumb img,
+  body:not(.work-page) .card .thumb video { aspect-ratio: auto !important; }
+}
+
+/* Index: "{ See more }" to all works, after the last project — small,
+   centred and grey like the other brace headings.
+   Scrolling in: the line rises out of a mask. Idle: the braces breathe
+   apart now and then. Hover: the braces open outward, the words brighten. */
+.see-more { padding-top: 3rem; padding-bottom: 0; text-align: center; }
+.see-more > hr { margin: 4rem 0 0; }   /* the divider closes the section, before the footer */
+.see-more-link {
+  display: inline-block;
+  font-size: 1.4rem; font-weight: 400; line-height: 1.4;
+  color: var(--swatch-3);
+  transition: color .4s ease;
+}
+.see-more-link:hover { opacity: 1; color: var(--swatch-1); }
+.sm-mask { display: inline-block; overflow: hidden; vertical-align: bottom; padding: 0 .8em; margin: 0 -.8em; }   /* side room so the braces never clip */
+.sm-text { display: inline-flex; align-items: baseline; }
+.sm-b { display: inline-block; transition: transform .5s cubic-bezier(.65, 0, .35, 1); }
+.sm-word { margin: 0 .35em; }
+.see-more-link:hover .sm-b:first-child { transform: translateX(-.45em); }
+.see-more-link:hover .sm-b:last-child  { transform: translateX(.45em); }
+
+/* letter roll on hover (site.js splits the words into .sm-ch letters):
+   each letter slides up and out as its copy rolls in from below, one after
+   another. The original words stay in .sm-src for screen readers and TH/EN. */
+.sm-rolled .sm-src {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+.sm-letters { display: inline-flex; white-space: pre; }
+.sm-ch { display: inline-block; overflow: hidden; height: 1.4em; line-height: 1.4; vertical-align: bottom; }
+.sm-ch > span {
+  display: block;
+  transition: transform .6s cubic-bezier(.65, 0, .35, 1);
+  transition-delay: calc(var(--i, 0) * 28ms);
+}
+.sm-ch > span::after { content: attr(data-ch); display: block; }
+.see-more-link:hover .sm-ch > span { transform: translateY(-50%); }
+
+/* scroll-in (site.js adds .sm-anim, then .in) */
+.sm-anim .sm-text { transform: translateY(105%); transition: transform 1.1s cubic-bezier(.22, 1, .36, 1); }
+.sm-anim.in .sm-text { transform: none; }
+.sm-anim.in .see-more-link:not(:hover) .sm-b:first-child { animation: sm-breathe-l 3.2s ease-in-out 1.4s infinite; }
+.sm-anim.in .see-more-link:not(:hover) .sm-b:last-child  { animation: sm-breathe-r 3.2s ease-in-out 1.4s infinite; }
+@keyframes sm-breathe-l { 0%, 60%, 100% { transform: none; } 30% { transform: translateX(-.25em); } }
+@keyframes sm-breathe-r { 0%, 60%, 100% { transform: none; } 30% { transform: translateX(.25em); } }
+@media (max-width: 900px) { .see-more { padding-top: 2.5rem; } .see-more > hr { margin-top: 3rem; } }
+/* About: the Capabilities block, same as the index (title = body size) */
+.cv .cap-title { font-size: var(--t-body); font-weight: 500; color: var(--swatch-1); }
+.cv .cap-list { grid-column: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); }
+.cv .cap-group { padding: 0; }

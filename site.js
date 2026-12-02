@@ -27,6 +27,21 @@ window.curtainDone = (() => {
   curtain.setAttribute('aria-hidden', 'true');
   curtain.innerHTML = '<div class="curtain-line"></div>';
   const line = curtain.firstChild;
+
+  /* film grain on the curtain: one small noise tile, made once, shared as --grain */
+  try {
+    const c = document.createElement('canvas');
+    c.width = c.height = 160;
+    const g = c.getContext('2d'), img = g.createImageData(160, 160), d = img.data;
+    /* high contrast: pure black, with sparse hard bright specks (no grey mush) */
+    for (let i = 0; i < d.length; i += 4) {
+      const r = Math.random();
+      d[i] = d[i + 1] = d[i + 2] = r > .86 ? 170 + Math.random() * 85 | 0 : 0;
+      d[i + 3] = 255;
+    }
+    g.putImageData(img, 0, 0);
+    root.style.setProperty('--grain', `url(${c.toDataURL()})`);
+  } catch (e) {}
   const fill = (text, letters) => {
     const chars = ['{', ...(letters ? [...text] : [text]), '}'];
     line.innerHTML = chars.map(c => `<span class="curtain-ch">${c === ' ' ? '&nbsp;' : c.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</span>`).join('');
@@ -38,7 +53,8 @@ window.curtainDone = (() => {
   /* ---- arriving ---- */
   const arrive = async () => {
     const label = read('curtain');
-    const first = !read('introSeen');
+    const nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
+    const first = !read('introSeen') || nav.type === 'reload';   /* a refresh replays the opening */
     store('curtain', null);
     store('introSeen', '1');
     if (still || (!label && !first)) { root.classList.remove('curtain-on'); return; }
@@ -70,8 +86,8 @@ window.curtainDone = (() => {
     if (url.origin !== location.origin && url.protocol !== 'file:') return;
     if (url.pathname === location.pathname) return;            /* same page (#hash links) */
     const isWork = p => /\/work\/\d+\.html$/i.test(p);
-    /* work → work: no curtain, except Previous / Next, which get the plain slide */
-    if (isWork(location.pathname) && isWork(url.pathname) && !a.closest('.work-nav')) return;
+    /* work → work: no curtain, except Previous / Next and More Work cards, which get the plain slide */
+    if (isWork(location.pathname) && isWork(url.pathname) && !a.closest('.work-nav, .more-work')) return;
     const label = labelFor(url);
     if (label === null) return;
     e.preventDefault();
@@ -81,10 +97,11 @@ window.curtainDone = (() => {
     const chars = label ? fill(tr(label), false) : (line.innerHTML = '', []);
     chars.forEach(c => (c.style.transform = 'translateY(110%)'));
     document.body.appendChild(curtain);
+    const go = () => { location.href = a.href; };
     curtain.animate([{ transform: 'translateY(100%)' }, { transform: 'none' }], { duration: 550, easing: EASE_IO, fill: 'both' })
       .finished.then(() => run(chars, [{ transform: 'translateY(110%)' }, { transform: 'none' }], { duration: 400, easing: EASE_OUT }, 25))
-      .then(() => { location.href = a.href; });
-    setTimeout(() => { location.href = a.href; }, 1500);   /* safety if animations stall */
+      .then(go);
+    setTimeout(go, 1500);   /* safety if animations stall */
   }, true);
 
   /* back/forward cache: never come back to a closed curtain */
@@ -137,25 +154,6 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
     hero.querySelectorAll('img[loading]').forEach(el => el.removeAttribute('loading'));
     first.classList.add('hero-src');
     workCols.insertBefore(hero, workCols.firstElementChild);
-  }
-
-  /* Nav: live Bangkok clock + location under the role (top right, index page
-     only). Time is always Bangkok time, whatever the visitor's time zone. The
-     place name re-reads window.tr each tick, so it follows the TH / EN toggle. */
-  const role = document.querySelector('.landing') && document.querySelector('.site-nav .right .role');
-  if (role) {
-    const local = document.createElement('span');
-    local.className = 'nav-local';
-    local.dataset.notr = '';
-    local.innerHTML = '<span class="nav-place"></span><span class="nav-clock"></span>';
-    role.after(local);
-    const [place, clock] = local.children;
-    const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Bangkok', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
-    const tick = () => {
-      place.textContent = window.tr ? window.tr('Bangkok, Thailand') : 'Bangkok, Thailand';
-      clock.textContent = fmt.format(new Date());
-    };
-    tick(); setInterval(tick, 1000);
   }
 
   /* Slideshows: click left/right half, numbered "1 / 5" captions */
@@ -273,21 +271,22 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
   }));
 })();
 
-/* Index landing (desktop): each category's works list becomes a slow vertical
-   carousel. The list is doubled so it loops seamlessly; the middle category
-   runs the other way and each starts at a different point. Pointing at a work
-   slides it to the middle of the list and highlights it (its preview keeps
-   playing, see the hover code below); leaving the panel resumes the loop.
-   Runs before the hover-preview code, so the copies get previews too.
+/* Index landing: each category's works list scrolls as a slow vertical
+   carousel, in its two columns. Every column loops on its own and is
+   repeated as often as needed to fill its window; every list slides down
+   and each column starts at a different point. Pointing at a
+   work slides it to the middle of its column and highlights it (its preview
+   keeps playing, see the hover code below); leaving the panel resumes the
+   loop. Runs before the hover-preview code, so the copies get previews too.
    Phones loop the same way (no hover there: a tap just opens the work).
    Reduced motion keeps the static list. */
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const canHover = matchMedia('(hover: hover)').matches;
   const landing = document.querySelector('.landing');
   if (!landing) return;
+  const canHover = matchMedia('(hover: hover)').matches;
   const SPEED = 16;                                  /* px per second */
-  const rows = [];
+  const bands = [], rows = [];
 
   /* names drifting under a still pointer are not a choice: only accept a
      hover that comes with real pointer movement */
@@ -296,68 +295,96 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
     if (e.clientX !== mx || e.clientY !== my) { mx = e.clientX; my = e.clientY; lastMove = performance.now(); }
   }, { passive: true });
 
-  const setFocus = (row, a) => {
-    if (row.focus === a) return;
-    if (row.focus) {
-      row.focus.closest('.entry').classList.remove('focus');
-      row.focus.dispatchEvent(new Event('carousel-blur'));
+  const setFocus = (state, a) => {
+    if (state.focus === a) return;
+    if (state.focus) {
+      state.focus.closest('.entry').classList.remove('focus');
+      state.focus.dispatchEvent(new Event('carousel-blur'));
     }
-    row.focus = a;
+    state.focus = a;
     if (a) a.closest('.entry').classList.add('focus');
-    row.band.classList.toggle('has-focus', !!a);
+    state.band.classList.toggle('has-focus', !!a);
   };
 
-  document.querySelectorAll('.landing .band').forEach((band, b) => {
-    const entries = [...band.querySelectorAll('.entry')];
-    if (entries.length < 2) return;
-    const track = document.createElement('div');
-    track.className = 'band-track';
-    entries.forEach(e => track.appendChild(e));
-    entries.forEach(e => {
+  /* repeat a column's works until one loop plus a full window is covered */
+  const fill = row => {
+    const { track, entries, col } = row;
+    const loopLen = () => (row.first ? row.first.offsetTop - entries[0].offsetTop : track.scrollHeight);
+    const addCopy = () => entries.forEach((e, i) => {
       const copy = e.cloneNode(true);
       copy.setAttribute('aria-hidden', 'true');
       copy.querySelectorAll('a').forEach(a => (a.tabIndex = -1));
       track.appendChild(copy);
+      if (!row.first && i === 0) row.first = copy;
+      row.links.push(copy.querySelector('a'));
     });
-    band.replaceChildren(track);
+    if (!row.first) addCopy();
+    row.loop = loopLen();
+    let guard = 0;
+    while (row.loop > 0 && track.scrollHeight < row.loop * 2 + col.clientHeight && guard++ < 20) addCopy();
+  };
+
+  const phoneMq = matchMedia('(max-width: 900px)');
+  const phone = phoneMq.matches;
+  /* the lists are built for one layout: crossing the phone width rebuilds them */
+  phoneMq.addEventListener('change', () => location.reload());
+  document.querySelectorAll('.landing .band').forEach((band, b) => {
+    let cols = [...band.children].filter(c => c.querySelector('.entry'));
+    /* phones: one list down the left half, so the reel shows on the right */
+    if (phone && cols.length > 1) {
+      cols.slice(1).forEach(c => { c.querySelectorAll('.entry').forEach(e => cols[0].appendChild(e)); c.remove(); });
+      cols = [cols[0]];
+    }
+    if (!cols.length) return;
+    const state = { band, key: [...band.classList].find(c => /^b\d$/.test(c)), focus: null };
+    bands.push(state);
     band.classList.add('carousel');
-    const row = { band, track, key: [...band.classList].find(c => /^b\d$/.test(c)),
-                  dir: b % 2 ? 1 : -1, start: 0.15 + b * 0.3, half: 0, y: 0, target: null, focus: null };
-    rows.push(row);
-    track.querySelectorAll('.entry > a').forEach(a => a.addEventListener('mouseenter', () => {
-      if (row.focus === a || !row.half) return;
-      if (row.focus && performance.now() - lastMove > 80) return;
-      setFocus(row, a);
-      const en = a.closest('.entry');
-      let t = band.clientHeight / 2 - (en.offsetTop + en.offsetHeight / 2);
-      t += Math.round((row.y - t) / row.half) * row.half;      /* the nearest copy */
-      row.target = t;
-    }));
+    cols.forEach((col, c) => {
+      const entries = [...col.querySelectorAll('.entry')];
+      const track = document.createElement('div');
+      track.className = 'band-track';
+      entries.forEach(e => track.appendChild(e));
+      col.replaceChildren(track);
+      col.classList.add('band-col');
+      const row = { state, col, track, entries, first: null, links: entries.map(e => e.querySelector('a')),
+                    dir: 1, start: (0.15 + b * 0.3 + c * 0.45) % 1, loop: 0, y: 0, target: null, onLinks: 0 };
+      rows.push(row);
+    });
   });
   if (!rows.length) return;
 
-  const hovered = key => { if (!canHover) return false; try { return landing.matches(`:has(.${key}:hover)`); } catch (e) { return false; } };
-  const measure = () => rows.forEach(r => { r.half = r.track.scrollHeight / 2; });
+  const listen = row => row.links.slice(row.onLinks).forEach(a => a.addEventListener('mouseenter', () => {
+    const { state } = row;
+    if (state.focus === a || !row.loop) return;
+    if (state.focus && performance.now() - lastMove > 80) return;
+    setFocus(state, a);
+    const en = a.closest('.entry');
+    let t = row.col.clientHeight / 2 - (en.offsetTop + en.offsetHeight / 2);
+    t += Math.round((row.y - t) / row.loop) * row.loop;      /* the nearest copy */
+    row.target = t;
+  }));
+  const measure = () => rows.forEach(r => { fill(r); listen(r); r.onLinks = r.links.length; });
   measure();
-  rows.forEach(r => { r.y = -r.half * r.start; });
+  rows.forEach(r => { r.y = -r.loop * r.start; });
   addEventListener('resize', measure);
   if (document.fonts) document.fonts.ready.then(measure);
 
+  const hovered = key => { if (!canHover) return false; try { return landing.matches(`:has(.${key}:hover)`); } catch (e) { return false; } };
   let last = 0;
   const tick = t => {
     const dt = last ? Math.min(0.05, (t - last) / 1000) : 0;
     last = t;
+    bands.forEach(s => { s.hover = hovered(s.key); if (!s.hover && s.focus) setFocus(s, null); });
     rows.forEach(r => {
-      if (!r.half) return;
-      if (hovered(r.key)) {
+      if (!r.loop) return;
+      if (r.state.hover) {
         if (r.target !== null) r.y += (r.target - r.y) * Math.min(1, dt * 6);   /* ease to the work */
       } else {
-        if (r.focus) setFocus(r, null);
         r.target = null;
         r.y += r.dir * SPEED * dt;
       }
-      if (r.y > 0) { r.y -= r.half; if (r.target !== null) r.target -= r.half; }
-      else if (r.y <= -r.half) { r.y += r.half; if (r.target !== null) r.target += r.half; }
+      if (r.y > 0) { r.y -= r.loop; if (r.target !== null) r.target -= r.loop; }
+      else if (r.y <= -r.loop) { r.y += r.loop; if (r.target !== null) r.target += r.loop; }
       r.track.style.transform = `translate3d(0, ${r.y.toFixed(2)}px, 0)`;
     });
     requestAnimationFrame(tick);
@@ -405,10 +432,11 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
     /* stagger the three reels so they don't change at the same moment */
     i = r % items.length;
     show(i);
-    new IntersectionObserver(([e]) => {
+    /* wait for the curtain to lift: decoding videos under it makes the intro stutter */
+    Promise.resolve(window.curtainDone).then(() => new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
       if (visible) { show(i); setTimeout(start, r * 1300); } else { stop(); show(i); }
-    }).observe(reel);
+    }).observe(reel));
   });
 })();
 
@@ -449,6 +477,71 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
       t.classList.add('reveal');
       io.observe(t.parentElement);
     });
+  });
+})();
+
+/* More Work: a few cards (the ones whose picture is a video frame) play a short,
+   silent preview loop (media/NN/mw.mp4, ~100-400 KB) while on screen */
+(() => {
+  const ANIMATED = ['01', '08', '15', '17'];
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const vids = [];
+  document.querySelectorAll('.more-work .mw-card').forEach(card => {
+    const n = (card.getAttribute('href').match(/(\d+)\.html$/) || [])[1];
+    const img = card.querySelector('img');
+    if (!img || !ANIMATED.includes(n)) return;
+    const v = document.createElement('video');
+    v.muted = v.loop = v.playsInline = true;
+    v.preload = 'none';
+    v.poster = img.getAttribute('src');                       /* same frame as before until it plays */
+    v.dataset.src = img.getAttribute('src').replace(/[^/]+$/, 'mw.mp4');
+    v.setAttribute('aria-label', img.alt);
+    img.replaceWith(v);
+    vids.push(v);
+  });
+  if (!vids.length) return;
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); }
+    else v.pause();
+  }), { threshold: .2 });
+  vids.forEach(v => io.observe(v));
+})();
+
+/* Nav: mark (and grey out) the tab for the current section: the name on the
+   home page, Works on the works list and single work pages, About on About */
+(() => {
+  const here = location.pathname.toLowerCase();
+  const section = /\/work\/\d+\.html$/.test(here) || /\/works\.html$/.test(here) ? 'works.html'
+    : /\/about\.html$/.test(here) ? 'about.html' : 'index.html';
+  document.querySelectorAll('.site-nav .menu a, .site-nav .left .name').forEach(a => {
+    if (a.getAttribute('href').toLowerCase().endsWith(section)) a.setAttribute('aria-current', 'page');
+  });
+})();
+
+/* Index: Capabilities lines slide in from the left (masked) when the section
+   scrolls into view; lines follow each other, each column a beat later */
+(() => {
+  const sec = document.querySelector('.capabilities') || document.querySelector('.cap-list')?.closest('section');   /* index, or the About page */
+  if (!sec || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  sec.querySelectorAll('.cap-group').forEach((g, gi) => {
+    g.querySelectorAll('p').forEach((p, li) => {
+      const line = document.createElement('span');
+      line.className = 'cap-line';
+      while (p.firstChild) line.appendChild(p.firstChild);   /* text + icon move inside the sliding span */
+      p.appendChild(line);
+      p.classList.add('cap-mask');
+      p.style.setProperty('--d', (gi * .15 + li * .07).toFixed(2) + 's');
+    });
+  });
+  sec.classList.add('cap-anim');
+  Promise.resolve(window.curtainDone).then(() => {
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      sec.classList.add('in');
+      io.disconnect();
+    }, { rootMargin: '0px 0px -12% 0px' });
+    io.observe(sec);
   });
 })();
 
@@ -527,6 +620,7 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
     }
     cur.classList.toggle('is-cat', !!cat);
     cur.classList.toggle('is-action', !!act);
+    cur.classList.toggle('is-blob', !!t.closest('.see-more-link'));
     if (act) label.textContent = tr(act);
   };
 
@@ -691,5 +785,53 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
     };
     a.addEventListener('mouseleave', () => { if (!(inCarousel() && entry.classList.contains('focus'))) leave(); });
     a.addEventListener('carousel-blur', leave);
+  });
+})();
+
+/* Index: "{ See more }" — letter roll on hover: each letter is doubled in a
+   one-line window and rolls up on hover. Rebuilt whenever TH / EN swaps the
+   source words (kept in .sm-src). Works with or without motion settings. */
+(() => {
+  const word = document.querySelector('.see-more .sm-word');
+  const src = word && word.querySelector('.sm-src');
+  if (!src) return;
+  const seg = window.Intl && Intl.Segmenter ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : null;
+  const split = s => (seg ? [...seg.segment(s)].map(g => g.segment) : Array.from(s));
+  const build = () => {
+    const old = word.querySelector('.sm-letters');
+    if (old) old.remove();
+    const wrap = document.createElement('span');
+    wrap.className = 'sm-letters';
+    wrap.setAttribute('aria-hidden', 'true');
+    wrap.dataset.notr = '';
+    split(src.textContent.trim()).forEach((ch, i) => {
+      const box = document.createElement('span');
+      box.className = 'sm-ch';
+      const inner = document.createElement('span');
+      inner.textContent = ch;
+      inner.dataset.ch = ch;
+      inner.style.setProperty('--i', i);
+      box.appendChild(inner);
+      wrap.appendChild(box);
+    });
+    word.appendChild(wrap);
+    word.classList.add('sm-rolled');
+  };
+  build();
+  new MutationObserver(build).observe(src, { characterData: true, childList: true, subtree: true });
+})();
+
+/* Index: "{ See more }" rises into view when the end of the list scrolls in */
+(() => {
+  const sec = document.querySelector('.see-more');
+  if (!sec || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  sec.classList.add('sm-anim');
+  Promise.resolve(window.curtainDone).then(() => {
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      sec.classList.add('in');
+      io.disconnect();
+    }, { rootMargin: '0px 0px -10% 0px' });
+    io.observe(sec);
   });
 })();

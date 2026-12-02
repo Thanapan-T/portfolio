@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,300..700;1,100..125,300..700&family=Noto+Sans+Thai:wght@400;600&display=block" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&(sessionStorage.getItem("curtain")||!sessionStorage.getItem("introSeen")))document.documentElement.classList.add("curtain-on")}catch(e){}</script>
+<script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&(sessionStorage.getItem("curtain")||!sessionStorage.getItem("introSeen")||(performance.getEntriesByType("navigation")[0]||{}).type==="reload"))document.documentElement.classList.add("curtain-on")}catch(e){}</script>
 </head>
 <body>
 <!-- Sticky nav (difference blend) -->
@@ -35,39 +35,38 @@
       <p>Choose a category</p>
     </div>
     <div class="band-head b1"><h2><button type="button" class="pick" data-pick="exhibition"><span class="roman"><svg class="cat-icon ic-hex" viewBox="-20 -20 40 40" aria-hidden="true"><path fill-rule="evenodd" d="M0-18 15.588-9V9L0 18-15.588 9V-9ZM0-12.934-11.202-6.468V6.468L0 12.934 11.202 6.468V-6.468ZM0-7.38 6.391-3.69V3.69L0 7.38-6.391 3.69V-3.69Z"/></svg></span><br><span class="brace">Exhibition</span></button></h2></div>
-    <div class="band-head b2"><h2><button type="button" class="pick" data-pick="live"><span class="roman"><svg class="cat-icon ic-circle" viewBox="-20 -20 40 40" aria-hidden="true"><path fill-rule="evenodd" d="M18 0A18 18 0 1 1-18 0 18 18 0 1 1 18 0ZM12.829 0A12.829 12.829 0 1 0-12.829 0 12.829 12.829 0 1 0 12.829 0Z"/><path class="core" d="M6.351 0A6.351 6.351 0 1 1-6.351 0 6.351 6.351 0 1 1 6.351 0Z"/></svg></span><br><span class="brace">Live Visuals<br>&amp; Stage</span></button></h2></div>
+    <div class="band-head b2"><h2><button type="button" class="pick" data-pick="live"><span class="roman"><svg class="cat-icon ic-circle" viewBox="-20 -20 40 40" aria-hidden="true"><path fill-rule="evenodd" d="M18 0A18 18 0 1 1-18 0 18 18 0 1 1 18 0ZM12.829 0A12.829 12.829 0 1 0-12.829 0 12.829 12.829 0 1 0 12.829 0Z"/><path class="core" d="M6.351 0A6.351 6.351 0 1 1-6.351 0 6.351 6.351 0 1 1 6.351 0Z"/></svg></span><br><span class="brace">Live Visuals<br> &amp; Stage</span></button></h2></div>
     <div class="band-head b3"><h2><button type="button" class="pick" data-pick="illustration"><span class="roman"><svg class="cat-icon ic-square" viewBox="-20 -20 40 40" aria-hidden="true"><path fill-rule="evenodd" d="M-18-18H18V18H-18ZM-13.077-13.077V13.077H13.077V-13.077ZM-5.426-5.426H5.426V5.426H-5.426Z"/></svg></span><br><span class="brace">Digital Design</span></button></h2></div>
 
     <!-- NOTE: years for Early Ripe and all Illustration works are DUMMY placeholders -->
     <!-- Showreel boxes: one per category, cycling through its visuals behind the heading + list -->
     <div class="reel b1" data-pick="exhibition" aria-hidden="true">
-      <video muted loop playsinline preload="none" poster="media/01/v1.jpg" data-src="media/01/v1.mp4"></video>
-      <img src="media/02/04.jpg" alt="" loading="lazy">
-      <video muted loop playsinline preload="none" poster="media/03/v1.jpg" data-src="media/03/v1.mp4"></video>
-      <img src="media/07/01.jpg" alt="" loading="lazy">
-      <img src="media/01/02.jpg" alt="" loading="lazy">
+      <video style="--pos-m:50% 35%" muted loop playsinline preload="none" poster="media/01/v1.jpg" data-src="media/01/v1.mp4"></video>
+      <img style="--pos-m:50% 35%" src="media/02/04.jpg" alt="" loading="lazy">
+      <video style="--pos-m:50% 30%" muted loop playsinline preload="none" poster="media/03/v1.jpg" data-src="media/03/v1.mp4"></video>
+      <img style="--pos-m:50% 45%" src="media/07/01.jpg" alt="" loading="lazy">
+      <img style="--pos-m:50% 58%" src="media/01/02.jpg" alt="" loading="lazy">
     </div>
     <div class="reel b2" data-pick="live" aria-hidden="true">
-      <video muted loop playsinline preload="none" poster="media/15/v1.jpg" data-src="media/15/v1.mp4"></video>
-      <video muted loop playsinline preload="none" poster="media/04/v4.jpg" data-src="media/04/v4.mp4"></video>
-      <img src="media/06/09.jpg" alt="" loading="lazy">
-      <video muted loop playsinline preload="none" poster="media/04/v1.jpg" data-src="media/04/v1.mp4"></video>
-      <img src="media/05/04.jpg" alt="" loading="lazy">
-      <img src="media/06/04.jpg" alt="" loading="lazy">
+      <video style="--pos-m:50% 50%" muted loop playsinline preload="none" poster="media/15/v1.jpg" data-src="media/15/v1.mp4"></video>
+      <video style="--pos-m:50% 50%" muted loop playsinline preload="none" poster="media/04/v4.jpg" data-src="media/04/v4.mp4"></video>
+      <img style="--pos-m:50% 55%" src="media/06/09.jpg" alt="" loading="lazy">
+      <video style="--pos-m:50% 50%" muted loop playsinline preload="none" poster="media/04/v1.jpg" data-src="media/04/v1.mp4"></video>
+      <img style="--pos-m:50% 20%" src="media/05/04.jpg" alt="" loading="lazy">
+      <img style="--pos-m:50% 65%" src="media/06/04.jpg" alt="" loading="lazy">
     </div>
     <div class="reel b3" data-pick="illustration" aria-hidden="true">
-      <img src="media/13/02.jpg" alt="" loading="lazy">
-      <img src="media/10/07.jpg" alt="" loading="lazy">
-      <img src="media/09/01.jpg" alt="" loading="lazy">
-      <img src="media/12/01.jpg" alt="" loading="lazy">
-      <img src="media/14/02.jpg" alt="" loading="lazy">
-      <img src="media/11/03.jpg" alt="" loading="lazy">
+      <img style="--pos-m:50% 10%" src="media/13/02.jpg" alt="" loading="lazy">
+      <img style="--pos-m:50% 12%" src="media/10/07.jpg" alt="" loading="lazy">
+      <img style="--pos-m:50% 15%" src="media/09/01.jpg" alt="" loading="lazy">
+      <img style="--pos-m:50% 80%" src="media/12/01.jpg" alt="" loading="lazy">
+      <img style="--pos-m:50% 55%" src="media/14/02.jpg" alt="" loading="lazy">
+      <img style="--pos-m:50% 30%" src="media/11/03.jpg" alt="" loading="lazy">
     </div>
 
     <div class="nav-gap"></div>
 
     <div class="who">
-      <h2>Thanapan Tiratatri</h2><br>
       <a href="about.html">About</a><br>
       <span class="who-icons"><a href="mailto:thanapan.tiratatri@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="1"/><path d="M1.8 3.6 8 8.6l6.2-5"/></svg></a><a href="https://www.instagram.com/im_mbeems/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3.5"/><circle cx="8" cy="8" r="3"/><circle cx="11.9" cy="4.1" r=".6" class="dot"/></svg></a><a href="https://www.youtube.com/@Im_makitr" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="3"/><path d="M6.6 5.7v4.6L10.4 8z" class="dot"/></svg></a></span>
     </div>
@@ -99,7 +98,7 @@
       <div>
           <div class="entry" data-cat="illustration"><h2>1</h2><a href="#project-9">Grace of<br>Hunter</a><br><span class="meta">2022</span></div>
           <div class="entry" data-cat="illustration"><h2>2</h2><a href="#project-10">Untie</a><br><span class="meta">2023</span></div>
-          <div class="entry" data-cat="illustration"><h2>3</h2><a href="#project-11">RibbonGaze<br>— Illust Fusion</a><br><span class="meta">2024</span></div>
+          <div class="entry" data-cat="illustration"><h2>3</h2><a href="#project-11">RibbonGaze</a><br><span class="meta">2024</span></div>
       </div>
       <div>
           <div class="entry" data-cat="illustration"><h2>4</h2><a href="#project-13">Lilith the<br>Curator</a><br><span class="meta">2025</span></div>
@@ -139,7 +138,7 @@
         <p class="cap-head"><svg class="cat-icon sm ic-square" viewBox="-20 -20 40 40" aria-hidden="true"><path fill-rule="evenodd" d="M-18-18H18V18H-18ZM-13.077-13.077V13.077H13.077V-13.077ZM-5.426-5.426H5.426V5.426H-5.426Z"/></svg>Digital Design</p>
         <p>Illustration</p>
         <p>Sculpting</p>
-        <p>3D Modelling &amp; Rendering</p>
+        <p>3D Modelling</p>
       </div>
     </div>
   </div>
@@ -183,9 +182,9 @@
     </div>
     <div class="span-8">
       <div class="card three">
-        <figure><a class="thumb" href="work/03.html"><img src="media/03/06.jpg" alt="Lanterns in many colours" loading="lazy" style="--r:1/1;object-position:38% 50%"></a><figcaption class="caption">1<br>Colour states</figcaption></figure>
-        <figure><a class="thumb" href="work/03.html"><video data-autoplay muted loop playsinline preload="none" poster="media/03/v1.jpg" src="media/03/v1.mp4"></video></a><figcaption class="caption">2<br>Night — video</figcaption></figure>
-        <figure><a class="thumb" href="work/03.html"><img src="media/03/01.jpg" alt="Single translucent lantern lit from below" loading="lazy"></a><figcaption class="caption">3<br>Lantern</figcaption></figure>
+        <figure><a class="thumb" href="work/03.html"><img src="media/03/06.jpg" alt="Lanterns in many colours" loading="lazy" style="--r:1/1;object-position:38% 50%"></a><figcaption class="caption">Colour states</figcaption></figure>
+        <figure><a class="thumb" href="work/03.html"><video data-autoplay muted loop playsinline preload="none" poster="media/03/v1.jpg" src="media/03/v1.mp4"></video></a><figcaption class="caption">Night — video</figcaption></figure>
+        <figure><a class="thumb" href="work/03.html"><img src="media/03/01.jpg" alt="Single translucent lantern lit from below" loading="lazy"></a><figcaption class="caption">Lantern</figcaption></figure>
       </div>
     </div>
   </div>
@@ -206,8 +205,8 @@
     </div>
     <div class="span-8">
       <div class="card two">
-        <figure><a class="thumb" href="work/01.html"><img src="media/01/02.jpg" alt="A hand reaching toward the stone" loading="lazy" style="--r:1/1;object-position:50% 35%"></a><figcaption class="caption">1<br>Intervention</figcaption></figure>
-        <figure><a class="thumb" href="work/01.html"><video data-autoplay muted loop playsinline preload="none" poster="media/01/v1.jpg" src="media/01/v1.mp4"></video></a><figcaption class="caption">2<br>Installation — video</figcaption></figure>
+        <figure><a class="thumb" href="work/01.html"><img src="media/01/02.jpg" alt="A hand reaching toward the stone" loading="lazy" style="--r:1/1;object-position:50% 35%"></a><figcaption class="caption">Intervention</figcaption></figure>
+        <figure><a class="thumb" href="work/01.html"><video data-autoplay muted loop playsinline preload="none" poster="media/01/v1.jpg" src="media/01/v1.mp4"></video></a><figcaption class="caption">Installation — video</figcaption></figure>
       </div>
     </div>
   </div>
@@ -230,20 +229,20 @@
   </div>
 </section>
 
-<!-- 15 — Chaxxi — Audio-Reactive Poster · Live Visuals
+<!-- 15 — Chaxxi Audio-Reactive Poster · Live Visuals
      TODO: description written from the video — replace with your own words. -->
 <section class="page project" id="project-15" data-cat="live">
   <hr>
   <div class="cols-12">
-    <div class="span-2"><h2>Chaxxi — Audio-Reactive Poster</h2><p class="kind"><svg class="cat-icon sm ic-circle" viewBox="-20 -20 40 40" aria-hidden="true"><path fill-rule="evenodd" d="M18 0A18 18 0 1 1-18 0 18 18 0 1 1 18 0ZM12.829 0A12.829 12.829 0 1 0-12.829 0 12.829 12.829 0 1 0 12.829 0Z"/><path class="core" d="M6.351 0A6.351 6.351 0 1 1-6.351 0 6.351 6.351 0 1 1 6.351 0Z"/></svg>Audio-reactive poster</p></div>
+    <div class="span-2"><h2>Chaxxi Audio-Reactive Poster</h2><p class="kind"><svg class="cat-icon sm ic-circle" viewBox="-20 -20 40 40" aria-hidden="true"><path fill-rule="evenodd" d="M18 0A18 18 0 1 1-18 0 18 18 0 1 1 18 0ZM12.829 0A12.829 12.829 0 1 0-12.829 0 12.829 12.829 0 1 0 12.829 0Z"/><path class="core" d="M6.351 0A6.351 6.351 0 1 1-6.351 0 6.351 6.351 0 1 1 6.351 0Z"/></svg>Audio-reactive poster</p></div>
     <div class="span-2 info">
       <p class="lede">An unofficial audio-reactive tour poster for Creepy Nuts’ 2026 Asia Tour.</p>
     </div>
     <div class="span-8">
       <div class="card three">
-        <figure><a class="thumb" href="work/15.html"><video data-autoplay muted loop playsinline preload="none" poster="media/15/v1.jpg" src="media/15/v1.mp4"></video></a><figcaption class="caption">1<br>Audio-reactive poster</figcaption></figure>
-        <figure><a class="thumb" href="work/15.html"><img src="media/15/02.jpg" alt="Neon heart frame" loading="lazy" style="--r:1/1"></a><figcaption class="caption">2<br>Detail</figcaption></figure>
-        <figure><a class="thumb" href="work/15.html"><img src="media/15/01.jpg" alt="Speaker-wall background frame" loading="lazy"></a><figcaption class="caption">3<br>Background</figcaption></figure>
+        <figure><a class="thumb" href="work/15.html"><video data-autoplay muted loop playsinline preload="none" poster="media/15/v1.jpg" src="media/15/v1.mp4"></video></a><figcaption class="caption">Audio-reactive poster</figcaption></figure>
+        <figure><a class="thumb" href="work/15.html"><img src="media/15/02.jpg" alt="Neon heart frame" loading="lazy" style="--r:1/1"></a><figcaption class="caption">Detail</figcaption></figure>
+        <figure><a class="thumb" href="work/15.html"><img src="media/15/01.jpg" alt="Speaker-wall background frame" loading="lazy"></a><figcaption class="caption">Background</figcaption></figure>
       </div>
     </div>
   </div>
@@ -256,16 +255,16 @@
     <div class="span-2"><h2>Freshmen Night</h2><p class="kind"><svg class="cat-icon sm ic-circle" viewBox="-20 -20 40 40" aria-hidden="true"><path fill-rule="evenodd" d="M18 0A18 18 0 1 1-18 0 18 18 0 1 1 18 0ZM12.829 0A12.829 12.829 0 1 0-12.829 0 12.829 12.829 0 1 0 12.829 0Z"/><path class="core" d="M6.351 0A6.351 6.351 0 1 1-6.351 0 6.351 6.351 0 1 1 6.351 0Z"/></svg>Key visual &amp; stage visuals</p></div>
     <div class="span-2 info">
       <div class="parts"><span class="parts-head">Two works, one event</span><br>
-        <span class="part-key">A</span>Event key visual<br>
-        <span class="part-key">B</span>Stage visuals for Violette Wautier
+        Event key visual<br>
+        Stage visuals for Violette Wautier
       </div>
       <p class="lede">Two pieces for the Freshmen Night 2026 concert: the key visual for the whole event, and the LED stage visuals for Violette Wautier’s set.</p>
     </div>
     <div class="span-8">
       <div class="card mosaic">
-        <figure class="tall"><a class="thumb" href="work/05.html"><img src="media/05/04.jpg" alt="Violette Wautier in front of the petal visuals" loading="lazy" style="--r:4/5;object-position:62% 50%"></a><figcaption class="caption"><span class="part-key">B</span><br>Violette Wautier — live</figcaption></figure>
-        <figure><a class="thumb" href="work/05.html"><video data-autoplay muted loop playsinline preload="none" poster="media/05/v1.jpg" src="media/05/v1.mp4"></video></a><figcaption class="caption"><span class="part-key">A</span><br>Event key visual</figcaption></figure>
-        <figure><a class="thumb" href="work/05.html"><video data-autoplay muted loop playsinline preload="none" poster="media/05/v2.jpg" src="media/05/v2.mp4"></video></a><figcaption class="caption"><span class="part-key">B</span><br>Violette Wautier — Give up, give in</figcaption></figure>
+        <figure class="tall"><a class="thumb" href="work/05.html"><img src="media/05/04.jpg" alt="Violette Wautier in front of the petal visuals" loading="lazy" style="--r:4/5;object-position:62% 50%"></a><figcaption class="caption">Violette Wautier — live</figcaption></figure>
+        <figure><a class="thumb" href="work/05.html"><video data-autoplay muted loop playsinline preload="none" poster="media/05/v1.jpg" src="media/05/v1.mp4"></video></a><figcaption class="caption">Event key visual</figcaption></figure>
+        <figure><a class="thumb" href="work/05.html"><video data-autoplay muted loop playsinline preload="none" poster="media/05/v2.jpg" src="media/05/v2.mp4"></video></a><figcaption class="caption">Violette Wautier — Give up, give in</figcaption></figure>
       </div>
     </div>
   </div>
@@ -283,12 +282,12 @@
     </div>
     <div class="span-8">
       <div class="card three">
-        <figure><a class="thumb" href="work/04.html"><img src="media/04/04.jpg" alt="Performer at the desk under projection" loading="lazy" style="--r:4/3;object-position:50% 40%"></a><figcaption class="caption">1<br>Live</figcaption></figure>
-        <figure><a class="thumb" href="work/04.html"><video data-autoplay muted loop playsinline preload="none" poster="media/04/v4.jpg" src="media/04/v4.mp4" style="--r:4/3"></video></a><figcaption class="caption">2<br>Live visual — video</figcaption></figure>
-        <figure><a class="thumb" href="work/04.html"><img src="media/04/05.jpg" alt="Performers on stage under projection" loading="lazy" style="--r:4/3;object-position:65% 50%"></a><figcaption class="caption">3<br>On stage</figcaption></figure>
-        <figure><a class="thumb" href="work/04.html"><img src="media/04/01.jpg" alt="Projected mandala visual" loading="lazy" style="--r:4/3"></a><figcaption class="caption">4<br>Mandala</figcaption></figure>
-        <figure><a class="thumb" href="work/04.html"><img src="media/04/02.jpg" alt="Projected symmetrical structure" loading="lazy" style="--r:4/3"></a><figcaption class="caption">5<br>Structure</figcaption></figure>
-        <figure><a class="thumb" href="work/04.html"><img src="media/04/03.jpg" alt="Projected scanned face" loading="lazy" style="--r:4/3"></a><figcaption class="caption">6<br>Scanned face</figcaption></figure>
+        <figure><a class="thumb" href="work/04.html"><img src="media/04/04.jpg" alt="Performer at the desk under projection" loading="lazy" style="--r:4/3;object-position:50% 40%"></a><figcaption class="caption">Live</figcaption></figure>
+        <figure><a class="thumb" href="work/04.html"><video data-autoplay muted loop playsinline preload="none" poster="media/04/v4.jpg" src="media/04/v4.mp4" style="--r:4/3"></video></a><figcaption class="caption">Live visual — video</figcaption></figure>
+        <figure><a class="thumb" href="work/04.html"><img src="media/04/05.jpg" alt="Performers on stage under projection" loading="lazy" style="--r:4/3;object-position:65% 50%"></a><figcaption class="caption">On stage</figcaption></figure>
+        <figure><a class="thumb" href="work/04.html"><img src="media/04/01.jpg" alt="Projected mandala visual" loading="lazy" style="--r:4/3"></a><figcaption class="caption">Mandala</figcaption></figure>
+        <figure><a class="thumb" href="work/04.html"><img src="media/04/02.jpg" alt="Projected symmetrical structure" loading="lazy" style="--r:4/3"></a><figcaption class="caption">Structure</figcaption></figure>
+        <figure><a class="thumb" href="work/04.html"><img src="media/04/03.jpg" alt="Projected scanned face" loading="lazy" style="--r:4/3"></a><figcaption class="caption">Scanned face</figcaption></figure>
       </div>
     </div>
   </div>
@@ -302,8 +301,8 @@
     <div class="span-2"><h2>Diage</h2><p class="kind"><svg class="cat-icon sm ic-circle" viewBox="-20 -20 40 40" aria-hidden="true"><path fill-rule="evenodd" d="M18 0A18 18 0 1 1-18 0 18 18 0 1 1 18 0ZM12.829 0A12.829 12.829 0 1 0-12.829 0 12.829 12.829 0 1 0 12.829 0Z"/><path class="core" d="M6.351 0A6.351 6.351 0 1 1-6.351 0 6.351 6.351 0 1 1 6.351 0Z"/></svg>Club visuals</p></div>
     <div class="span-2 info">
       <div class="parts"><span class="parts-head">Two artists, one event</span><br>
-        <span class="part-key">A</span>Visuals for Yorsab<br>
-        <span class="part-key">B</span>Visuals for NVST
+        Visuals for Yorsab<br>
+        Visuals for NVST
       </div>
       <p class="lede">Visuals for Diage club nights, wrapping the DJ booth and LED wall.</p>
       <p>Colourful bubble fields and neon line-work for Yorsab; monochrome circuitry and network textures for NVST.</p>
@@ -311,13 +310,13 @@
     <div class="span-8">
       <div class="card three">
         <!-- Row 1 — A: Yorsab -->
-        <figure><a class="thumb" href="work/06.html"><img src="media/06/04.jpg" alt="DJ booth with blue bubble visuals" loading="lazy" style="--r:6/5;object-position:50% 72%"></a><figcaption class="caption"><span class="part-key">A</span><br>Yorsab</figcaption></figure>
-        <figure><a class="thumb" href="work/06.html"><img src="media/06/03.jpg" alt="Red bubble field around the booth" loading="lazy"></a><figcaption class="caption"><span class="part-key">A</span><br>Yorsab</figcaption></figure>
-        <figure><a class="thumb" href="work/06.html"><img src="media/06/05.jpg" alt="DJ booth with colourful bubble visuals" loading="lazy" style="--r:6/5;object-position:50% 72%"></a><figcaption class="caption"><span class="part-key">A</span><br>Yorsab</figcaption></figure>
+        <figure><a class="thumb" href="work/06.html"><img src="media/06/04.jpg" alt="DJ booth with blue bubble visuals" loading="lazy" style="--r:6/5;object-position:50% 72%"></a><figcaption class="caption">Yorsab</figcaption></figure>
+        <figure><a class="thumb" href="work/06.html"><img src="media/06/03.jpg" alt="Red bubble field around the booth" loading="lazy"></a><figcaption class="caption">Yorsab</figcaption></figure>
+        <figure><a class="thumb" href="work/06.html"><img src="media/06/05.jpg" alt="DJ booth with colourful bubble visuals" loading="lazy" style="--r:6/5;object-position:50% 72%"></a><figcaption class="caption">Yorsab</figcaption></figure>
         <!-- Row 2 — B: NVST -->
-        <figure><a class="thumb" href="work/06.html"><img src="media/06/09.jpg" alt="NVST at the Diage booth in orange light" loading="lazy" style="--r:6/5;object-position:50% 62%"></a><figcaption class="caption"><span class="part-key">B</span><br>NVST</figcaption></figure>
-        <figure><a class="thumb" href="work/06.html"><img src="media/06/06.jpg" alt="Monochrome circuit visuals with Diage logo" loading="lazy"></a><figcaption class="caption"><span class="part-key">B</span><br>NVST</figcaption></figure>
-        <figure><a class="thumb" href="work/06.html"><img src="media/06/08.jpg" alt="Network texture visuals above the crowd" loading="lazy"></a><figcaption class="caption"><span class="part-key">B</span><br>NVST</figcaption></figure>
+        <figure><a class="thumb" href="work/06.html"><img src="media/06/09.jpg" alt="NVST at the Diage booth in orange light" loading="lazy" style="--r:6/5;object-position:50% 62%"></a><figcaption class="caption">NVST</figcaption></figure>
+        <figure><a class="thumb" href="work/06.html"><img src="media/06/06.jpg" alt="Monochrome circuit visuals with Diage logo" loading="lazy"></a><figcaption class="caption">NVST</figcaption></figure>
+        <figure><a class="thumb" href="work/06.html"><img src="media/06/08.jpg" alt="Network texture visuals above the crowd" loading="lazy"></a><figcaption class="caption">NVST</figcaption></figure>
       </div>
     </div>
   </div>
@@ -334,9 +333,9 @@
     </div>
     <div class="span-8">
       <div class="card three">
-        <figure><a class="thumb" href="work/09.html"><img src="media/09/01.jpg" alt="Grace of Hunter, front view" loading="lazy"></a><figcaption class="caption">1<br>Main view</figcaption></figure>
-        <figure><a class="thumb" href="work/09.html"><img src="media/09/03.jpg" alt="Side view of the full figure" loading="lazy" style="--r:1/1;object-position:50% 40%"></a><figcaption class="caption">2<br>Side view</figcaption></figure>
-        <figure><a class="thumb" href="work/09.html"><img src="media/09/04.jpg" alt="Close-up of the face" loading="lazy"></a><figcaption class="caption">3<br>Detail</figcaption></figure>
+        <figure><a class="thumb" href="work/09.html"><img src="media/09/01.jpg" alt="Grace of Hunter, front view" loading="lazy"></a><figcaption class="caption">Main view</figcaption></figure>
+        <figure><a class="thumb" href="work/09.html"><img src="media/09/03.jpg" alt="Side view of the full figure" loading="lazy" style="--r:1/1;object-position:50% 40%"></a><figcaption class="caption">Side view</figcaption></figure>
+        <figure><a class="thumb" href="work/09.html"><img src="media/09/04.jpg" alt="Close-up of the face" loading="lazy"></a><figcaption class="caption">Detail</figcaption></figure>
       </div>
     </div>
   </div>
@@ -353,27 +352,27 @@
     </div>
     <div class="span-8">
       <div class="card two">
-        <figure><a class="thumb" href="work/10.html"><img src="media/10/07.jpg" alt="Pink-haired figure tying a red thread" loading="lazy"></a><figcaption class="caption">1<br>Untie</figcaption></figure>
-        <figure><a class="thumb" href="work/10.html"><img src="media/10/06.jpg" alt="Figure in pink light with dark wings" loading="lazy" style="--r:1/1;object-position:40% 50%"></a><figcaption class="caption">2<br>Untie</figcaption></figure>
+        <figure><a class="thumb" href="work/10.html"><img src="media/10/07.jpg" alt="Pink-haired figure tying a red thread" loading="lazy"></a><figcaption class="caption">Untie</figcaption></figure>
+        <figure><a class="thumb" href="work/10.html"><img src="media/10/06.jpg" alt="Figure in pink light with dark wings" loading="lazy" style="--r:1/1;object-position:40% 50%"></a><figcaption class="caption">Untie</figcaption></figure>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 11 — RibbonGaze — Illust Fusion EXPO · Illustration
+<!-- 11 — RibbonGaze · Illustration
      TODO: description written from the images — replace with your own words. -->
 <section class="page project" id="project-11" data-cat="illustration">
   <hr>
   <div class="cols-12">
-    <div class="span-2"><h2>RibbonGaze — Illust Fusion EXPO</h2><p class="kind"><svg class="cat-icon sm ic-square" viewBox="-20 -20 40 40" aria-hidden="true"><path fill-rule="evenodd" d="M-18-18H18V18H-18ZM-13.077-13.077V13.077H13.077V-13.077ZM-5.426-5.426H5.426V5.426H-5.426Z"/></svg>Artist booth</p></div>
+    <div class="span-2"><h2>RibbonGaze</h2><p class="kind"><svg class="cat-icon sm ic-square" viewBox="-20 -20 40 40" aria-hidden="true"><path fill-rule="evenodd" d="M-18-18H18V18H-18ZM-13.077-13.077V13.077H13.077V-13.077ZM-5.426-5.426H5.426V5.426H-5.426Z"/></svg>Artist booth</p></div>
     <div class="span-2 info">
       <p class="lede">RibbonGaze, an artist booth at Illust Fusion EXPO.</p>
     </div>
     <div class="span-8">
       <div class="card three">
-        <figure><a class="thumb" href="work/11.html"><img src="media/11/03.jpg" alt="Prints on wooden stands" loading="lazy"></a><figcaption class="caption">1<br>Prints</figcaption></figure>
-        <figure><a class="thumb" href="work/11.html"><img src="media/11/05.jpg" alt="Keychains hanging over prints" loading="lazy"></a><figcaption class="caption">2<br>Keychains</figcaption></figure>
-        <figure><a class="thumb" href="work/11.html"><img src="media/11/07.jpg" alt="Keychain with greenery" loading="lazy" style="--r:1/1"></a><figcaption class="caption">3<br>Detail</figcaption></figure>
+        <figure><a class="thumb" href="work/11.html"><img src="media/11/03.jpg" alt="Prints on wooden stands" loading="lazy"></a><figcaption class="caption">Prints</figcaption></figure>
+        <figure><a class="thumb" href="work/11.html"><img src="media/11/05.jpg" alt="Keychains hanging over prints" loading="lazy"></a><figcaption class="caption">Keychains</figcaption></figure>
+        <figure><a class="thumb" href="work/11.html"><img src="media/11/07.jpg" alt="Keychain with greenery" loading="lazy" style="--r:1/1"></a><figcaption class="caption">Detail</figcaption></figure>
       </div>
     </div>
   </div>
@@ -390,9 +389,9 @@
     </div>
     <div class="span-8">
       <div class="card three">
-        <figure><a class="thumb" href="work/13.html"><img src="media/13/02.jpg" alt="Lilith the Curator, close-up render" loading="lazy" style="--r:1/1;object-position:55% 45%"></a><figcaption class="caption">1<br>Render</figcaption></figure>
-        <figure><a class="thumb" href="work/13.html"><video data-autoplay muted loop playsinline preload="none" poster="media/13/v1.jpg" src="media/13/v1.mp4"></video></a><figcaption class="caption">2<br>Turntable</figcaption></figure>
-        <figure><a class="thumb" href="work/13.html"><img src="media/13/01.jpg" alt="Original character sketch of Lilith" loading="lazy"></a><figcaption class="caption">3<br>Original sketch</figcaption></figure>
+        <figure><a class="thumb" href="work/13.html"><img src="media/13/02.jpg" alt="Lilith the Curator, close-up render" loading="lazy" style="--r:1/1;object-position:55% 45%"></a><figcaption class="caption">Render</figcaption></figure>
+        <figure><a class="thumb" href="work/13.html"><video data-autoplay muted loop playsinline preload="none" poster="media/13/v1.jpg" src="media/13/v1.mp4"></video></a><figcaption class="caption">Turntable</figcaption></figure>
+        <figure><a class="thumb" href="work/13.html"><img src="media/13/01.jpg" alt="Original character sketch of Lilith" loading="lazy"></a><figcaption class="caption">Original sketch</figcaption></figure>
       </div>
     </div>
   </div>
@@ -409,12 +408,20 @@
     </div>
     <div class="span-8">
       <div class="card three">
-        <figure><a class="thumb" href="work/14.html"><img src="media/14/02.jpg" alt="Sink on its plinth by the window" loading="lazy"></a><figcaption class="caption">1<br>Sculpture</figcaption></figure>
-        <figure><a class="thumb" href="work/14.html"><img src="media/14/07.jpg" alt="Close-up of the face" loading="lazy" style="--r:1/1;object-position:50% 35%"></a><figcaption class="caption">2<br>Detail</figcaption></figure>
-        <figure><a class="thumb" href="work/14.html"><img src="media/14/04.jpg" alt="Printed objects and red pin" loading="lazy" style="--r:4/5"></a><figcaption class="caption">3<br>Base</figcaption></figure>
+        <figure><a class="thumb" href="work/14.html"><img src="media/14/02.jpg" alt="Sink on its plinth by the window" loading="lazy"></a><figcaption class="caption">Sculpture</figcaption></figure>
+        <figure><a class="thumb" href="work/14.html"><img src="media/14/07.jpg" alt="Close-up of the face" loading="lazy" style="--r:1/1;object-position:50% 35%"></a><figcaption class="caption">Detail</figcaption></figure>
+        <figure><a class="thumb" href="work/14.html"><img src="media/14/04.jpg" alt="Printed objects and red pin" loading="lazy" style="--r:4/5"></a><figcaption class="caption">Base</figcaption></figure>
       </div>
     </div>
   </div>
+</section>
+
+<!-- See more → all works -->
+<section class="page see-more" aria-label="See more">
+  <a class="see-more-link" href="works.html">
+    <span class="sm-mask"><span class="sm-text"><span class="sm-b" aria-hidden="true">{</span><span class="sm-word"><span class="sm-src">See more</span></span><span class="sm-b" aria-hidden="true">}</span></span></span>
+  </a>
+  <hr>
 </section>
 
 </main>
@@ -423,6 +430,7 @@
   <div class="foot-links">
     <p class="foot-name">Thanapan Tiratatri</p>
     <ul>
+      <li><a href="https://www.youtube.com/@Im_makitr" target="_blank" rel="noopener">YouTube</a></li>
       <li><a href="https://www.instagram.com/im_mbeems/" target="_blank" rel="noopener">Instagram</a></li>
       <li><a href="mailto:thanapan.tiratatri@gmail.com">thanapan.tiratatri<wbr>@gmail.com</a></li>
       <!-- Add when ready:
@@ -433,11 +441,10 @@
       <li><a href="#top">Home</a></li>
       <li><a href="works.html">Works</a></li>
       <li><a href="about.html">About</a></li>
-      <li><a class="hl" href="mailto:thanapan.tiratatri@gmail.com">Contact</a></li>
     </ul>
   </div>
   <div class="foot-bottom">
-    <span>© 2026 Thanapan Tiratatri</span>
+    <span>© 2026</span>
     <span>Bangkok, Thailand</span>
     <a href="#top">Top ↑</a>
   </div>
