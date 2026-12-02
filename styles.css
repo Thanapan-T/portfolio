@@ -581,7 +581,7 @@
     .cv-table th:last-child { display: none; }
     .cv-table tr { display: grid; grid-template-columns: 4.5em 1fr; border-bottom: 1px solid var(--swatch-5); }
     .cv-table th, .cv-table td { border-bottom: 0; }
-    .cv-table thead tr { background: none; border-bottom-color: var(--swatch-4); }
+    .cv-table thead { display: none; }   /* phones: no Period / Title header row */
     .cv-table td:last-child { grid-column: 2; padding-top: 0; }
   }
 
@@ -1425,6 +1425,11 @@ html.curtain-on::before { position: fixed; z-index: 10001; }
   /* immersive: each category's reel runs edge to edge across the screen,
      the three panels meeting at a hairline; text keeps its roomy inset */
   .landing .sel-intro, .landing .who { margin-bottom: 1.1rem; }
+  /* clear space under the top nav, so the nav links read as their own (clickable) row */
+  .landing .sel-intro, .landing .who { margin-top: 1.4rem; }
+  /* the top nav and bottom bar already have About: phones keep only the icons here */
+  .landing .who > a[href="about.html"], .landing .who > a[href="about.html"] + br { display: none; }
+  .landing .who .who-icons { margin-top: 0; }
   .landing .reel {
     margin: 0 calc(-1 * var(--pad)) !important;
     border: 0;
@@ -1433,7 +1438,7 @@ html.curtain-on::before { position: fixed; z-index: 10001; }
   .landing .band-head { margin-top: 0; padding: 1.1rem 12px .6rem; }
   .landing .band-head h2 { font-size: 1.25rem; }
   .landing .band,
-  .landing .band.carousel { height: auto; min-height: 0; align-self: stretch; margin: 0; padding: 0 12px .6rem; }
+  .landing .band.carousel { height: auto; min-height: 0; align-self: stretch; margin: 0; padding: 1.4rem 12px .6rem; }
   .landing .band-track .entry { padding-bottom: 1.3rem; }
   .landing .entry h2 { display: none; }            /* index numbers: clutter at this size */
 }
@@ -1544,12 +1549,35 @@ html.curtain-on::before { position: fixed; z-index: 10001; }
    column (under {Capabilities}), its pictures fill the rest from the Exhibition line */
 @media (min-width: 901px) {
   body:not(.work-page) .project .cols-12 > .span-2:first-child { grid-column: 1 / 4; grid-row: 1; padding-right: 1.5rem; }   /* keeps long names off the pictures */
-  body:not(.work-page) .project .cols-12 > .info { grid-column: 1 / 4; grid-row: 2; margin-top: 1.6rem; padding-right: 1.5rem; }
+  body:not(.work-page) .project .cols-12 > .info { grid-column: 1 / 4; grid-row: 2; margin-top: 1.8rem; padding-right: 3rem; }
   body:not(.work-page) .project .info p {
-    margin: 0; font-size: var(--t-body); font-weight: 500; line-height: 1.55; letter-spacing: 0;
+    margin: 0 0 1.1em; font-size: var(--t-body); font-weight: 500; line-height: 1.7; letter-spacing: 0;
     color: var(--swatch-1); font-style: normal;
   }
-  body:not(.work-page) .project .info p + p { text-indent: 3em; }   /* Cargo-style paragraph break */
   body:not(.work-page) .project .cols-12 > .span-8 { grid-column: 4 / -1; grid-row: 1 / span 3; }
   body:not(.work-page) .project .cols-12 { grid-template-rows: auto auto 1fr; }
 }
+/* laptop / desktop landing: the category headings sit a little lower inside their panels */
+@media (min-width: 901px) {
+  body:not(.work-page) .landing .band-head { padding-top: 2.6rem; }
+  /* {Selected Works} drops to the same line as the category names */
+  body:not(.work-page) .landing .sel-intro { padding-top: 5.1rem; }   /* same line as the category names */
+  /* {Selected Works} at the same size and cut as the category names */
+  body:not(.work-page) .landing .sel-intro h2 {
+    font-size: var(--t-display); font-weight: 500; line-height: 1.02;
+    letter-spacing: -.01em; font-stretch: 112%;
+  }
+}
+/* Nav bar links: the same growing underline as the Works filter (hover draws it,
+   the page you are on keeps it) */
+.site-nav .left a, .site-nav .right a, .site-nav-bottom a {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  padding-bottom: 3px; margin-bottom: -3px;     /* room for the line without moving the bar */
+  transition: background-size .35s cubic-bezier(.2,.7,.2,1), opacity .2s ease;
+}
+.site-nav .left a:hover, .site-nav .right a:hover, .site-nav-bottom a:hover { background-size: 100% 1px; opacity: 1; }
+.site-nav a[aria-current], .site-nav-bottom a[aria-current] { background-size: 100% 1px; }
+.site-nav a[aria-current]:hover { opacity: .3; }

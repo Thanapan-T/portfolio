@@ -235,18 +235,18 @@
       'รูปทรงโปร่งแสงบนเสาเรียวเปลี่ยนสีไปเมื่อผู้คนเข้ามาล้อมรอบ ชวนให้รอคอยมากกว่าเร่งรีบ',
     'An interactive media installation exploring impermanence, human effort and natural erosion, based on the Thai idiom “น้ำหยดลงหินทุกวัน หินมันยังกร่อน”.':
       'อินสตอลเลชันสื่อแบบมีปฏิสัมพันธ์ที่สำรวจความไม่เที่ยง ความพยายามของมนุษย์ และการกัดกร่อนตามธรรมชาติ จากสำนวนไทย “น้ำหยดลงหินทุกวัน หินมันยังกร่อน”',
-    'A constant stream of water droplets strikes an electronic sensor, driving real-time visuals that shift continuously and mirror gradual decay. Spectators can intervene to stop the flow and shield the sculpture from erosion — but the system always resumes its cycle.':
-      'หยดน้ำที่ตกลงบนเซนเซอร์อย่างต่อเนื่องขับเคลื่อนภาพแบบเรียลไทม์ที่เปลี่ยนไปไม่หยุด สะท้อนการเสื่อมสลายอย่างช้า ๆ ผู้ชมสามารถเข้าไปหยุดหยดน้ำเพื่อปกป้องประติมากรรมจากการกัดกร่อน — แต่ระบบจะกลับมาวนต่อเสมอ',
-    'A constant stream of water droplets strikes an electronic sensor, driving real-time visuals that shift continuously and mirror gradual decay. Spectators can intervene to stop the flow and shield the sculpture from erosion — but the system always resumes its cycle, revealing how transient human intervention is against time and natural process.':
-      'หยดน้ำที่ตกลงบนเซนเซอร์อย่างต่อเนื่องขับเคลื่อนภาพแบบเรียลไทม์ที่เปลี่ยนไปไม่หยุด สะท้อนการเสื่อมสลายอย่างช้า ๆ ผู้ชมสามารถเข้าไปหยุดหยดน้ำเพื่อปกป้องประติมากรรมจากการกัดกร่อน — แต่ระบบจะกลับมาวนต่อเสมอ เผยให้เห็นว่าการแทรกแซงของมนุษย์นั้นชั่วคราวเพียงใดเมื่อเทียบกับกาลเวลาและธรรมชาติ',
+    'A constant stream of water droplets strikes an electronic sensor, driving real-time visuals that shift continuously and mirror gradual decay. Spectators can intervene to stop the flow and shield the sculpture from erosion, but the system always resumes its cycle.':
+      'หยดน้ำที่ตกลงบนเซนเซอร์อย่างต่อเนื่องขับเคลื่อนภาพแบบเรียลไทม์ที่เปลี่ยนไปไม่หยุด สะท้อนการเสื่อมสลายอย่างช้า ๆ ผู้ชมสามารถเข้าไปหยุดหยดน้ำเพื่อปกป้องประติมากรรมจากการกัดกร่อน แต่ระบบจะกลับมาวนต่อเสมอ',
+    'A constant stream of water droplets strikes an electronic sensor, driving real-time visuals that shift continuously and mirror gradual decay. Spectators can intervene to stop the flow and shield the sculpture from erosion, but the system always resumes its cycle, revealing how transient human intervention is against time and natural process.':
+      'หยดน้ำที่ตกลงบนเซนเซอร์อย่างต่อเนื่องขับเคลื่อนภาพแบบเรียลไทม์ที่เปลี่ยนไปไม่หยุด สะท้อนการเสื่อมสลายอย่างช้า ๆ ผู้ชมสามารถเข้าไปหยุดหยดน้ำเพื่อปกป้องประติมากรรมจากการกัดกร่อน แต่ระบบจะกลับมาวนต่อเสมอ เผยให้เห็นว่าการแทรกแซงของมนุษย์นั้นชั่วคราวเพียงใดเมื่อเทียบกับกาลเวลาและธรรมชาติ',
     'Physical computing, sensor integration, creative coding, real-time visuals, spatial design':
       'ฟิสิคัลคอมพิวติง การใช้เซนเซอร์ ครีเอทีฟโค้ดดิง ภาพเรียลไทม์ การออกแบบพื้นที่',
     'A diorama and light-driven materials installation inspired by the shifting landscape and ecological narrative of the Rio Tinto.':
       'อินสตอลเลชันไดโอรามาด้วยวัสดุและแสง ได้แรงบันดาลใจจากภูมิทัศน์ที่เปลี่ยนแปลงและเรื่องราวทางนิเวศของแม่น้ำ Rio Tinto',
-    'The work traces water moving from murky translucency to luminous purity — a symbol of “stop and change”, reminding us that purity is only achieved through deliberate effort and creative reimagination.':
+    'The work traces water moving from murky translucency to luminous purity, a symbol of “stop and change”, reminding us that purity is only achieved through deliberate effort and creative reimagination.':
       'ผลงานไล่เรียงสายน้ำจากความขุ่นมัวไปสู่ความใสบริสุทธิ์ — สัญลักษณ์ของ “หยุดและเปลี่ยน” ที่ย้ำว่าความบริสุทธิ์เกิดขึ้นได้ด้วยความตั้งใจและการคิดใหม่อย่างสร้างสรรค์เท่านั้น',
-    'The work traces water moving from murky translucency to luminous purity. Designed as a point of pause, it asks the audience to recognise that purity — environmental or conceptual — never happens passively: it is a symbol of “stop and change”, achieved only through deliberate effort and creative reimagination.':
-      'ผลงานไล่เรียงสายน้ำจากความขุ่นมัวไปสู่ความใสบริสุทธิ์ ออกแบบให้เป็นจุดหยุดพัก ชวนผู้ชมตระหนักว่าความบริสุทธิ์ — ทั้งทางสิ่งแวดล้อมและทางความคิด — ไม่เคยเกิดขึ้นเอง มันคือสัญลักษณ์ของ “หยุดและเปลี่ยน” ที่ต้องอาศัยความตั้งใจและการคิดใหม่อย่างสร้างสรรค์',
+    'The work traces water moving from murky translucency to luminous purity. Designed as a point of pause, it asks the audience to recognise that purity, environmental or conceptual, never happens passively: it is a symbol of “stop and change”, achieved only through deliberate effort and creative reimagination.':
+      'ผลงานไล่เรียงสายน้ำจากความขุ่นมัวไปสู่ความใสบริสุทธิ์ ออกแบบให้เป็นจุดหยุดพัก ชวนผู้ชมตระหนักว่าความบริสุทธิ์ ทั้งทางสิ่งแวดล้อมและทางความคิด ไม่เคยเกิดขึ้นเอง มันคือสัญลักษณ์ของ “หยุดและเปลี่ยน” ที่ต้องอาศัยความตั้งใจและการคิดใหม่อย่างสร้างสรรค์',
     'Spatial crafting, material experimentation, lighting & diffusion, environmental storytelling':
       'งานสร้างพื้นที่ การทดลองวัสดุ แสงและการกระจายแสง การเล่าเรื่องสิ่งแวดล้อม',
     'An unofficial audio-reactive tour poster for Creepy Nuts’ 2026 Asia Tour.':
@@ -263,20 +263,20 @@
       'เรขาคณิตคล้ายมณฑล รูปทรงจากการสแกน และการเคลื่อนไหวแบบเจเนอเรทีฟ สร้างใน TouchDesigner และเล่นสดไปพร้อมกับดนตรี',
     'Visuals for Diage club nights, wrapping the DJ booth and LED wall.':
       'ภาพสำหรับค่ำคืนของคลับ Diage ห่อหุ้มทั้งบูธดีเจและจอ LED',
-    'Visuals for the DJ booth and LED wall at Diage 2026, a digital arts and electronic music festival at CLOUD 11, Bangkok (31 Oct – 1 Nov 2026).':
-      'ภาพสำหรับบูธดีเจและจอ LED ในงาน Diage 2026 เทศกาลดิจิทัลอาร์ตและดนตรีอิเล็กทรอนิกส์ ที่ CLOUD 11 กรุงเทพฯ (31 ต.ค. – 1 พ.ย. 2026)',
+    'Visuals for the DJ booth and LED wall at Diage 2026, a digital arts and electronic music festival at CLOUD 11, Bangkok (31 Oct to 1 Nov 2026).':
+      'ภาพสำหรับบูธดีเจและจอ LED ในงาน Diage 2026 เทศกาลดิจิทัลอาร์ตและดนตรีอิเล็กทรอนิกส์ ที่ CLOUD 11 กรุงเทพฯ (31 ต.ค. ถึง 1 พ.ย. 2026)',
     'Colourful bubble fields and neon line-work for Yorsab; monochrome circuitry and network textures for NVST.':
       'ทุ่งฟองสีสันและเส้นนีออนสำหรับ Yorsab ลายวงจรและเครือข่ายขาวดำสำหรับ NVST',
     'Two sets of shows: colourful bubble fields and neon line-work for Yorsab, and monochrome circuitry and network textures for NVST.':
       'สองชุดการแสดง: ทุ่งฟองสีสันและเส้นนีออนสำหรับ Yorsab และลายวงจรและเครือข่ายขาวดำสำหรับ NVST',
     'A digital sculpture of a huntress caught mid-motion, wrapped in flowing ribbons, fabric and feathers.':
       'ประติมากรรมดิจิทัลของนักล่าหญิงในจังหวะเคลื่อนไหว ห่อหุ้มด้วยริบบิ้น ผ้า และขนนกที่พลิ้วไหว',
-    'Sculpted as a single white figure so that form, movement and silhouette carry the piece — each ribbon and fold leading the eye through the pose.':
-      'ปั้นเป็นรูปทรงสีขาวชิ้นเดียว ให้รูปทรง การเคลื่อนไหว และเงาร่างเป็นตัวเล่าเรื่อง — ทุกริบบิ้นและรอยพับนำสายตาไปตามท่าทาง',
+    'Sculpted as a single white figure so that form, movement and silhouette carry the piece, each ribbon and fold leading the eye through the pose.':
+      'ปั้นเป็นรูปทรงสีขาวชิ้นเดียว ให้รูปทรง การเคลื่อนไหว และเงาร่างเป็นตัวเล่าเรื่อง ทุกริบบิ้นและรอยพับนำสายตาไปตามท่าทาง',
     'A series of illustrated postcards built around ribbons, wings and hearts coming undone.':
       'ชุดโปสการ์ดภาพประกอบที่เล่าเรื่องริบบิ้น ปีก และหัวใจที่ค่อย ๆ คลายออก',
-    'Each card is a small scene — figures tangled in bows, petals and pink light — painted as a set that can be collected and given.':
-      'แต่ละใบคือฉากเล็ก ๆ — ตัวละครพันอยู่กับโบว์ กลีบดอกไม้ และแสงสีชมพู — วาดเป็นชุดสำหรับสะสมและมอบให้กัน',
+    'Each card is a small scene of figures tangled in bows, petals and pink light, painted as a set that can be collected and given.':
+      'แต่ละใบคือฉากเล็ก ๆ ตัวละครพันอยู่กับโบว์ กลีบดอกไม้ และแสงสีชมพู วาดเป็นชุดสำหรับสะสมและมอบให้กัน',
     'RibbonGaze, an artist booth at Illust Fusion EXPO.':
       'RibbonGaze บูธศิลปินในงาน Illust Fusion EXPO',
     'Prints, postcards, acrylic keychains and stickers of the RibbonGaze illustrations, displayed on wooden stands with greenery for the fair.':
@@ -285,7 +285,7 @@
       'พวงกุญแจเรซินใสรุ่นพิเศษ: โบว์ริบบิ้นกับปีกรูปเปลวไฟ',
     'The RibbonGaze motif turned into a small, light-catching object, made as a limited special alongside the illustration merchandise.':
       'นำลวดลาย RibbonGaze มาทำเป็นวัตถุชิ้นเล็กที่รับแสงได้สวย ผลิตจำนวนจำกัดคู่กับสินค้าภาพประกอบ',
-    'Lilith, a sorceress–paladin seated on her throne, sculpted in 3D from an original character sketch.':
+    'Lilith, a sorceress and paladin seated on her throne, sculpted in 3D from an original character sketch.':
       'ลิลิธ จอมเวทผู้เป็นอัศวินศักดิ์สิทธิ์ นั่งอยู่บนบัลลังก์ ปั้นเป็น 3D จากภาพสเก็ตช์ตัวละครต้นฉบับ',
     'A white figure wrapped in red thorns and ribbons, presented as a turntable so the throne, spear and folds can be read from every side.':
       'รูปทรงสีขาวพันด้วยหนามและริบบิ้นสีแดง นำเสนอแบบหมุนรอบเพื่อให้เห็นบัลลังก์ หอก และรอยพับได้ทุกด้าน',
@@ -305,8 +305,8 @@
     'Ingredients breakdown': 'สัดส่วนส่วนผสม',
     'An information-design poster asking which drinks on the Thai menu give the most energy for the money.':
       'โปสเตอร์ออกแบบสารสนเทศที่ตั้งคำถามว่า เครื่องดื่มไทยเมนูไหนให้พลังงานคุ้มค่าเงินที่สุด',
-    'One hundred drinks from Thai markets are charted by price and calories, with their ingredients broken down into sugar, milk, caffeine, natural sources and alcohol — revealing how much of a “healthy” smoothie is really sugar and additives.':
-      'เครื่องดื่ม 100 เมนูจากตลาดไทยถูกจัดวางตามราคาและแคลอรี พร้อมแยกส่วนผสมเป็นน้ำตาล นม คาเฟอีน วัตถุดิบธรรมชาติ และแอลกอฮอล์ — เผยให้เห็นว่าสมูทตี้ที่ดู “เฮลตี้” นั้นแท้จริงเป็นน้ำตาลและสารเติมแต่งมากแค่ไหน',
+    'One hundred drinks from Thai markets are charted by price and calories, with their ingredients broken down into sugar, milk, caffeine, natural sources and alcohol, revealing how much of a “healthy” smoothie is really sugar and additives.':
+      'เครื่องดื่ม 100 เมนูจากตลาดไทยถูกจัดวางตามราคาและแคลอรี พร้อมแยกส่วนผสมเป็นน้ำตาล นม คาเฟอีน วัตถุดิบธรรมชาติ และแอลกอฮอล์ เผยให้เห็นว่าสมูทตี้ที่ดู “เฮลตี้” นั้นแท้จริงเป็นน้ำตาลและสารเติมแต่งมากแค่ไหน',
     // ---- about
     'Bio': 'ประวัติ',
     'A multidisciplinary designer working between installation, real-time visuals and exhibition space. The work often begins with a Thai idiom or a landscape — water wearing away stone, fruit picked before it ripens, a river slowly clearing — and turns it into something people can stand inside, touch or interrupt.':
