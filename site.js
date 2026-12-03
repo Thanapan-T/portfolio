@@ -222,14 +222,32 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
   Promise.resolve(window.curtainDone).then(() => vids.forEach(v => io.observe(v)));
 
   /* Sound toggle */
+  /* muted: a crossed-out speaker + "Tap for sound"; playing: waves + "Sound on" (tap again mutes) */
+  const ICON_OFF = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h2.5L8 3v10L4.5 10H2z" fill="currentColor"/><path d="M11 6l4 4M15 6l-4 4" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>';
+  const ICON_ON  = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h2.5L8 3v10L4.5 10H2z" fill="currentColor"/><path d="M10.5 5.5a3.5 3.5 0 0 1 0 5M12.5 3.5a6.3 6.3 0 0 1 0 9" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>';
   document.querySelectorAll('.sound-btn').forEach(btn => {
     const v = btn.closest('figure').querySelector('video');
-    btn.addEventListener('click', () => {
+    if (!v) return;
+    const show = () => {
+      const on = !v.muted;
+      btn.classList.toggle('on', on);
+      btn.setAttribute('aria-pressed', on);
+      btn.innerHTML = (on ? ICON_ON : ICON_OFF) + '<span>' + (on ? 'Sound on' : 'Tap for sound') + '</span>';
+      if (window.tr) { const s = btn.querySelector('span'); s.textContent = window.tr(s.textContent); }
+    };
+    show();
+    btn.addEventListener('click', e => {
+      e.preventDefault(); e.stopPropagation();
+      /* only one video plays sound at a time */
+      document.querySelectorAll('video').forEach(o => { if (o !== v && !o.muted) { o.muted = true; o.closest('figure')?.querySelector('.sound-btn')?.dispatchEvent(new Event('sound-sync')); } });
       v.muted = !v.muted;
-      if (!v.muted) { v.currentTime = 0; v.play(); }
-      btn.textContent = (window.tr || (x => x))(v.muted ? 'Sound on' : 'Sound off');
+      if (!v.muted) { v.currentTime = 0; v.play().catch(() => {}); }
+      show();
     });
+    btn.addEventListener('sound-sync', show);
   });
+  /* TH / EN switch: relabel the buttons */
+  document.addEventListener('click', e => { if (e.target.closest('.lang-toggle')) setTimeout(() => document.querySelectorAll('.sound-btn').forEach(b => b.dispatchEvent(new Event('sound-sync'))), 0); });
 
   /* Works page filter — driven by the URL hash (#all, #exhibition, #live)
      so the centre nav can link here from any page */

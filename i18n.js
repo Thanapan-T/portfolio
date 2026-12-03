@@ -42,6 +42,7 @@
     'All works': 'ผลงานทั้งหมด',
     'Sound on': 'เปิดเสียง',
     'Sound off': 'ปิดเสียง',
+    'Tap for sound': 'แตะเพื่อเปิดเสียง',
 
     // ---- landing / categories
     'Selected Works': 'ผลงานคัดสรร',

@@ -1701,7 +1701,7 @@ html:has(body.work-page) { font-size: clamp(11px, min(1.44vh, 0.95vw), 16px); }
 
 /* Scrollbar: thin, dark, in the site's greys */
 @supports not selector(::-webkit-scrollbar) { html { scrollbar-width: thin; scrollbar-color: #fff var(--bg); } }
-::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar { width: 4px; height: 4px; }
 ::-webkit-scrollbar-button { display: none; }
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: #fff; border-radius: 0; }
@@ -1787,4 +1787,18 @@ body:not(.work-page) .project .info p,
     left: 0; right: 0; top: 0; bottom: -160px;
     background: linear-gradient(to top, var(--bg) calc(100% - 40px), rgba(5,5,6,.85) calc(100% - 22px), transparent);
   }
+}
+
+/* Sound button: speaker icon + plain words, reads as a control */
+.sound-btn { display: inline-flex; align-items: center; gap: .45em; padding: .25em .6em .25em .5em !important; border: 1px solid var(--swatch-5) !important; border-radius: 999px; color: var(--swatch-2) !important; text-transform: none; letter-spacing: .02em; vertical-align: middle; line-height: 1.2; }
+.sound-btn svg { width: 1.15em; height: 1.15em; flex: none; }
+.sound-btn:hover { border-color: var(--swatch-3) !important; color: #fff !important; }
+.sound-btn.on { color: var(--bg) !important; background: #fff; border-color: #fff !important; }
+
+/* Footer arrows: plain text glyph, never the iOS emoji */
+.foot-links a::before { content: "\2198\FE0E\00a0"; font-family: "Archivo", "Helvetica Neue", Arial, sans-serif; font-variant-emoji: text; }
+
+/* Phones: About lives only in the bottom bar */
+@media (max-width: 900px) {
+  .site-nav .right .menu .sep, .site-nav .right .menu a[href$="about.html"] { display: none; }
 }
