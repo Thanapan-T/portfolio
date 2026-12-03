@@ -1826,3 +1826,27 @@ body:not(.work-page) .project .info p,
 @media (max-width: 900px) {
   .work-page #work .w-hero .caption { margin-top: 3px; font-size: 8px; letter-spacing: .08em; color: var(--swatch-5); }
 }
+
+/* Phones: no {Selected Works} / icons row on the landing; the three reels get the room */
+@media (max-width: 900px) {
+  .landing .sel-intro, .landing .who { display: none !important; }
+}
+
+@media (max-width: 900px) { .landing .reel::after { z-index: 3; } }
+@media (max-width: 900px) { .landing .reel { isolation: isolate; } }
+
+/* Phones, landing entrance: each panel (reel, heading, list) rises from below its own edge */
+@media (max-width: 900px) {
+  .landing.m-enter .reel,
+  .landing.m-enter .band-head,
+  .landing.m-enter .band { transform: translateY(60px); clip-path: inset(100% 0 0 0); }
+  .landing.m-enter.m-enter-in .reel,
+  .landing.m-enter.m-enter-in .band-head,
+  .landing.m-enter.m-enter-in .band { transform: none; clip-path: inset(0 0 0 0);
+    transition: transform 1.1s cubic-bezier(.22, 1, .36, 1), clip-path 1.1s cubic-bezier(.77, 0, .18, 1); }
+  .landing.m-enter-in .b2 { transition-delay: .14s !important; }
+  .landing.m-enter-in .b3 { transition-delay: .28s !important; }
+  .landing.m-enter-in .band-head { transition-delay: .1s; }
+  .landing.m-enter-in .band-head.b2 { transition-delay: .24s !important; }
+  .landing.m-enter-in .band-head.b3 { transition-delay: .38s !important; }
+}

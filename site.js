@@ -934,3 +934,15 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
     if (batch.length) flush();
   });
 })();
+
+/* Phones, landing: on entering the site the three category panels slide up
+   into place one after another (after the curtain lifts) */
+(() => {
+  const landing = document.querySelector('.landing');
+  if (!landing || !matchMedia('(max-width: 900px)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  landing.classList.add('m-enter');
+  Promise.resolve(window.curtainDone).then(() => requestAnimationFrame(() => requestAnimationFrame(() => {
+    landing.classList.add('m-enter-in');
+    setTimeout(() => landing.classList.remove('m-enter', 'm-enter-in'), 2200);
+  })));
+})();
