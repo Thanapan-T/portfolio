@@ -1810,9 +1810,9 @@ body:not(.work-page) .project .info p,
 /* Phones, index Capabilities: one group per row (label left, items right),
    so long names never squeeze into a narrow column */
 @media (max-width: 900px) {
-  .capabilities .cap-list { display: grid; grid-template-columns: 1fr; row-gap: 1.6rem; }
-  .capabilities .cap-group { display: grid; grid-template-columns: 42% 1fr; column-gap: 12px; align-items: start; padding: 1.2rem 0 0; border-top: 1px solid var(--swatch-5); }
-  .capabilities .cap-group:first-child { border-top: 0; padding-top: 0; }
-  .capabilities .cap-group .cap-head { grid-column: 1; grid-row: 1 / span 6; min-height: 0; margin: 0; }
-  .capabilities .cap-group p:not(.cap-head) { grid-column: 2; margin: 0 0 .45em; }
+  .capabilities .cap-list, .cv .cap-list { display: grid; grid-template-columns: 1fr; row-gap: 1.6rem; }
+  .capabilities .cap-group, .cv .cap-group { display: grid; grid-template-columns: 42% 1fr; column-gap: 12px; align-items: start; padding: 1.2rem 0 0; border-top: 1px solid var(--swatch-5); }
+  .capabilities .cap-group:first-child, .cv .cap-group:first-child { border-top: 0; padding-top: 0; }
+  .capabilities .cap-group .cap-head, .cv .cap-group .cap-head { grid-column: 1; grid-row: 1 / span 6; min-height: 0; margin: 0; }
+  .capabilities .cap-group p:not(.cap-head), .cv .cap-group p:not(.cap-head) { grid-column: 2; margin: 0 0 .45em; }
 }
