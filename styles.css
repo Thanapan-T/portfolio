@@ -1789,11 +1789,15 @@ body:not(.work-page) .project .info p,
   }
 }
 
-/* Sound button: speaker icon + plain words, reads as a control */
-.sound-btn { display: inline-flex; align-items: center; gap: .45em; padding: .25em .6em .25em .5em !important; border: 1px solid var(--swatch-5) !important; border-radius: 999px; color: var(--swatch-2) !important; text-transform: none; letter-spacing: .02em; vertical-align: middle; line-height: 1.2; }
-.sound-btn svg { width: 1.15em; height: 1.15em; flex: none; }
-.sound-btn:hover { border-color: var(--swatch-3) !important; color: #fff !important; }
-.sound-btn.on { color: var(--bg) !important; background: #fff; border-color: #fff !important; }
+/* Sound button: reads like the caption text (no border), speaker icon in front,
+   sitting on the same baseline as the caption words */
+.sound-btn { -webkit-appearance: none; appearance: none; outline: 0; box-shadow: none; border: 0 !important; border-radius: 0 !important;
+  background: none !important; padding: 0 !important; margin: 0; display: inline; vertical-align: baseline;
+  font: inherit; font-weight: inherit; text-transform: inherit; letter-spacing: inherit; line-height: inherit; color: var(--swatch-2) !important; }
+.sound-btn svg { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -.22em; margin-right: .3em; }
+.sound-btn span { vertical-align: baseline; }
+.sound-btn:hover { color: #fff !important; }
+.sound-btn.on { color: #fff !important; }
 
 /* Footer arrows: plain text glyph, never the iOS emoji */
 .foot-links a::before { content: "\2198\FE0E\00a0"; font-family: "Archivo", "Helvetica Neue", Arial, sans-serif; font-variant-emoji: text; }
