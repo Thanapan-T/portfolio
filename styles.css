@@ -1816,3 +1816,13 @@ body:not(.work-page) .project .info p,
   .capabilities .cap-group .cap-head, .cv .cap-group .cap-head { grid-column: 1; grid-row: 1 / span 6; min-height: 0; margin: 0; }
   .capabilities .cap-group p:not(.cap-head), .cv .cap-group p:not(.cap-head) { grid-column: 2; margin: 0 0 .45em; }
 }
+
+/* Phones: captions (and the sound button inside them) stay tag-sized */
+@media (max-width: 900px) {
+  body:not(.work-page) .project .card .caption { font-size: 9px; letter-spacing: .08em; }
+  .sound-btn { font-size: inherit !important; }
+  .sound-btn svg { width: 1.1em; height: 1.1em; }
+}
+@media (max-width: 900px) {
+  .work-page #work .w-hero .caption { margin-top: 3px; font-size: 8px; letter-spacing: .08em; color: var(--swatch-5); }
+}

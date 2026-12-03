@@ -159,8 +159,9 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
     const hero = first.cloneNode(true);
     hero.classList.add('w-hero');
     hero.querySelectorAll('.zoomable').forEach(el => el.classList.remove('zoomable'));
-    hero.querySelectorAll('button').forEach(el => el.remove());
-    hero.querySelectorAll('figcaption').forEach(el => el.remove());
+    /* a video with sound keeps its caption and sound button (wired up by the sound code below) */
+    hero.querySelectorAll('button:not(.sound-btn)').forEach(el => el.remove());
+    hero.querySelectorAll('figcaption:not(:has(.sound-btn))').forEach(el => el.remove());
     hero.querySelectorAll('img[loading]').forEach(el => el.removeAttribute('loading'));
     first.classList.add('hero-src');
     workCols.insertBefore(hero, workCols.firstElementChild);
