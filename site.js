@@ -217,7 +217,8 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
      They load a screen ahead (first frame only), and a watchdog restarts any
      chosen video the browser has stopped. */
   const vids = [...document.querySelectorAll('video[data-autoplay]')];
-  const MAX = 3;
+  /* work pages (large videos): three; overview pages (small, light thumbnails): six */
+  const MAX = document.body.classList.contains('work-page') ? 3 : 6;
   const seen = new Map();                                   /* video -> visible share */
   let allowed = new Set();
   const shown = v => (seen.get(v) || 0) > 0 && v.offsetParent !== null;
@@ -267,6 +268,34 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
       v.addEventListener('ended', () => { if (want(v) && v.loop) { v.currentTime = 0; v.play().catch(() => {}); } });
     });
     setInterval(() => { if (!document.hidden) sync(); }, 1500);
+
+    /* load ahead, in page order, one video at a time: the next ones below the
+       screen are fully loaded before the visitor reaches them. Waits while a
+       video on screen is still loading, so those always come first. */
+    const AHEAD = matchMedia('(max-width: 900px)').matches ? 1.5 : 2.5;   /* screens */
+    let warming = null;
+    const warm = () => {
+      if (warming || document.hidden) return;
+      if ([...allowed].some(v => v.readyState < 3)) { setTimeout(warm, 600); return; }
+      const next = vids.find(v => {
+        if (v.offsetParent === null || v.readyState >= 3 || v.dataset.warmed) return false;
+        const r = v.getBoundingClientRect();
+        return r.top >= innerHeight * 0.5 && r.top < innerHeight * (1 + AHEAD);
+      });
+      if (!next) return;
+      warming = next;
+      next.dataset.warmed = '1';
+      next.preload = 'auto';
+      if (next.readyState === 0) next.load();
+      let done = false;
+      const finish = () => { if (done) return; done = true; warming = null; setTimeout(warm, 50); };
+      next.addEventListener('canplaythrough', finish, { once: true });
+      next.addEventListener('error', finish, { once: true });
+      setTimeout(finish, 8000);
+    };
+    let wt = 0;
+    addEventListener('scroll', () => { clearTimeout(wt); wt = setTimeout(warm, 250); }, { passive: true });
+    setTimeout(warm, 800);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
     addEventListener('pageshow', sync);
   });
@@ -741,10 +770,20 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
   if (!document.querySelector('.landing')) return;
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   /* watch the figure, not the thumb: a fully clipped element never counts as visible */
+  /* a video card slides up once its first frame is there (at most 1.5 s), so
+     it never arrives empty */
+  const ready = v => new Promise(res => {
+    if (!v || v.readyState >= 2) return res();
+    if (v.preload === 'none') v.preload = 'auto';
+    if (v.readyState === 0 && v.networkState !== 2) v.load();
+    v.addEventListener('loadeddata', res, { once: true });
+    setTimeout(res, 1500);
+  });
   const io = new IntersectionObserver(entries => entries.forEach(e => {
     if (!e.isIntersecting) return;
-    e.target.querySelector('.thumb').classList.add('in');
     io.unobserve(e.target);
+    const t = e.target.querySelector('.thumb');
+    ready(t.querySelector('video')).then(() => t.classList.add('in'));
   }), { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
   document.querySelectorAll('.project .card').forEach(card => {
     card.querySelectorAll('.thumb').forEach((t, i) => {
