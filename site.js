@@ -224,9 +224,10 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
   const sync = () => vids.forEach(v => { if (want(v)) start(v); else if (!v.paused) v.pause(); });
   window.rankVideos = sync;
   Promise.resolve(window.curtainDone).then(() => {
-    /* a screen ahead: begin loading */
+    /* a screen ahead: fetch only the first frame and length, so the videos
+       on screen keep the whole connection; the full download starts on screen */
     const near = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting && e.target.preload !== 'auto') e.target.preload = 'auto';
+      if (e.isIntersecting && e.target.preload === 'none') e.target.preload = 'metadata';
     }), { rootMargin: '100% 0px' });
     /* on screen: play; off screen: pause */
     const io = new IntersectionObserver(es => {
@@ -934,7 +935,7 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
   const landing = document.querySelector('.landing');
   if (!landing || !landing.querySelector('.entry a[href^="#project-"]')) return;
   const light = src => {
-    const m = (src || '').match(/media\/(\d+)\/(v\d+)\.mp4$/);
+    const m = (src || '').match(/media\/(?:web\/)?(\d+)[\/-](v\d+)\.mp4$/);
     return m ? `media/reel/${m[1]}-${m[2]}.mp4` : src;
   };
   const build = src => {
