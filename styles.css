@@ -1928,8 +1928,3 @@ body:not(.work-page) .project .info p,
 html.has-cursor .vwrap:fullscreen, html.has-cursor .vwrap:fullscreen * { cursor: default !important; }
 html.has-cursor .vwrap:fullscreen button, html.has-cursor .vwrap:fullscreen .vc-line, html.has-cursor .vwrap:fullscreen > video { cursor: pointer !important; }
 html.has-cursor .vwrap:fullscreen.idle, html.has-cursor .vwrap:fullscreen.idle * { cursor: none !important; }
-
-/* a video with a player always fits the screen whole, its controls included
-   (tall portrait videos are letterboxed instead of running off the bottom) */
-.work-page #work .vwrap > video { max-height: calc(100vh - 120px); max-height: calc(100svh - 120px); object-fit: contain; }
-.work-page #work .vwrap.fs > video, .work-page #work .vwrap:fullscreen > video { max-height: none; }

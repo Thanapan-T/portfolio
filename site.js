@@ -210,18 +210,39 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
     show.querySelector('.zone.next').addEventListener('click', () => go(1));
   });
 
-  /* Videos: every video on screen plays, always; off screen they pause.
-     They start loading a screen ahead, so they are ready when they arrive,
-     and a watchdog restarts any visible video the browser has stopped
-     (stalled network, decoder pressure, tab switch). */
+  /* Videos: at most three play at once, the three most in view (decoding
+     more at a time makes them stutter); the others hold their frame, and off
+     screen everything pauses. A video the visitor started or turned the sound
+     on for always plays while on screen; one they paused stays paused.
+     They load a screen ahead (first frame only), and a watchdog restarts any
+     chosen video the browser has stopped. */
   const vids = [...document.querySelectorAll('video[data-autoplay]')];
-  const seen = new Map();                                   /* video -> on screen */
-  const want = v => !!seen.get(v) && v.offsetParent !== null && !v.dataset.held;   /* held: the visitor paused it */
+  const MAX = 3;
+  const seen = new Map();                                   /* video -> visible share */
+  let allowed = new Set();
+  const shown = v => (seen.get(v) || 0) > 0 && v.offsetParent !== null;
+  const pick = () => {
+    const vis = vids.filter(v => shown(v) && !v.dataset.held);
+    const top = v => v.getBoundingClientRect().top;
+    vis.sort((a, b) => (!b.muted - !a.muted) || (!!b.dataset.chosen - !!a.dataset.chosen) || (seen.get(b) - seen.get(a)) || (top(a) - top(b)));
+    allowed = new Set(vis.slice(0, MAX));
+    vis.forEach(v => { if (!v.muted || v.dataset.chosen) allowed.add(v); });
+  };
+  const want = v => allowed.has(v);
   const start = v => {
     if (v.preload !== 'auto') v.preload = 'auto';
     if (v.paused) v.play().catch(() => {});
   };
-  const sync = () => vids.forEach(v => { if (want(v)) start(v); else if (!v.paused) v.pause(); });
+  const sync = () => {
+    pick();
+    vids.forEach(v => {
+      if (want(v)) start(v);
+      else {
+        if (!v.paused) v.pause();
+        if (shown(v) && v.preload === 'none') v.preload = 'metadata';   /* in view but waiting: show its frame */
+      }
+    });
+  };
   window.rankVideos = sync;
   Promise.resolve(window.curtainDone).then(() => {
     /* a screen ahead: fetch only the first frame and length, so the videos
@@ -229,22 +250,23 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
     const near = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting && e.target.preload === 'none') e.target.preload = 'metadata';
     }), { rootMargin: '100% 0px' });
-    /* on screen: play; off screen: pause */
+    let t = 0;
     const io = new IntersectionObserver(es => {
       es.forEach(e => {
-        seen.set(e.target, e.isIntersecting);
-        if (want(e.target)) start(e.target); else if (!e.target.paused) e.target.pause();
+        seen.set(e.target, e.isIntersecting ? e.intersectionRatio : 0);
+        if (!e.isIntersecting) delete e.target.dataset.chosen;
       });
-    }, { threshold: 0 });
+      clearTimeout(t); t = setTimeout(sync, 120);           /* settle while scrolling */
+    }, { threshold: [0, 0.1, 0.25, 0.5, 0.75, 1] });
     vids.forEach(v => { near.observe(v); io.observe(v); });
     vids.forEach(v => {
-      const kick = () => { if (want(v)) setTimeout(() => { if (want(v) && (v.paused || v.readyState < 3)) v.play().catch(() => {}); }, 250); };
+      const kick = () => { if (want(v)) setTimeout(() => { if (want(v) && v.paused) v.play().catch(() => {}); }, 250); };
       v.addEventListener('pause', kick);
       v.addEventListener('stalled', kick);
       v.addEventListener('canplay', kick);
       v.addEventListener('ended', () => { if (want(v) && v.loop) { v.currentTime = 0; v.play().catch(() => {}); } });
     });
-    setInterval(() => { if (!document.hidden) vids.forEach(v => { if (want(v) && v.paused) v.play().catch(() => {}); }); }, 1500);
+    setInterval(() => { if (!document.hidden) sync(); }, 1500);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
     addEventListener('pageshow', sync);
   });
@@ -269,7 +291,7 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
       /* only one video plays sound at a time */
       document.querySelectorAll('video').forEach(o => { if (o !== v && !o.muted) { o.muted = true; o.closest('figure')?.querySelector('.sound-btn')?.dispatchEvent(new Event('sound-sync')); } });
       v.muted = !v.muted;
-      if (!v.muted) { if (!v.hasAttribute('data-controls')) v.currentTime = 0; delete v.dataset.held; v.play().catch(() => {}); }
+      if (!v.muted) { if (!v.hasAttribute('data-controls')) v.currentTime = 0; delete v.dataset.held; v.dataset.chosen = '1'; v.play().catch(() => {}); }
       show();
       if (window.rankVideos) window.rankVideos();
     });
@@ -330,9 +352,10 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
         paint();
       };
       const toggle = () => {
-        if (v.paused) { delete v.dataset.held; if (v.preload !== 'auto') v.preload = 'auto'; v.play().catch(() => {}); }
-        else { v.dataset.held = '1'; v.pause(); }
+        if (v.paused) { delete v.dataset.held; v.dataset.chosen = '1'; if (v.preload !== 'auto') v.preload = 'auto'; v.play().catch(() => {}); }
+        else { v.dataset.held = '1'; delete v.dataset.chosen; v.pause(); }
         state();
+        if (window.rankVideos) window.rankVideos();
       };
       ['play', 'pause', 'loadedmetadata', 'durationchange'].forEach(t => v.addEventListener(t, state));
       ['progress', 'seeked', 'timeupdate'].forEach(t => v.addEventListener(t, paint));
@@ -391,11 +414,14 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
         e.preventDefault(); e.stopPropagation();
         if (fsEl()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
         delete v.dataset.held;
+        v.dataset.chosen = '1';
         if (v.preload !== 'auto') v.preload = 'auto';
-        if (wrap.requestFullscreen) wrap.requestFullscreen().catch(() => v.webkitEnterFullscreen && v.webkitEnterFullscreen());
+        const native = () => { if (v.requestFullscreen) return v.requestFullscreen().catch(() => v.webkitEnterFullscreen && v.webkitEnterFullscreen()); if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); };
+        if (wrap.requestFullscreen) wrap.requestFullscreen().catch(native);
         else if (wrap.webkitRequestFullscreen) wrap.webkitRequestFullscreen();
-        else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+        else native();
         v.play().catch(() => {});
+        if (window.rankVideos) window.rankVideos();
       });
       const fsChange = () => {
         const on = fsEl() === wrap;
