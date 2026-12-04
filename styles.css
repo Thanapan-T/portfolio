@@ -1863,3 +1863,6 @@ body:not(.work-page) .project .info p,
 
 /* Work pages: a lead video marked .wide runs the full width of its gallery */
 .work-page #work .grid > figure.wide { grid-column: 1 / -1; }
+
+/* Footer: a closing line under the © row, matching the one above it */
+.foot-bottom { padding-bottom: 1.2rem; border-bottom: 1px solid var(--swatch-5); }
