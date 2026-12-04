@@ -1850,3 +1850,16 @@ body:not(.work-page) .project .info p,
   .landing.m-enter-in .band-head.b2 { transition-delay: .24s !important; }
   .landing.m-enter-in .band-head.b3 { transition-delay: .38s !important; }
 }
+
+/* Phones: the three panels always fill exactly the screen between the top bar
+   and the bottom bar, a third each (site.js measures both bars into --lt / --lb) */
+@media (max-width: 900px) {
+  body .landing { flex: none !important; height: var(--lh, calc(100svh - 96px)) !important; min-height: 420px !important;
+    grid-template-rows: 0 minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto !important; }
+  .landing .band-head { padding-bottom: 0 !important; align-self: start; }
+  .landing .band.carousel { margin-bottom: .9rem !important; }
+  .landing .reel { min-height: 0 !important; contain: size; }
+}
+
+/* Work pages: a lead video marked .wide runs the full width of its gallery */
+.work-page #work .grid > figure.wide { grid-column: 1 / -1; }

@@ -210,15 +210,30 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
     show.querySelector('.zone.next').addEventListener('click', () => go(1));
   });
 
-  /* Videos: play only while on screen */
+  /* Videos: play only while on screen, and only a few at once (the most visible ones):
+     many videos decoding together stalls every one of them, on phones especially.
+     A video with its sound on always keeps playing. */
   const vids = document.querySelectorAll('video[data-autoplay]');
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      const v = e.target;
-      if (e.isIntersecting) { if (v.preload === 'none') v.preload = 'auto'; v.play().catch(() => {}); }
-      else v.pause();
+  const MAX = matchMedia('(max-width: 900px)').matches ? 3 : 6;
+  const seen = new Map();                                   /* video -> visible ratio */
+  const rank = () => {
+    const shown = [...seen].filter(([v, r]) => r >= 0.1 && v.offsetParent !== null)
+                           .sort((a, b) => (!b[0].muted - !a[0].muted) || b[1] - a[1]);
+    const play = new Set(shown.slice(0, MAX).map(([v]) => v));
+    shown.forEach(([v]) => { if (!v.muted) play.add(v); });
+    vids.forEach(v => {
+      if (play.has(v)) {
+        if (v.preload === 'none') v.preload = 'auto';
+        if (v.paused) v.play().catch(() => {});
+      } else if (!v.paused) v.pause();
     });
-  }, { threshold: 0.25 });
+  };
+  let rankTimer = 0;
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => seen.set(e.target, e.isIntersecting ? e.intersectionRatio : 0));
+    clearTimeout(rankTimer); rankTimer = setTimeout(rank, 120);   /* settle while scrolling */
+  }, { threshold: [0, 0.1, 0.25, 0.5, 0.75, 1] });
+  window.rankVideos = () => rank();
   /* start only once the curtain has lifted: loading and decoding videos under it makes the slide stutter */
   Promise.resolve(window.curtainDone).then(() => vids.forEach(v => io.observe(v)));
 
@@ -244,6 +259,7 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
       v.muted = !v.muted;
       if (!v.muted) { v.currentTime = 0; v.play().catch(() => {}); }
       show();
+      if (window.rankVideos) window.rankVideos();
     });
     btn.addEventListener('sound-sync', show);
   });
@@ -478,8 +494,10 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
         backs[k].classList.toggle('on', on);
         if (el.tagName === 'VIDEO') {
           if (on && visible) {
-            if (!el.src && el.dataset.src) el.src = el.dataset.src;
+            if (!el.src && el.dataset.src) { el.preload = 'auto'; el.src = el.dataset.src; }
             el.play().catch(() => {});
+            /* not ready yet: try again as soon as it can play */
+            if (el.readyState < 3) el.addEventListener('canplay', () => { if (el.classList.contains('on')) el.play().catch(() => {}); }, { once: true });
           } else el.pause();
         }
       });
@@ -495,9 +513,12 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
     /* wait for the curtain to lift: decoding videos under it makes the intro stutter */
     Promise.resolve(window.curtainDone).then(() => new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
-      if (visible) { show(i); setTimeout(start, r * 1300); } else { stop(); show(i); }
+      if (visible) { show(i); setTimeout(start, r * 700); } else { stop(); show(i); }
     }).observe(reel));
   });
+  /* a browser that refused to autoplay (iOS Low Power Mode) gets it on the first touch or scroll */
+  const kick = () => document.querySelectorAll('.landing .reel video.on').forEach(v => { if (v.paused) v.play().catch(() => {}); });
+  ['touchstart', 'scroll', 'pointerdown'].forEach(t => addEventListener(t, kick, { passive: true, once: true }));
 })();
 
 /* Work pages: the two text columns (title + description) pin as one unit.
@@ -945,4 +966,22 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
     landing.classList.add('m-enter-in');
     setTimeout(() => landing.classList.remove('m-enter', 'm-enter-in'), 2200);
   })));
+})();
+
+/* Phones, landing: measure the top and bottom bars so the three panels share the rest of the screen */
+(() => {
+  const landing = document.querySelector('.landing');
+  if (!landing) return;
+  const set = () => {
+    if (!matchMedia('(max-width: 900px)').matches) return;
+    const top = landing.getBoundingClientRect().top + scrollY;
+    const bar = document.querySelector('.site-nav-bottom');
+    const lb = bar ? bar.getBoundingClientRect().height - 12 : 44;   /* the bar's faded top may overlap */
+    const vh = window.visualViewport ? visualViewport.height : innerHeight;   /* the part of the screen really visible */
+    landing.style.setProperty('--lh', Math.max(0, Math.round(vh - top - lb)) + 'px');
+  };
+  set();
+  addEventListener('resize', set);
+  addEventListener('orientationchange', set);
+  if (window.visualViewport) visualViewport.addEventListener('resize', set);
 })();

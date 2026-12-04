@@ -358,7 +358,7 @@
     'Head graphics design & management': 'หัวหน้าฝ่ายออกแบบกราฟิกและบริหารจัดการ',
     'Brand identity & interaction design for Tephasadin Stadium': 'อัตลักษณ์แบรนด์และการออกแบบปฏิสัมพันธ์สำหรับสนามเทพหัสดิน',
     'Head graphics design & art direction': 'หัวหน้าฝ่ายออกแบบกราฟิกและกำกับศิลป์',
-    'Head video design & space design': 'หัวหน้าฝ่ายออกแบบวิดีโอและออกแบบพื้นที่',
+    'Lead graphic design & PR team': 'หัวหน้าฝ่ายออกแบบกราฟิกและทีมประชาสัมพันธ์',
     'Head video editing team & space design': 'หัวหน้าทีมตัดต่อวิดีโอและออกแบบพื้นที่',
     'Awakening Bangkok 2027, Bangkok, Thailand': 'Awakening Bangkok 2027 กรุงเทพฯ',
     'Bangkok Design Week 2022, Bangkok, Thailand': 'Bangkok Design Week 2022 กรุงเทพฯ',
