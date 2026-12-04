@@ -992,7 +992,8 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
         if (el.tagName === 'VIDEO') setTimeout(() => { if (!el.classList.contains('on')) el.pause(); }, 500);
         return;
       }
-      if (!el.getAttribute('src')) { if (el.tagName === 'VIDEO') el.preload = 'auto'; el.src = el.dataset.src; }
+      if (el.tagName === 'VIDEO') el.preload = 'auto';
+      if (!el.getAttribute('src')) el.src = el.dataset.src;
       if (el.parentNode !== reel) reel.appendChild(el);
       void el.offsetWidth;                      /* start from opacity 0 so it fades in */
       el.classList.add('on');
@@ -1035,6 +1036,17 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
     t.reel.classList.remove('peeking');
     show(t.reel, was.list, -1);
   };
+  /* computers: once the page has settled, fetch the start of every preview
+     (its first video's opening, or its picture) so a hover plays at once */
+  if (matchMedia('(hover: hover)').matches) Promise.resolve(window.curtainDone).then(() => setTimeout(() => {
+    landing.querySelectorAll('.entry a[href^="#project-"]').forEach(a => {
+      const t = target(a);
+      const el = t && t.list[0];
+      if (!el || el.getAttribute('src')) return;
+      if (el.tagName === 'VIDEO') { el.preload = 'metadata'; el.src = el.dataset.src; }
+      else new Image().src = el.dataset.src;
+    });
+  }, 2500));
   if (landing.querySelector('.band.carousel')) {
     landing.addEventListener('carousel-focus', e => open(e.target));
     landing.addEventListener('carousel-blur', e => close(e.target));
