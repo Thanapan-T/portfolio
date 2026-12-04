@@ -1866,3 +1866,65 @@ body:not(.work-page) .project .info p,
 
 /* Footer: a closing line under the © row, matching the one above it */
 .foot-bottom { padding-bottom: 1.2rem; border-bottom: 1px solid var(--swatch-5); }
+
+/* Work videos with a player (site.js: data-controls) -------------------------
+   play / pause · time · timeline · sound · full screen; thin white lines and
+   square marks like the scrollbar, label type like the captions */
+.vwrap { position: relative; overflow: hidden; background: #0c0c0d; }
+.vwrap > video { cursor: pointer; }
+.vc {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+  display: flex; align-items: center; gap: 1em;
+  padding: 2.6em 1em .8em;
+  background: linear-gradient(to top, rgba(5,5,6,.82), rgba(5,5,6,.35) 55%, rgba(5,5,6,0));
+  color: #fff;
+  font-size: 11px; font-weight: 500; letter-spacing: .06em; line-height: 1;
+  text-transform: uppercase; font-variant-numeric: tabular-nums;
+  opacity: 0; transition: opacity .35s ease;
+}
+.vc button {
+  -webkit-appearance: none; appearance: none; background: none !important; border: 0 !important; border-radius: 0 !important;
+  padding: 0; margin: 0; color: inherit; font: inherit; line-height: 1; cursor: pointer;
+  display: inline-flex; align-items: center; flex: none; opacity: .85; transition: opacity .2s ease;
+}
+.vc button:hover, .vc button:focus-visible { opacity: 1; }
+.vc svg { display: block; width: 14px; height: 14px; }
+.vc-time { flex: none; color: var(--swatch-2); min-width: 7.5em; }
+.vc-line { position: relative; flex: 1; height: 16px; cursor: pointer; touch-action: none; outline: 0; }
+.vc-line::before, .vc-buf, .vc-done {
+  content: ""; position: absolute; left: 0; top: 50%; height: 1px; transform: translateY(-50%);
+  transition: height .2s ease;
+}
+.vc-line::before { right: 0; background: rgba(255,255,255,.22); }
+.vc-buf { width: 0; background: rgba(255,255,255,.38); }
+.vc-done { width: 0; background: #fff; }
+.vc-knob {
+  position: absolute; top: 50%; left: 0; width: 9px; height: 9px; background: #fff;
+  transform: translate(-50%, -50%) scale(0); transition: transform .2s ease;
+}
+.vc-line:hover::before, .vc-line:hover .vc-buf, .vc-line:hover .vc-done,
+.vwrap.drag .vc-line::before, .vwrap.drag .vc-buf, .vwrap.drag .vc-done,
+.vc-line:focus-visible::before, .vc-line:focus-visible .vc-done { height: 3px; }
+.vc-line:hover .vc-knob, .vc-line:focus-visible .vc-knob, .vwrap.drag .vc-knob { transform: translate(-50%, -50%) scale(1); }
+.vc-sound.on { color: #fff; opacity: 1; }
+/* shown: paused by the visitor, pointing at it, dragging, using the keyboard */
+.vwrap.held .vc, .vwrap.drag .vc, .vwrap:focus-within .vc { opacity: 1; }
+@media (hover: hover) {
+  .vwrap:hover:not(.idle) .vc { opacity: 1; }
+}
+/* touch screens: always there, a little tighter */
+@media (hover: none) {
+  .vc { opacity: 1; gap: .8em; padding: 1.8em .7em .55em; font-size: 9.5px; }
+  .vc svg { width: 13px; height: 13px; }
+  .vc-time { min-width: 0; }
+}
+/* full screen: the whole picture, larger controls */
+.vwrap.fs, .vwrap:fullscreen { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; background: #000; }
+.vwrap.fs > video, .vwrap:fullscreen > video { width: 100%; height: 100%; object-fit: contain; background: #000; transform: none !important; }
+.vwrap.fs .vc { font-size: 13px; gap: 1.4em; padding: 4em 2em 1.4em; }
+.vwrap.fs .vc svg { width: 18px; height: 18px; }
+.vwrap.fs.idle { cursor: none; }
+/* the drawn cursor stays outside full screen: use the system one there */
+html.has-cursor .vwrap:fullscreen, html.has-cursor .vwrap:fullscreen * { cursor: default !important; }
+html.has-cursor .vwrap:fullscreen button, html.has-cursor .vwrap:fullscreen .vc-line, html.has-cursor .vwrap:fullscreen > video { cursor: pointer !important; }
+html.has-cursor .vwrap:fullscreen.idle, html.has-cursor .vwrap:fullscreen.idle * { cursor: none !important; }

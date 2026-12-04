@@ -210,32 +210,43 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
     show.querySelector('.zone.next').addEventListener('click', () => go(1));
   });
 
-  /* Videos: play only while on screen, and only a few at once (the most visible ones):
-     many videos decoding together stalls every one of them, on phones especially.
-     A video with its sound on always keeps playing. */
-  const vids = document.querySelectorAll('video[data-autoplay]');
-  const MAX = matchMedia('(max-width: 900px)').matches ? 3 : 6;
-  const seen = new Map();                                   /* video -> visible ratio */
-  const rank = () => {
-    const shown = [...seen].filter(([v, r]) => r >= 0.1 && v.offsetParent !== null)
-                           .sort((a, b) => (!b[0].muted - !a[0].muted) || b[1] - a[1]);
-    const play = new Set(shown.slice(0, MAX).map(([v]) => v));
-    shown.forEach(([v]) => { if (!v.muted) play.add(v); });
-    vids.forEach(v => {
-      if (play.has(v)) {
-        if (v.preload === 'none') v.preload = 'auto';
-        if (v.paused) v.play().catch(() => {});
-      } else if (!v.paused) v.pause();
-    });
+  /* Videos: every video on screen plays, always; off screen they pause.
+     They start loading a screen ahead, so they are ready when they arrive,
+     and a watchdog restarts any visible video the browser has stopped
+     (stalled network, decoder pressure, tab switch). */
+  const vids = [...document.querySelectorAll('video[data-autoplay]')];
+  const seen = new Map();                                   /* video -> on screen */
+  const want = v => !!seen.get(v) && v.offsetParent !== null && !v.dataset.held;   /* held: the visitor paused it */
+  const start = v => {
+    if (v.preload !== 'auto') v.preload = 'auto';
+    if (v.paused) v.play().catch(() => {});
   };
-  let rankTimer = 0;
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => seen.set(e.target, e.isIntersecting ? e.intersectionRatio : 0));
-    clearTimeout(rankTimer); rankTimer = setTimeout(rank, 120);   /* settle while scrolling */
-  }, { threshold: [0, 0.1, 0.25, 0.5, 0.75, 1] });
-  window.rankVideos = () => rank();
-  /* start only once the curtain has lifted: loading and decoding videos under it makes the slide stutter */
-  Promise.resolve(window.curtainDone).then(() => vids.forEach(v => io.observe(v)));
+  const sync = () => vids.forEach(v => { if (want(v)) start(v); else if (!v.paused) v.pause(); });
+  window.rankVideos = sync;
+  Promise.resolve(window.curtainDone).then(() => {
+    /* a screen ahead: begin loading */
+    const near = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting && e.target.preload !== 'auto') e.target.preload = 'auto';
+    }), { rootMargin: '100% 0px' });
+    /* on screen: play; off screen: pause */
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => {
+        seen.set(e.target, e.isIntersecting);
+        if (want(e.target)) start(e.target); else if (!e.target.paused) e.target.pause();
+      });
+    }, { threshold: 0 });
+    vids.forEach(v => { near.observe(v); io.observe(v); });
+    vids.forEach(v => {
+      const kick = () => { if (want(v)) setTimeout(() => { if (want(v) && (v.paused || v.readyState < 3)) v.play().catch(() => {}); }, 250); };
+      v.addEventListener('pause', kick);
+      v.addEventListener('stalled', kick);
+      v.addEventListener('canplay', kick);
+      v.addEventListener('ended', () => { if (want(v) && v.loop) { v.currentTime = 0; v.play().catch(() => {}); } });
+    });
+    setInterval(() => { if (!document.hidden) vids.forEach(v => { if (want(v) && v.paused) v.play().catch(() => {}); }); }, 1500);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
+    addEventListener('pageshow', sync);
+  });
 
   /* Sound toggle */
   /* muted: a crossed-out speaker + "Tap for sound"; playing: waves + "Sound on" (tap again mutes) */
@@ -257,12 +268,142 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
       /* only one video plays sound at a time */
       document.querySelectorAll('video').forEach(o => { if (o !== v && !o.muted) { o.muted = true; o.closest('figure')?.querySelector('.sound-btn')?.dispatchEvent(new Event('sound-sync')); } });
       v.muted = !v.muted;
-      if (!v.muted) { v.currentTime = 0; v.play().catch(() => {}); }
+      if (!v.muted) { if (!v.hasAttribute('data-controls')) v.currentTime = 0; delete v.dataset.held; v.play().catch(() => {}); }
       show();
       if (window.rankVideos) window.rankVideos();
     });
     btn.addEventListener('sound-sync', show);
   });
+  /* Player controls for the longer work videos (data-controls): play / pause,
+     a timeline to drag, time, sound and full screen, in the site's type.
+     Short loops and the index previews stay live, without controls.
+     They still start by themselves on screen; a visitor's pause is kept. */
+  (() => {
+    const fmt = t => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
+    const IC = {
+      play:  '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z" fill="currentColor"/></svg>',
+      pause: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h2.8v11H4zM9.2 2.5H12v11H9.2z" fill="currentColor"/></svg>',
+      full:  '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>',
+      exit:  '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2v4H2M14 6h-4V2M10 14v-4h4M2 10h4v4" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>'
+    };
+    const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+    document.querySelectorAll('video[data-controls]').forEach(v => {
+      const fig = v.closest('figure');
+      const capBtn = fig && fig.querySelector('.sound-btn');
+      const wrap = document.createElement('div');
+      wrap.className = 'vwrap';
+      v.parentNode.insertBefore(wrap, v);
+      wrap.appendChild(v);
+      const bar = document.createElement('div');
+      bar.className = 'vc';
+      bar.dataset.notr = '';
+      bar.innerHTML =
+        '<button type="button" class="vc-play" data-cursor="Play" aria-label="Play"></button>' +
+        '<span class="vc-time">0:00 / 0:00</span>' +
+        '<div class="vc-line" data-cursor="Seek" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">' +
+          '<span class="vc-buf"></span><span class="vc-done"></span><span class="vc-knob"></span></div>' +
+        (capBtn ? '<button type="button" class="vc-sound" data-cursor="Sound" aria-label="Sound"></button>' : '') +
+        '<button type="button" class="vc-full" data-cursor="Full screen" aria-label="Full screen">' + IC.full + '</button>';
+      wrap.appendChild(bar);
+      const $ = c => bar.querySelector(c);
+      const playB = $('.vc-play'), time = $('.vc-time'), line = $('.vc-line'),
+            buf = $('.vc-buf'), done = $('.vc-done'), knob = $('.vc-knob'), soundB = $('.vc-sound'), fullB = $('.vc-full');
+
+      const paint = () => {
+        const d = v.duration, f = d && isFinite(d) ? v.currentTime / d : 0;
+        done.style.width = knob.style.left = (f * 100) + '%';
+        line.setAttribute('aria-valuenow', Math.round(f * 100));
+        time.textContent = fmt(v.currentTime) + ' / ' + (d && isFinite(d) ? fmt(d) : '0:00');
+        if (d && isFinite(d) && v.buffered.length) buf.style.width = (v.buffered.end(v.buffered.length - 1) / d * 100) + '%';
+      };
+      let raf = 0;
+      const loop = () => { paint(); raf = v.paused ? 0 : requestAnimationFrame(loop); };
+      const state = () => {
+        const p = v.paused;
+        playB.innerHTML = p ? IC.play : IC.pause;
+        playB.dataset.cursor = p ? 'Play' : 'Pause';
+        playB.setAttribute('aria-label', p ? 'Play' : 'Pause');
+        v.dataset.cursor = p ? 'Play' : 'Pause';
+        wrap.classList.toggle('held', !!v.dataset.held);
+        if (!p && !raf) raf = requestAnimationFrame(loop);
+        paint();
+      };
+      const toggle = () => {
+        if (v.paused) { delete v.dataset.held; if (v.preload !== 'auto') v.preload = 'auto'; v.play().catch(() => {}); }
+        else { v.dataset.held = '1'; v.pause(); }
+        state();
+      };
+      ['play', 'pause', 'loadedmetadata', 'durationchange'].forEach(t => v.addEventListener(t, state));
+      ['progress', 'seeked', 'timeupdate'].forEach(t => v.addEventListener(t, paint));
+      playB.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); toggle(); });
+      v.addEventListener('click', e => { e.preventDefault(); toggle(); });
+
+      /* timeline: press anywhere on it and drag */
+      const seek = e => {
+        const r = line.getBoundingClientRect(), d = v.duration;
+        if (!d || !isFinite(d)) return;
+        v.currentTime = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * d;
+        paint();
+      };
+      line.addEventListener('pointerdown', e => {
+        e.preventDefault(); e.stopPropagation();
+        if (v.preload !== 'auto') v.preload = 'auto';
+        line.setPointerCapture(e.pointerId);
+        wrap.classList.add('drag');
+        seek(e);
+      });
+      line.addEventListener('pointermove', e => { if (wrap.classList.contains('drag')) seek(e); });
+      const end = () => wrap.classList.remove('drag');
+      line.addEventListener('pointerup', end);
+      line.addEventListener('pointercancel', end);
+      line.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); });
+      line.addEventListener('keydown', e => {
+        const k = { ArrowLeft: -5, ArrowRight: 5, Home: -1e9, End: 1e9 }[e.key];
+        if (k === undefined || !isFinite(v.duration)) return;
+        e.preventDefault();
+        v.currentTime = Math.min(v.duration - .1, Math.max(0, v.currentTime + k));
+        paint();
+      });
+
+      /* sound: the same switch as the caption's "Tap for sound" */
+      if (soundB) {
+        const s = () => { soundB.innerHTML = v.muted ? ICON_OFF : ICON_ON; soundB.dataset.cursor = v.muted ? 'Sound on' : 'Mute'; soundB.classList.toggle('on', !v.muted); };
+        s();
+        v.addEventListener('volumechange', s);
+        soundB.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); capBtn.click(); });
+      }
+
+      /* full screen: the player itself; iPhone falls back to its own player */
+      fullB.addEventListener('click', e => {
+        e.preventDefault(); e.stopPropagation();
+        if (fsEl()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+        delete v.dataset.held;
+        if (v.preload !== 'auto') v.preload = 'auto';
+        if (wrap.requestFullscreen) wrap.requestFullscreen().catch(() => v.webkitEnterFullscreen && v.webkitEnterFullscreen());
+        else if (wrap.webkitRequestFullscreen) wrap.webkitRequestFullscreen();
+        else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+        v.play().catch(() => {});
+      });
+      const fsChange = () => {
+        const on = fsEl() === wrap;
+        wrap.classList.toggle('fs', on);
+        fullB.innerHTML = on ? IC.exit : IC.full;
+        fullB.dataset.cursor = on ? 'Exit full screen' : 'Full screen';
+      };
+      document.addEventListener('fullscreenchange', fsChange);
+      document.addEventListener('webkitfullscreenchange', fsChange);
+
+      /* the bar fades away while the video plays and the pointer rests */
+      let idle = 0;
+      wrap.addEventListener('pointermove', () => {
+        wrap.classList.remove('idle');
+        clearTimeout(idle);
+        idle = setTimeout(() => { if (!v.paused && !wrap.classList.contains('drag')) wrap.classList.add('idle'); }, 2200);
+      });
+      state();
+    });
+  })();
+
   /* TH / EN switch: relabel the buttons */
   document.addEventListener('click', e => { if (e.target.closest('.lang-toggle')) setTimeout(() => document.querySelectorAll('.sound-btn').forEach(b => b.dispatchEvent(new Event('sound-sync'))), 0); });
 
@@ -375,10 +516,10 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
     if (state.focus === a) return;
     if (state.focus) {
       state.focus.closest('.entry').classList.remove('focus');
-      state.focus.dispatchEvent(new Event('carousel-blur'));
+      state.focus.dispatchEvent(new Event('carousel-blur', { bubbles: true }));
     }
     state.focus = a;
-    if (a) a.closest('.entry').classList.add('focus');
+    if (a) { a.closest('.entry').classList.add('focus'); a.dispatchEvent(new Event('carousel-focus', { bubbles: true })); }
     state.band.classList.toggle('has-focus', !!a);
   };
 
@@ -429,16 +570,21 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
   });
   if (!rows.length) return;
 
-  const listen = row => row.links.slice(row.onLinks).forEach(a => a.addEventListener('mouseenter', () => {
-    const { state } = row;
-    if (state.focus === a || !row.loop) return;
-    if (state.focus && performance.now() - lastMove > 80) return;
-    setFocus(state, a);
-    const en = a.closest('.entry');
-    let t = row.col.clientHeight / 2 - (en.offsetTop + en.offsetHeight / 2);
-    t += Math.round((row.y - t) / row.loop) * row.loop;      /* the nearest copy */
-    row.target = t;
-  }));
+  const listen = row => row.links.slice(row.onLinks).forEach(a => {
+    const pick = moved => {
+      const { state } = row;
+      if (state.focus === a || !row.loop) return;
+      if (state.focus && !moved && performance.now() - lastMove > 80) return;
+      setFocus(state, a);
+      const en = a.closest('.entry');
+      let t = row.col.clientHeight / 2 - (en.offsetTop + en.offsetHeight / 2);
+      t += Math.round((row.y - t) / row.loop) * row.loop;      /* the nearest copy */
+      row.target = t;
+    };
+    a.addEventListener('mouseenter', () => pick(false));
+    /* the pointer moving over a name is always a real choice */
+    a.addEventListener('mousemove', e => { if (e.movementX || e.movementY) pick(true); });
+  });
   const measure = () => rows.forEach(r => { fill(r); listen(r); r.onLinks = r.links.length; });
   measure();
   rows.forEach(r => { r.y = -r.loop * r.start; });
@@ -518,6 +664,15 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
   });
   /* a browser that refused to autoplay (iOS Low Power Mode) gets it on the first touch or scroll */
   const kick = () => document.querySelectorAll('.landing .reel video.on').forEach(v => { if (v.paused) v.play().catch(() => {}); });
+  /* watchdog: a showreel or preview video showing on screen never stays stopped */
+  setInterval(() => {
+    if (document.hidden) return;
+    document.querySelectorAll('.landing .reel > video.on').forEach(v => {
+      if (!v.paused || !v.getAttribute('src')) return;
+      const r = v.parentNode.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < innerHeight) v.play().catch(() => {});
+    });
+  }, 1500);
   ['touchstart', 'scroll', 'pointerdown'].forEach(t => addEventListener(t, kick, { passive: true, once: true }));
 })();
 
@@ -771,18 +926,25 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
 
 /* Index landing: hovering a work name shows that work in its category panel,
    over the cycling showreel. Works with several videos play them one after
-   another (each to its end); one video loops; otherwise the main picture. */
+   another (each to its end); one video loops; otherwise the main picture.
+   With the running lists the preview follows the highlighted work (the
+   carousel's carousel-focus / carousel-blur events, on every copy of a name);
+   without them, plain hover. Previews play light copies (media/reel/). */
 (() => {
-  const entries = document.querySelectorAll('.landing .entry a[href^="#project-"]');
-  if (!entries.length) return;
-  const cache = new Map();
+  const landing = document.querySelector('.landing');
+  if (!landing || !landing.querySelector('.entry a[href^="#project-"]')) return;
+  const light = src => {
+    const m = (src || '').match(/media\/(\d+)\/(v\d+)\.mp4$/);
+    return m ? `media/reel/${m[1]}-${m[2]}.mp4` : src;
+  };
   const build = src => {
     let el;
     if (src.tagName === 'VIDEO') {
       el = document.createElement('video');
-      el.muted = true; el.playsInline = true; el.preload = 'none';
+      el.muted = true; el.defaultMuted = true; el.playsInline = true; el.preload = 'none';
+      el.setAttribute('muted', ''); el.setAttribute('playsinline', '');
       el.poster = src.getAttribute('poster') || '';
-      el.dataset.src = src.getAttribute('src') || src.dataset.src || '';
+      el.dataset.src = light(src.getAttribute('src') || src.dataset.src || '');
     } else {
       el = document.createElement('img');
       el.alt = ''; el.dataset.src = src.currentSrc || src.getAttribute('src');
@@ -791,82 +953,95 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
     el.className = 'peek-media';
     return el;
   };
-  const listFor = a => {
-    if (cache.has(a)) return cache.get(a);
-    /* data-image on the link picks one full-frame photo instead (e.g. letterboxed videos) */
-    if (a.dataset.image) {
+  const cache = new Map();                      /* "cat|#project-n" -> media list, shared by every copy of the name */
+  const listFor = (a, cat) => {
+    const key = cat + '|' + a.getAttribute('href');
+    if (cache.has(key)) return cache.get(key);
+    let list;
+    if (a.dataset.image) {                      /* one full-frame photo instead (e.g. letterboxed videos) */
       const img = document.createElement('img');
       img.setAttribute('src', a.dataset.image);
       if (a.dataset.pos) img.style.objectPosition = a.dataset.pos;
-      const list = [build(img)];
-      cache.set(a, list);
-      return list;
-    }
-    /* data-videos on the link lists every video of the work (more than its card shows) */
-    if (a.dataset.videos) {
-      const list = a.dataset.videos.trim().split(/\s+/).map(src => {
+      list = [build(img)];
+    } else if (a.dataset.videos) {              /* every video of the work (more than its card shows) */
+      list = a.dataset.videos.trim().split(/\s+/).map(src => {
         const v = document.createElement('video');
         v.setAttribute('src', src); v.setAttribute('poster', src.replace(/\.mp4$/, '.jpg'));
         return build(v);
       });
-      if (list.length === 1) list[0].loop = true;
-      cache.set(a, list);
-      return list;
+    } else {
+      const sec = document.querySelector(a.getAttribute('href'));
+      const all = sec ? [...sec.querySelectorAll('.thumb img, .thumb video')] : [];
+      const vids = all.filter(m => m.tagName === 'VIDEO');
+      list = (vids.length ? vids : all.slice(0, 1)).map(build);
     }
-    const sec = document.querySelector(a.getAttribute('href'));
-    const all = sec ? [...sec.querySelectorAll('.thumb img, .thumb video')] : [];
-    const vids = all.filter(m => m.tagName === 'VIDEO');
-    const list = (vids.length ? vids : all.slice(0, 1)).map(build);
     if (list.length === 1 && list[0].tagName === 'VIDEO') list[0].loop = true;
-    cache.set(a, list);
+    cache.set(key, list);
     return list;
   };
-  entries.forEach(a => {
-    const cat = a.closest('.entry').dataset.cat;
-    const reel = document.querySelector(`.landing .reel[data-pick="${cat}"]`);
-    if (!reel) return;
-    let k = 0, active = false;
-    const show = (list, n) => {
-      list.forEach((el, m) => {
-        if (m !== n) {
-          el.classList.remove('on');
-          if (el.tagName === 'VIDEO') setTimeout(() => { if (!el.classList.contains('on')) el.pause(); }, 500);
-          return;
-        }
-        if (!el.src) el.src = el.dataset.src;
-        if (!el.parentNode) reel.appendChild(el);
-        void el.offsetWidth;                        /* start from opacity 0 so it fades in */
-        el.classList.add('on');
-        if (el.tagName === 'VIDEO') {
-          if (list.length > 1) el.currentTime = 0;
-          el.play().catch(() => {});
-        }
-      });
-    };
-    /* carousel lists: preview the highlighted (focused) work only, and keep it
-       playing while it slides away from the pointer, until focus moves on */
-    const entry = a.closest('.entry');
-    const inCarousel = () => !!entry.closest('.carousel');
-    a.addEventListener('mouseenter', () => {
-      if (inCarousel() && !entry.classList.contains('focus')) return;
-      const list = listFor(a);
-      if (!list.length) return;
-      active = true; k = 0;
-      reel.querySelectorAll('.peek-media.on').forEach(o => !list.includes(o) && o.classList.remove('on'));
-      reel.classList.add('peeking');
-      if (list.length > 1) list.forEach((el, m) => {
-        el.onended = () => { if (active && m === k) { k = (k + 1) % list.length; show(list, k); } };
-      });
-      show(list, 0);
+  const play = el => {
+    el.play().catch(() => {});
+    /* not loaded yet: start the moment it can play */
+    if (el.readyState < 3) el.addEventListener('canplay', () => { if (el.classList.contains('on')) el.play().catch(() => {}); }, { once: true });
+  };
+  const show = (reel, list, n) => {
+    list.forEach((el, m) => {
+      if (m !== n) {
+        el.classList.remove('on');
+        if (el.tagName === 'VIDEO') setTimeout(() => { if (!el.classList.contains('on')) el.pause(); }, 500);
+        return;
+      }
+      if (!el.getAttribute('src')) { if (el.tagName === 'VIDEO') el.preload = 'auto'; el.src = el.dataset.src; }
+      if (el.parentNode !== reel) reel.appendChild(el);
+      void el.offsetWidth;                      /* start from opacity 0 so it fades in */
+      el.classList.add('on');
+      if (el.tagName === 'VIDEO') {
+        if (list.length > 1) el.currentTime = 0;
+        play(el);
+      }
     });
-    const leave = () => {
-      active = false;
-      reel.classList.remove('peeking');
-      show(cache.get(a) || [], -1);
-    };
-    a.addEventListener('mouseleave', () => { if (!(inCarousel() && entry.classList.contains('focus'))) leave(); });
-    a.addEventListener('carousel-blur', leave);
-  });
+  };
+  const current = new Map();                    /* reel -> { list, k } */
+  const target = a => {
+    const entry = a && a.closest('.entry');
+    const cat = entry && entry.dataset.cat;
+    const reel = cat && landing.querySelector(`.reel[data-pick="${cat}"]`);
+    return reel ? { reel, list: listFor(a, cat) } : null;
+  };
+  const open = a => {
+    const t = target(a);
+    if (!t || !t.list.length) return;
+    const { reel, list } = t;
+    const was = current.get(reel);
+    if (was && was.list === list) return;       /* already showing this work */
+    if (was) show(reel, was.list, -1);
+    const st = { list, k: 0 };
+    current.set(reel, st);
+    reel.classList.add('peeking');
+    list.forEach((el, m) => {
+      el.onended = list.length > 1 ? () => {
+        if (current.get(reel) === st && m === st.k) { st.k = (st.k + 1) % list.length; show(reel, list, st.k); }
+      } : null;
+    });
+    show(reel, list, 0);
+  };
+  const close = a => {
+    const t = target(a);
+    if (!t) return;
+    const was = current.get(t.reel);
+    if (!was || was.list !== t.list) return;
+    current.delete(t.reel);
+    t.reel.classList.remove('peeking');
+    show(t.reel, was.list, -1);
+  };
+  if (landing.querySelector('.band.carousel')) {
+    landing.addEventListener('carousel-focus', e => open(e.target));
+    landing.addEventListener('carousel-blur', e => close(e.target));
+  } else {
+    const linkOf = n => n && n.closest && n.closest('.entry a[href^="#project-"]');
+    landing.addEventListener('mouseover', e => { const a = linkOf(e.target); if (a) open(a); });
+    landing.addEventListener('mouseout', e => { const a = linkOf(e.target); if (a && !a.contains(e.relatedTarget)) close(a); });
+  }
 })();
 
 /* Index: "{ See more }" — letter roll on hover: each letter is doubled in a
