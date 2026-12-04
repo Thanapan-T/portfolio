@@ -1207,17 +1207,31 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
     batch = [];
   };
   Promise.resolve(window.curtainDone).then(() => {
+    const waiting = new Set();
     const io = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); batch.push(e.target); } });
+      entries.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); waiting.delete(e.target); batch.push(e.target); } });
       if (batch.length) flush();
     }, { rootMargin: '0px 0px -6% 0px' });
+    /* the last lines of a page (the footer's bottom row) can never rise past
+       that margin: once the page is scrolled to its end, show what is on screen */
+    const atEnd = () => {
+      if (!waiting.size || innerHeight + scrollY < document.documentElement.scrollHeight - 80) return;
+      waiting.forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.top < innerHeight && r.bottom > 0) { io.unobserve(el); waiting.delete(el); batch.push(el); }
+      });
+      if (batch.length) flush();
+    };
+    addEventListener('scroll', atEnd, { passive: true });
+    addEventListener('resize', atEnd);
     /* what is already on screen shows straight away; the rest as it scrolls in */
     const vh = innerHeight * 0.94;
     els.forEach(el => {
       const r = el.getBoundingClientRect();
-      if (r.height && r.top < vh && r.bottom > 0) batch.push(el); else io.observe(el);
+      if (r.height && r.top < vh && r.bottom > 0) batch.push(el); else { waiting.add(el); io.observe(el); }
     });
     if (batch.length) flush();
+    atEnd();
   });
 })();
 
