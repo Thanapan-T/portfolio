@@ -340,12 +340,24 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
       v.addEventListener('click', e => { e.preventDefault(); toggle(); });
 
       /* timeline: press anywhere on it and drag */
+      let pending = null;                        /* a jump asked for before the length is known */
       const seek = e => {
         const r = line.getBoundingClientRect(), d = v.duration;
-        if (!d || !isFinite(d)) return;
-        v.currentTime = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * d;
+        const f = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+        if (!d || !isFinite(d)) {
+          pending = f;
+          done.style.width = knob.style.left = (f * 100) + '%';
+          if (v.preload !== 'auto') v.preload = 'auto';
+          if (v.readyState === 0) v.load();
+          return;
+        }
+        pending = null;
+        v.currentTime = f * d;
         paint();
       };
+      v.addEventListener('loadedmetadata', () => {
+        if (pending !== null && isFinite(v.duration)) { v.currentTime = pending * v.duration; pending = null; paint(); }
+      });
       line.addEventListener('pointerdown', e => {
         e.preventDefault(); e.stopPropagation();
         if (v.preload !== 'auto') v.preload = 'auto';
