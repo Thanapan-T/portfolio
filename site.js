@@ -170,7 +170,7 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
   /* Phones, work pages: in each picture group the first (visible) picture runs full width,
      the rest pair up two by two; an odd one out at the end runs full width too,
      so no picture is ever left alone at half size (styles: .m-full) */
-  document.querySelectorAll('.work-page #work .grid:not(.video-grid)').forEach(g => {
+  document.querySelectorAll('.work-page #work .grid:not(.video-grid):not(.proc-grid)').forEach(g => {
     const figs = [...g.children].filter(f => f.matches('figure') && !f.classList.contains('hero-src'));
     if (!figs.length) return;
     figs[0].classList.add('m-full');

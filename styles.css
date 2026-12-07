@@ -1139,7 +1139,7 @@
   .lang-toggle [data-l].on { opacity: 1; }
   .lang-toggle:hover [data-l] { opacity: .8; }
   .lang-toggle:hover [data-l].on { opacity: 1; }
-  html[lang="th"] body { line-height: 1.45; }
+  html[lang="th"] .w-text > .l-th { line-height: 1.45; }
 
   /* Phones: TH / EN takes CONTACT's place in the bottom bar */
   @media (max-width: 900px) {
@@ -1195,7 +1195,10 @@
   .w-meta dd .alt { display: block; margin-top: .15rem; color: var(--swatch-3); }
   /* Work pages: EN/TH copies of the same text; i18n.js sets <html lang>,
      so the TH / EN toggle shows only one of them. */
-  html[lang="th"] .l-en, html:not([lang="th"]) .l-th { display: none; }
+  /* TH / EN swaps only the work descriptions; inline labels (Client / Team /
+     Expertise and their values) always show the English */
+  html[lang="th"] .w-text > .l-en, html:not([lang="th"]) .w-text > .l-th { display: none; }
+  span.l-th { display: none !important; }
   .w-text .w-thtitle { font-size: var(--t-body); font-weight: 500; color: var(--swatch-2); margin: 0 0 .8rem; }
 
   /* Work pages on phones: main image/video first, then text, then the gallery */
@@ -1928,3 +1931,66 @@ body:not(.work-page) .project .info p,
 html.has-cursor .vwrap:fullscreen, html.has-cursor .vwrap:fullscreen * { cursor: default !important; }
 html.has-cursor .vwrap:fullscreen button, html.has-cursor .vwrap:fullscreen .vc-line, html.has-cursor .vwrap:fullscreen > video { cursor: pointer !important; }
 html.has-cursor .vwrap:fullscreen.idle, html.has-cursor .vwrap:fullscreen.idle * { cursor: none !important; }
+
+/* Computers, landing: the three showreels are separate panels on the page grid —
+   one column each, the gutter between them (and from the intro column), the
+   page margin on the right and below; they run up to the top of the screen */
+@media (min-width: 901px) {
+  body:not(.work-page) .landing .reel,
+  body:not(.work-page) .landing .reel.b3 {
+    margin: calc(-1 * (var(--pad) + 34px)) 0 0;   /* full height: from the top of the screen to the bottom */
+    border: 0;
+    border-radius: 0;
+  }
+  /* no gap between the three reels: each reaches half the gutter toward its neighbour */
+  body:not(.work-page) .landing .reel.b1 { margin-right: calc(var(--gutter) / -2); margin-left: 2.5rem; }   /* clear space from the intro column */
+  body:not(.work-page) .landing .band-head.b1,
+  body:not(.work-page) .landing .band.b1 { padding-left: calc(1rem + 2.5rem); }
+  /* the sections below keep the same lines: Exhibition column inset by the same space */
+  body:not(.work-page) .capabilities .cap-group:first-child { padding-left: calc(1rem + 2.5rem); }
+  body:not(.work-page) .project .cols-12 > .span-8 { margin-left: 2.5rem; }
+  /* three-picture rows: each picture starts on its panel's line (the first one is narrower by the space) */
+  body:not(.work-page) .project .card.three { grid-template-columns: minmax(0, calc((100% + 2.5rem) / 3 - 3rem)) minmax(0, 1fr) minmax(0, 1fr); }
+  body:not(.work-page) .landing .reel.b2 { margin-left: calc(var(--gutter) / -2); margin-right: calc(var(--gutter) / -2); }
+  body:not(.work-page) .landing .reel.b3 { margin-left: calc(var(--gutter) / -2); margin-right: calc(-1 * var(--pad)); }   /* runs to the right edge of the screen */
+  body:not(.work-page) > header#top > .landing { padding-bottom: 0; }
+}
+
+/* Computers: TH / EN sits bottom left (phones keep it in the bottom bar) */
+@media (min-width: 901px) {
+  .lang-toggle { right: auto; left: 20px; }
+}
+
+/* Work page gallery split into Outcome / Process (Khon) */
+.work-page #work .gal-head {
+  margin: 0 0 1rem; font-size: var(--t-label); text-transform: uppercase;
+  letter-spacing: .07em; color: var(--swatch-4);
+}
+.work-page #work .gal-head.gal-process { margin-top: 3.2rem; padding-top: 1.2rem; border-top: 1px solid var(--swatch-5); }
+
+/* Khon process: short text sections, each followed by a packed grid —
+   one large picture per section, the rest as small even tiles (click opens the whole photo) */
+.work-page #work .proc-text { margin: 0 0 1.4rem; }
+/* two paragraphs side by side across the gallery width (stacked on phones) */
+.work-page #work .proc-text > .l-en,
+.work-page #work .proc-text > .l-th { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2.4rem; }
+html[lang="th"] .work-page #work .proc-text > .l-en,
+html:not([lang="th"]) .work-page #work .proc-text > .l-th { display: none; }
+@media (max-width: 900px) {
+  .work-page #work .proc-text > .l-en,
+  .work-page #work .proc-text > .l-th { grid-template-columns: 1fr; }
+}
+.work-page #work .proc-text .proc-sub {
+  margin: 0 0 .8rem; font-size: var(--t-body); font-weight: 500; color: var(--swatch-2); text-transform: none; letter-spacing: 0;
+}
+.work-page #work .proc-text p:not(.proc-sub) { margin: 0 0 1em; }
+.work-page #work .proc-grid { gap: 8px; margin-bottom: 3rem; }
+.work-page #work .proc-grid > figure { margin: 0; }
+.work-page #work .proc-grid > figure:not(.wide) img,
+.work-page #work .proc-grid > figure:not(.wide) video { aspect-ratio: var(--tile, 4 / 3); object-fit: cover; width: 100%; height: auto; }
+.work-page #work .proc-grid > figure:not(.wide) .caption { font-size: 9px; }
+.work-page #work .proc-grid > figure.wide { margin-bottom: 4px; }
+@media (max-width: 900px) {
+  .work-page #work .grid.proc-grid { display: grid !important; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .work-page #work .grid.proc-grid > figure { width: auto !important; }
+}

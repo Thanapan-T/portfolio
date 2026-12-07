@@ -57,21 +57,96 @@
         <p>Each performer wears a small UWB tag. Four anchors around the stage track the tags live, and TouchDesigner turns their positions into light projected on the floor that follows every dancer.</p>
       </div>
       <div class="l-th">
-        <p class="w-sec">ภาพรวมโครงการ</p>
+        <p class="w-sec">Overview</p>
         <p>ภาพฉายสำหรับการแสดงโขนบนเวที ทั้งฉากหลังที่เปลี่ยนไปตามเรื่องและผืนน้ำที่เคลื่อนไหวบนพื้นเวที</p>
         <p>นักแสดงแต่ละคนติดแท็ก UWB ขนาดเล็ก เสาสัญญาณสี่ตัวรอบเวทีติดตามตำแหน่งแบบสด และ TouchDesigner เปลี่ยนตำแหน่งเหล่านั้นเป็นแสงที่ฉายลงบนพื้นและเคลื่อนตามนักแสดงทุกคน</p>
       </div>
     </div>
     <div class="span-8">
+      <p class="gal-head">Outcome</p>
       <div class="grid video-grid" style="--columns:2">   <!-- 960px source clips: two across so they show near their own size -->
-        <figure class="media wide"><video data-autoplay data-controls muted loop playsinline preload="none" poster="../media/17/v2.jpg" src="../media/17/v2.mp4"></video><figcaption class="caption">Palace scene — <button class="sound-btn" type="button">Sound on</button></figcaption></figure>
-        <figure class="media"><video data-autoplay data-controls muted loop playsinline preload="none" poster="../media/17/v3.jpg" src="../media/17/v3.mp4"></video><figcaption class="caption">Forest scene — video</figcaption></figure>
-        <figure class="media"><video data-autoplay data-controls muted loop playsinline preload="none" poster="../media/17/v1.jpg" src="../media/17/v1.mp4"></video><figcaption class="caption">Floor projection — video</figcaption></figure>
-        <figure class="media"><video data-autoplay data-controls muted loop playsinline preload="none" poster="../media/17/v4.jpg" src="../media/17/v4.mp4"></video><figcaption class="caption">Water floor — <button class="sound-btn" type="button">Sound on</button></figcaption></figure>
-        <figure class="media"><video data-autoplay data-controls muted loop playsinline preload="none" poster="../media/17/v5.jpg" src="../media/17/v5.mp4"></video><figcaption class="caption">Blue spirit scene — <button class="sound-btn" type="button">Sound on</button></figcaption></figure>
+        <figure class="media wide"><video data-autoplay data-controls muted loop playsinline preload="none" poster="../media/17/v10.jpg" src="../media/17/v10.mp4"></video><figcaption class="caption">Full performance — <button class="sound-btn" type="button">Sound on</button></figcaption></figure>
+        <figure class="media"><video data-autoplay data-controls muted loop playsinline preload="none" poster="../media/17/v9.jpg" src="../media/17/v9.mp4"></video><figcaption class="caption">Battle scene — <button class="sound-btn" type="button">Sound on</button></figcaption></figure>
         <figure class="media"><video data-autoplay data-controls muted loop playsinline preload="none" poster="../media/17/v6.jpg" src="../media/17/v6.mp4"></video><figcaption class="caption">Fire scene — <button class="sound-btn" type="button">Sound on</button></figcaption></figure>
-        <figure class="media"><video data-autoplay data-controls muted loop playsinline preload="none" poster="../media/17/v7.jpg" src="../media/17/v7.mp4"></video><figcaption class="caption">Scene sequence — <button class="sound-btn" type="button">Sound on</button></figcaption></figure>
-        <figure class="media"><video data-autoplay data-controls muted loop playsinline preload="none" poster="../media/17/v8.jpg" src="../media/17/v8.mp4"></video><figcaption class="caption">Whole stage — <button class="sound-btn" type="button">Sound on</button></figcaption></figure>
+        <figure class="media wide"><video data-autoplay data-controls muted loop playsinline preload="none" poster="../media/17/v2.jpg" src="../media/17/v2.mp4"></video><figcaption class="caption">Palace scene — <button class="sound-btn" type="button">Sound on</button></figcaption></figure>
+        <figure class="media"><video data-autoplay data-controls muted loop playsinline preload="none" poster="../media/17/v5.jpg" src="../media/17/v5.mp4"></video><figcaption class="caption">Blue spirit scene — <button class="sound-btn" type="button">Sound on</button></figcaption></figure>
+        <figure class="media"><video data-autoplay data-controls muted loop playsinline preload="none" poster="../media/17/v8-cut.jpg" src="../media/17/v8-cut.mp4"></video><figcaption class="caption">Whole stage — <button class="sound-btn" type="button">Sound on</button></figcaption></figure>
+      </div>
+      <div class="grid" style="--columns:2">
+        <figure class="media wide"><img class="zoomable" src="../media/17/01.jpg" alt="Khon performers on a stage lit by projected water and a moonlit backdrop" loading="lazy"><figcaption class="caption">Stage view</figcaption></figure>
+        <figure class="media"><img class="zoomable" src="../media/17/02.jpg" alt="Two performers in silhouette on the blue projected floor" loading="lazy"><figcaption class="caption">Projected floor</figcaption></figure>
+        <figure class="media"><img class="zoomable" src="../media/17/03.jpg" alt="A performer under a starry projected backdrop" loading="lazy"><figcaption class="caption">Starfield scene</figcaption></figure>
+        <figure class="media wide"><img class="zoomable" src="../media/17/04-raw.jpg" alt="Two Khon performers fighting in front of a fiery projected backdrop" loading="lazy"><figcaption class="caption">Battle scene</figcaption></figure>
+      </div>
+      <p class="gal-head gal-process">Process</p>
+      <div class="proc-text w-text">
+        <p class="proc-sub">01 — Building the system</p>
+        <div class="l-en">
+          <p>The core of the work is the tracking system. Each performer wears a small UWB tag, and anchors around the stage measure their distance to every tag to work out where each performer is standing.</p>
+          <p>The tags and anchors are ESP32 boards with UWB modules, programmed in Arduino and housed in small cases. Each board was tested on the bench first, with its readings checked live on a laptop.</p>
+        </div>
+        <div class="l-th">
+          <p>หัวใจของงานนี้คือระบบติดตามตำแหน่ง นักแสดงแต่ละคนติดแท็ก UWB ขนาดเล็ก และเสาสัญญาณรอบเวทีจะวัดระยะถึงแท็กแต่ละตัวเพื่อหาตำแหน่งที่นักแสดงยืนอยู่</p>
+          <p>แท็กและเสาสัญญาณเป็นบอร์ด ESP32 พร้อมโมดูล UWB ที่เขียนโปรแกรมด้วย Arduino และบรรจุในกล่องขนาดเล็ก บอร์ดแต่ละตัวถูกทดสอบบนโต๊ะก่อน พร้อมตรวจค่าที่อ่านได้แบบสดบนแล็ปท็อป</p>
+        </div>
+      </div>
+      <div class="grid proc-grid" style="--columns:3">
+        <figure class="media wide"><img class="zoomable" src="../media/17/s3.jpg" alt="UWB boards in their cases: ESP32 with UWB modules" loading="lazy"><figcaption class="caption">UWB boards — tags and anchors</figcaption></figure>
+        <figure class="media"><img class="zoomable" src="../media/17/s1.jpg" alt="The team testing the system at a table with laptops" loading="lazy"><figcaption class="caption">Bench testing</figcaption></figure>
+        <figure class="media"><img class="zoomable" src="../media/17/s8.jpg" alt="A hand holding a tag in front of a live signal graph" loading="lazy"><figcaption class="caption">Reading the tag signal</figcaption></figure>
+        <figure class="media"><img class="zoomable" src="../media/17/s7.jpg" alt="Equipment laid out on a table before setup" loading="lazy"><figcaption class="caption">The kit</figcaption></figure>
+      </div>
+      <div class="proc-text w-text">
+        <p class="proc-sub">02 — Testing</p>
+        <div class="l-en">
+          <p>The system was tested step by step. It started in the courtyard, with a person walking with a tag while the readings were checked live.</p>
+          <p>Then the floor projection was added so the light followed them, and finally the whole setup was tested on the stage itself.</p>
+        </div>
+        <div class="l-th">
+          <p>ระบบถูกทดสอบทีละขั้น เริ่มจากในลาน โดยให้คนถือแท็กเดินไปมาพร้อมตรวจค่าที่อ่านได้แบบสด</p>
+          <p>จากนั้นจึงเพิ่มภาพฉายบนพื้นให้แสงเคลื่อนตาม และสุดท้ายทดสอบทั้งระบบบนเวทีจริง</p>
+        </div>
+      </div>
+      <div class="grid proc-grid" style="--columns:2;--tile:16 / 9">
+        <figure class="media wide"><video data-autoplay data-controls muted loop playsinline preload="none" poster="../media/17/v1.jpg" src="../media/17/v1.mp4"></video><figcaption class="caption">Floor projection test — video</figcaption></figure>
+        <figure class="media"><img class="zoomable" src="../media/17/s2.jpg" alt="A person walking with a tag in the courtyard during a test" loading="lazy"><figcaption class="caption">Walking test in the courtyard</figcaption></figure>
+        <figure class="media"><img class="zoomable" src="../media/17/s10.jpg" alt="A performer on the floor with a tracking grid projected around them" loading="lazy"><figcaption class="caption">Tracking test on the stage</figcaption></figure>
+      </div>
+      <div class="proc-text w-text">
+        <p class="proc-sub">03 — Planning and mapping</p>
+        <div class="l-en">
+          <p>The stage was planned in a 3D model of the venue, which also set where each anchor would go and how a performer is tracked across the floor.</p>
+          <p>TouchDesigner turns the positions into the floor projection, and a pixel map lines up the backdrop and floor projections with the stage.</p>
+        </div>
+        <div class="l-th">
+          <p>เวทีถูกวางแผนในโมเดล 3 มิติของพื้นที่จัดงาน ซึ่งใช้กำหนดตำแหน่งเสาสัญญาณแต่ละตัวและวิธีติดตามนักแสดงบนพื้นเวที</p>
+          <p>TouchDesigner แปลงตำแหน่งเป็นภาพฉายบนพื้น และใช้ pixel map จัดภาพฉายบนฉากหลังและพื้นให้ตรงกับเวที</p>
+        </div>
+      </div>
+      <div class="grid proc-grid" style="--columns:4">
+        <figure class="media"><img class="zoomable" src="../media/17/p1.jpg" alt="3D model of the venue with the stage, truss and audience area" loading="lazy"><figcaption class="caption">3D venue plan</figcaption></figure>
+        <figure class="media"><img class="zoomable" src="../media/17/p2.jpg" alt="3D model of the stage with the projection wall, truss and floor" loading="lazy"><figcaption class="caption">3D stage and truss plan</figcaption></figure>
+        <figure class="media"><img class="zoomable" src="../media/17/p3.jpg" alt="Top view of the stage model showing the UWB anchor positions" loading="lazy"><figcaption class="caption">Anchor layout</figcaption></figure>
+        <figure class="media"><img class="zoomable" src="../media/17/p4.jpg" alt="Stage model showing a performer tracked by an anchor" loading="lazy"><figcaption class="caption">Tracking a performer</figcaption></figure>
+        <figure class="media wide"><img class="zoomable" src="../media/17/s11.jpg" alt="Pixel map for the backdrop and floor projections" loading="lazy"><figcaption class="caption">Projection pixel map</figcaption></figure>
+      </div>
+      <div class="proc-text w-text">
+        <p class="proc-sub">04 — Show night</p>
+        <div class="l-en">
+          <p>On show nights the anchors are set around the stage, and the system runs live from the control booth.</p>
+          <p>The tag monitor stays open beside the visuals in TouchDesigner throughout the performance.</p>
+        </div>
+        <div class="l-th">
+          <p>ในคืนการแสดง เสาสัญญาณถูกติดตั้งรอบเวที และระบบทำงานแบบสดจากห้องควบคุม</p>
+          <p>หน้าจอติดตามแท็กเปิดไว้ข้างภาพใน TouchDesigner ตลอดการแสดง</p>
+        </div>
+      </div>
+      <div class="grid proc-grid" style="--columns:4">
+        <figure class="media"><img class="zoomable" src="../media/17/s6.jpg" alt="An anchor set on boxes at the edge of the stage" loading="lazy"><figcaption class="caption">Anchor at the stage edge</figcaption></figure>
+        <figure class="media"><img class="zoomable" src="../media/17/s5.jpg" alt="Control booth with monitors, a lit keyboard and a tablet" loading="lazy"><figcaption class="caption">Control booth</figcaption></figure>
+        <figure class="media"><img class="zoomable" src="../media/17/s4.jpg" alt="Control desk with monitors facing the stage during the show" loading="lazy"><figcaption class="caption">Control desk</figcaption></figure>
+        <figure class="media"><img class="zoomable" src="../media/17/s9.jpg" alt="Laptop showing the UWB tag monitor in front of the stage" loading="lazy"><figcaption class="caption">UWB tag monitor during the show</figcaption></figure>
+        <figure class="media wide"><img class="zoomable" src="../media/17/p5-raw.jpg" alt="Laptop running TouchDesigner beside the stage during the show" loading="lazy"><figcaption class="caption">TouchDesigner during the show</figcaption></figure>
       </div>
     </div>
   </div>

@@ -382,6 +382,12 @@
     return out;
   };
 
+  /* TH / EN changes only the descriptions of the works (the index project
+     texts here; the work pages swap their .l-en / .l-th description blocks in
+     CSS). Titles, headings, labels, captions and buttons stay in English. */
+  const DESC = '.project .info';
+  const NOT_DESC = '.kind, .w-sec, h1, h2, h3, dt, dd, .caption, figcaption';
+  const isDesc = n => { const el = n.parentElement; return !!(el && el.closest(DESC) && !el.closest(NOT_DESC)); };
   const apply = () => {
     document.documentElement.lang = lang;
     textNodes().forEach(n => {
@@ -389,7 +395,7 @@
       const raw = n.__en;
       const key = raw.replace(/\s+/g, ' ').trim();
       if (!key) return;
-      if (lang === 'th' && TH[key] !== undefined) {
+      if (lang === 'th' && isDesc(n) && TH[key] !== undefined) {
         const lead = raw.match(/^\s*/)[0], trail = raw.match(/\s*$/)[0];
         n.nodeValue = lead + TH[key] + trail;
       } else {
@@ -401,7 +407,7 @@
   };
 
   /* translate helper for text set by other scripts (e.g. the sound button) */
-  window.tr = s => (lang === 'th' && TH[s]) || s;
+  window.tr = s => s;                     /* buttons and labels stay in English */
 
   const btn = document.createElement('button');
   btn.type = 'button';
