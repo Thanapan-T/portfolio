@@ -192,9 +192,12 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
     const figs = [...g.children].filter(f => f.matches('figure') && !f.classList.contains('hero-src'));
     if (!figs.length) return;
     /* .pairs: matched pairs from the first item, on every screen size (no lead picture) */
-    const lead = g.classList.contains('pairs') ? 0 : 1;
+    const pairs = g.classList.contains('pairs');
+    const lead = pairs ? 0 : 1;
     if (lead) figs[0].classList.add('m-full');
-    if ((figs.length - lead) % 2 === 1) figs[figs.length - 1].classList.add('m-full');
+    if (pairs) figs.forEach(f => { if (f.classList.contains('wide')) f.classList.add('m-full'); });   /* a .wide one stays full width */
+    const free = figs.slice(lead).filter(f => !f.classList.contains('m-full'));
+    if (free.length % 2 === 1) free[free.length - 1].classList.add('m-full');
     /* pair the rest; each takes a share of the row in proportion to its ratio */
     const ratio = f => new Promise(res => {
       const m = f.querySelector('img, video');
