@@ -56,6 +56,23 @@ window.curtainDone = (() => {
   const run = (els, kf, opt, step = 0) => Promise.all(els.map((el, i) =>
     el.animate(kf, { ...opt, delay: (opt.delay || 0) + i * step, fill: 'both' }).finished));
 
+  /* Index: the curtain stays until every showreel video can play through
+     (window.whenReelsReady, set up further down), showing how far along it
+     is; a very slow connection is let in after REELS_MAX all the same */
+  const REELS_MAX = 30000;
+  const reelsLoaded = () => {
+    if (!document.querySelector('.landing .reel') || !window.whenReelsReady) return null;
+    const bar = document.createElement('div');
+    bar.className = 'curtain-load';
+    bar.textContent = tr('Loading reels') + ' 0%';
+    curtain.appendChild(bar);
+    const done = window.whenReelsReady(f => { bar.textContent = tr('Loading reels') + ' ' + Math.round(f * 100) + '%'; });
+    return Promise.race([done, new Promise(r => setTimeout(r, REELS_MAX))]).then(() => {
+      bar.textContent = tr('Loading reels') + ' 100%';
+      return new Promise(r => setTimeout(r, 150));
+    });
+  };
+
   /* ---- arriving ---- */
   const arrive = async () => {
     const label = read('curtain');
@@ -77,6 +94,7 @@ window.curtainDone = (() => {
       await run(chars, [{ transform: 'translateY(110%)' }, { transform: 'none' }], { duration: 600, easing: EASE_OUT, delay: 50 }, 18);
       await new Promise(r => setTimeout(r, 200));
     }
+    await reelsLoaded();
     const chars = [...line.children];
     const quick = label === '-';                   /* opening a work page: a quicker plain slide */
     run(chars, [{ transform: 'none' }, { transform: 'translateY(-110%)' }], { duration: 400, easing: 'cubic-bezier(.55, 0, .75, .2)' }, 10);
@@ -120,7 +138,7 @@ window.curtainDone = (() => {
   });
 
   /* safety: whatever happens to the animations, never leave the page covered */
-  const safety = new Promise(r => setTimeout(r, 3500));
+  const safety = new Promise(r => setTimeout(r, document.querySelector('.landing .reel') ? REELS_MAX + 6000 : 3500));
   return Promise.race([arrive(), safety]).then(() => { curtain.remove(); root.classList.remove('curtain-on'); });
 })();
 
@@ -1126,6 +1144,10 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
       else new Image().src = el.dataset.src;
     });
   }, 2500));
+  /* every hover preview's videos (the very elements that play later), for the loading wait */
+  window.previewVideos = () => [...landing.querySelectorAll('.entry a[href^="#project-"]')]
+    .flatMap(a => { const t = target(a); return t ? t.list : []; })
+    .filter(el => el.tagName === 'VIDEO');
   if (landing.querySelector('.band.carousel')) {
     landing.addEventListener('carousel-focus', e => open(e.target));
     landing.addEventListener('carousel-blur', e => close(e.target));
@@ -1282,6 +1304,33 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
     }
     if (sec) requestAnimationFrame(() => smoothScrollTo(sec));
   }, true));
+})();
+
+/* Index: load the showreels before the curtain lifts. The showreel boxes'
+   videos and (computers) every hover preview's videos start loading at once,
+   the same elements that play later, so nothing is fetched twice; the
+   promise settles once each one can play through (or failed). */
+window.whenReelsReady = (() => {
+  let ready = null;
+  return onProgress => {
+    if (ready) return ready;
+    const boxes = [...document.querySelectorAll('.landing .reel > video')];
+    const previews = matchMedia('(hover: hover)').matches && window.previewVideos ? window.previewVideos() : [];
+    const vids = [...new Set([...boxes, ...previews])];
+    let n = 0;
+    const tick = () => { n++; if (onProgress) onProgress(n / vids.length); };
+    ready = Promise.all(vids.map(v => new Promise(res => {
+      const ok = () => { tick(); res(); };
+      if (v.readyState >= 4) return ok();
+      v.addEventListener('canplaythrough', ok, { once: true });
+      v.addEventListener('error', ok, { once: true });
+      v.preload = 'auto';
+      if (!v.getAttribute('src') && v.dataset.src) v.src = v.dataset.src;
+      else v.load();
+    })));
+    if (!vids.length && onProgress) onProgress(1);
+    return ready;
+  };
 })();
 
 /* Index: "{ See more }" — letter roll on hover: each letter is doubled in a
