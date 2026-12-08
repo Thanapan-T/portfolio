@@ -1994,3 +1994,24 @@ html:not([lang="th"]) .work-page #work .proc-text > .l-th { display: none; }
   .work-page #work .grid.proc-grid { display: grid !important; grid-template-columns: 1fr 1fr; gap: 6px; }
   .work-page #work .grid.proc-grid > figure { width: auto !important; }
 }
+
+/* Index landing without lists (.no-lists): the categories are showreels only;
+   pointing at one shuffles through its works (site.js), each named at the bottom */
+.landing.no-lists .band { display: none !important; }
+.landing .reel > .reel-cap {
+  position: absolute; left: 1rem; right: 1rem; bottom: 2rem; z-index: 2;
+  display: flex; flex-direction: column; gap: .35em;
+  opacity: 0; transform: translateY(6px);
+  transition: opacity .3s ease, transform .3s ease;
+  pointer-events: none;
+}
+.landing .reel.shuffling > .reel-cap.show { opacity: 1; transform: none; }
+.landing .reel-cap .rc-name { font-size: var(--t-title); font-weight: 500; line-height: 1.1; color: #fff; text-shadow: 0 1px 12px rgba(0,0,0,.5); }
+.landing .reel-cap .rc-meta { font-size: var(--t-label); letter-spacing: .07em; text-transform: uppercase; color: var(--swatch-1); }
+/* quicker cuts while shuffling */
+.landing .reel.shuffling > .peek-media { transition: opacity .25s ease; }
+.landing .reel.shuffling > .peek-media.on { opacity: 1; }
+/* phones: the list no longer gives each panel its height */
+@media (max-width: 900px) {
+  .landing.no-lists .band-head { min-height: 56vw; }
+}

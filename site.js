@@ -568,7 +568,7 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const landing = document.querySelector('.landing');
-  if (!landing) return;
+  if (!landing || landing.classList.contains('no-lists')) return;   /* lists hidden: the reels shuffle instead */
   const canHover = matchMedia('(hover: hover)').matches;
   const SPEED = 16;                                  /* px per second */
   const bands = [], rows = [];
@@ -901,6 +901,7 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
     if (t.closest('.qv-close')) return 'Close';
     if (t.closest('img.zoomable')) return 'Enlarge';
     if (t.closest('.lang-toggle')) return 'Switch language';
+    if (t.closest('.reel.shuffling')) return 'View project';
     if (t.closest('.reel[data-pick], .pick')) return 'View category';
     const a = t.closest('a[href], button');
     if (!a) return '';
@@ -1087,7 +1088,7 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
     const reel = cat && landing.querySelector(`.reel[data-pick="${cat}"]`);
     return reel ? { reel, list: listFor(a, cat) } : null;
   };
-  const open = a => {
+  const open = (a, first = 0) => {
     const t = target(a);
     if (!t || !t.list.length) return;
     const { reel, list } = t;
@@ -1102,7 +1103,8 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
         if (current.get(reel) === st && m === st.k) { st.k = (st.k + 1) % list.length; show(reel, list, st.k); }
       } : null;
     });
-    show(reel, list, 0);
+    st.k = Math.min(first, list.length - 1);
+    show(reel, list, st.k);
   };
   const close = a => {
     const t = target(a);
@@ -1132,6 +1134,80 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
     landing.addEventListener('mouseover', e => { const a = linkOf(e.target); if (a) open(a); });
     landing.addEventListener('mouseout', e => { const a = linkOf(e.target); if (a && !a.contains(e.relatedTarget)) close(a); });
   }
+
+  /* No lists (.no-lists): pointing at a category shuffles through its works
+     like reels: quick cuts in a random order, one clip or picture of each
+     work, its name at the bottom; a click opens the work on screen. Leaving
+     the column goes back to the slow showreel. */
+  if (!landing.classList.contains('no-lists') || !matchMedia('(hover: hover)').matches) return;
+  const STEP = 2400;                            /* ms per work */
+  const shuffle = arr => { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; };
+  const cols = ['b1', 'b2', 'b3'].map(key => {
+    const reel = landing.querySelector(`.reel.${key}`);
+    const links = [...landing.querySelectorAll(`.band.${key} .entry a[href^="#project-"]`)];
+    if (!reel || !links.length) return null;
+    const cap = document.createElement('div');
+    cap.className = 'reel-cap';
+    cap.dataset.notr = '';
+    reel.appendChild(cap);
+    return { key, reel, links, cap, order: [], i: 0, timer: null, now: null };
+  }).filter(Boolean);
+  const caption = (c, a) => {
+    const meta = a.closest('.entry').querySelector('.meta');
+    c.cap.innerHTML = '';
+    const n = document.createElement('span'); n.className = 'rc-name'; n.textContent = a.textContent.trim();
+    const m = document.createElement('span'); m.className = 'rc-meta'; m.textContent = meta ? meta.textContent.trim() : '';
+    c.cap.append(n, m);
+  };
+  const step = c => {
+    if (!c.order.length || c.i >= c.order.length) {
+      const last = c.now;
+      c.order = shuffle(c.links.slice());
+      if (c.order.length > 1 && c.order[0] === last) c.order.push(c.order.shift());   /* never the same work twice in a row */
+      c.i = 0;
+    }
+    const a = c.order[c.i++];
+    const t = target(a);
+    const first = t && t.list.length > 1 ? Math.floor(Math.random() * t.list.length) : 0;
+    c.now = a;
+    open(a, first);
+    caption(c, a);
+    c.cap.classList.remove('show'); void c.cap.offsetWidth; c.cap.classList.add('show');
+  };
+  const start = c => {
+    if (c.timer) return;
+    c.reel.classList.add('shuffling');
+    c.order = []; step(c);
+    c.timer = setInterval(() => step(c), STEP);
+  };
+  const stop = c => {
+    if (!c.timer) return;
+    clearInterval(c.timer); c.timer = null;
+    c.reel.classList.remove('shuffling');
+    c.cap.classList.remove('show');
+    if (c.now) close(c.now);
+    c.now = null;
+  };
+  const colOf = n => n && n.closest && cols.find(c => n.closest(`.${c.key}`));
+  landing.addEventListener('mouseover', e => {
+    const c = colOf(e.target);
+    cols.forEach(o => { if (o !== c) stop(o); });
+    if (c) start(c);
+  });
+  landing.addEventListener('mouseleave', () => cols.forEach(stop));
+  /* a click while shuffling opens the work being shown (its category picked,
+     so the work is on the page), instead of only picking the category */
+  cols.forEach(c => c.reel.addEventListener('click', e => {
+    if (!c.timer || !c.now) return;
+    e.stopImmediatePropagation();
+    const sec = document.querySelector(c.now.getAttribute('href'));
+    const cat = c.reel.dataset.pick;
+    if (document.body.dataset.filter !== cat) {
+      const pick = landing.querySelector(`.pick[data-pick="${cat}"]`);
+      if (pick) pick.click();
+    }
+    if (sec) requestAnimationFrame(() => smoothScrollTo(sec));
+  }, true));
 })();
 
 /* Index: "{ See more }" — letter roll on hover: each letter is doubled in a
