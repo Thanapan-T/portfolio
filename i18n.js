@@ -176,7 +176,7 @@
     'Fire scene — video': 'ฉากไฟ — วิดีโอ',
     'Whole stage — video': 'มุมมองทั้งเวที — วิดีโอ',
     'Interactive stage visuals': 'ภาพบนเวทีแบบมีปฏิสัมพันธ์',
-    'Projected visuals and electronics for a Khon stage production. Custom-built UWB tags track each performer, and TouchDesigner turns their positions into light on the floor that follows every dancer.': 'ภาพฉายและงานอิเล็กทรอนิกส์สำหรับการแสดงโขนบนเวที แท็ก UWB ที่สร้างขึ้นเองติดตามนักแสดงแต่ละคน และ TouchDesigner เปลี่ยนตำแหน่งเป็นแสงบนพื้นที่เคลื่อนตามนักแสดงทุกคน',
+    'Projected visuals and electronics for a Khon stage production. Custom-built UWB tags track each performer, and TouchDesigner turns their positions into light on the floor that follows every dancer.': 'ภาพฉายและระบบอิเล็กทรอนิกส์สำหรับการแสดงโขน แท็ก UWB ที่ทำขึ้นเองคอยติดตามตำแหน่งนักแสดงแต่ละคน แล้ว TouchDesigner แปลงตำแหน่งเหล่านั้นเป็นแสงบนพื้นเวทีที่เคลื่อนตามนักแสดงทุกคน',
     'Passage Upon the Sea': 'นฤมิตรข้ามสมุทร',
     'Up on the River': 'ตำน้ำพริกละลายแม่น้ำ',
     'Poster — fishing-tool wisdom': 'โปสเตอร์ — ภูมิปัญญาอุปกรณ์ตกปลา',
@@ -228,77 +228,77 @@
 
     // ---- descriptions
     'An exhibition pavilion where the old does not leave and the new does not run away.':
-      'พาวิลเลียนนิทรรศการที่ซึ่งของเก่าไม่จากไป และของใหม่ไม่หนีหาย',
+      'พาวิลเลียนนิทรรศการที่ของเก่าไม่จากไป และของใหม่ก็ไม่หนีหาย',
     'A scaffold-and-bamboo structure draped in fabric, holding panels and a hands-on activity table, designed as a meeting place for past and present.':
-      'โครงสร้างนั่งร้านและไม้ไผ่คลุมด้วยผ้า รองรับแผงนิทรรศการและโต๊ะกิจกรรมให้ลงมือทำ ออกแบบให้เป็นจุดพบกันของอดีตและปัจจุบัน',
+      'โครงสร้างนั่งร้านผสมไม้ไผ่คลุมด้วยผ้า ติดแผงนิทรรศการและโต๊ะกิจกรรมให้ผู้ชมได้ลงมือทำ ออกแบบให้เป็นพื้นที่ที่อดีตและปัจจุบันได้มาพบกัน',
     'A light interactive installation about patience between people and nature. It looks at how rushing for more spoils the result, using the growth of fruit as a lesson: things turn out best when they are given time to grow.':
-      'งานศิลปะจัดวางแสงแบบอินเทอร์แอคทีฟ ว่าด้วยความอดทนระหว่างมนุษย์กับธรรมชาติ ผลงานใช้การเติบโตของผลไม้เป็นบทเรียนว่า การเร่งรีบเพราะอยากได้มากเกินไปทำให้ผลลัพธ์เสีย สิ่งต่าง ๆ จะดีที่สุดเมื่อได้เวลาเติบโต',
+      'งานศิลปะจัดวางแสงแบบอินเทอร์แอคทีฟ ว่าด้วยความอดทนระหว่างคนกับธรรมชาติ ผลงานใช้การเติบโตของผลไม้สะท้อนว่า ความใจร้อนอยากได้มากเกินไปมักทำให้ผลลัพธ์เสียไป และทุกสิ่งจะออกมาดีที่สุดเมื่อได้รับเวลาให้เติบโต',
     'Light and sound mark each stage of growth. When visitors step too close, the growth stops; when they step back, it starts again. Rushing nature does harm, while patience lets life flourish.':
-      'แสงและเสียงบอกแต่ละระยะของการเติบโต เมื่อผู้ชมเข้าใกล้เกินไป การเติบโตจะหยุดลง และเมื่อถอยออกมา ก็เริ่มต้นอีกครั้ง การเร่งธรรมชาติก่อให้เกิดผลเสีย ส่วนความอดทนช่วยให้ชีวิตงอกงาม',
+      'แสงและเสียงบอกเล่าการเติบโตในแต่ละช่วง เมื่อผู้ชมเดินเข้าใกล้เกินไป การเติบโตจะหยุดลง และเมื่อถอยออกมา ก็จะกลับมาเติบโตอีกครั้ง การเร่งธรรมชาติมีแต่จะเกิดผลเสีย ขณะที่ความอดทนทำให้ชีวิตงอกงาม',
     'An interactive media installation exploring impermanence, human effort and natural erosion, based on the Thai idiom “น้ำหยดลงหินทุกวัน หินมันยังกร่อน”.':
-      'อินสตอลเลชันสื่อแบบมีปฏิสัมพันธ์ที่สำรวจความไม่เที่ยง ความพยายามของมนุษย์ และการกัดกร่อนตามธรรมชาติ จากสำนวนไทย “น้ำหยดลงหินทุกวัน หินมันยังกร่อน”',
+      'งานศิลปะจัดวางสื่อแบบอินเทอร์แอคทีฟ ที่สำรวจความไม่เที่ยง ความพยายามของมนุษย์ และการกัดกร่อนตามธรรมชาติ โดยตั้งต้นจากสำนวนไทย “น้ำหยดลงหินทุกวัน หินมันยังกร่อน”',
     'A constant stream of water droplets strikes an electronic sensor, driving real-time visuals that shift continuously and mirror gradual decay. Spectators can intervene to stop the flow and shield the sculpture from erosion, but the system always resumes its cycle.':
-      'หยดน้ำที่ตกลงบนเซนเซอร์อย่างต่อเนื่องขับเคลื่อนภาพแบบเรียลไทม์ที่เปลี่ยนไปไม่หยุด สะท้อนการเสื่อมสลายอย่างช้า ๆ ผู้ชมสามารถเข้าไปหยุดหยดน้ำเพื่อปกป้องประติมากรรมจากการกัดกร่อน แต่ระบบจะกลับมาวนต่อเสมอ',
+      'หยดน้ำที่ตกกระทบเซนเซอร์ไม่หยุด ขับเคลื่อนภาพแบบเรียลไทม์ที่แปรเปลี่ยนอยู่ตลอดเวลา สะท้อนการผุกร่อนที่ค่อย ๆ เกิดขึ้น ผู้ชมสามารถเข้าไปหยุดหยดน้ำเพื่อปกป้องประติมากรรมจากการกัดกร่อนได้ แต่สุดท้ายระบบก็จะกลับมาวนซ้ำเสมอ',
     'A constant stream of water droplets strikes an electronic sensor, driving real-time visuals that shift continuously and mirror gradual decay. Spectators can intervene to stop the flow and shield the sculpture from erosion, but the system always resumes its cycle, revealing how transient human intervention is against time and natural process.':
-      'หยดน้ำที่ตกลงบนเซนเซอร์อย่างต่อเนื่องขับเคลื่อนภาพแบบเรียลไทม์ที่เปลี่ยนไปไม่หยุด สะท้อนการเสื่อมสลายอย่างช้า ๆ ผู้ชมสามารถเข้าไปหยุดหยดน้ำเพื่อปกป้องประติมากรรมจากการกัดกร่อน แต่ระบบจะกลับมาวนต่อเสมอ เผยให้เห็นว่าการแทรกแซงของมนุษย์นั้นชั่วคราวเพียงใดเมื่อเทียบกับกาลเวลาและธรรมชาติ',
+      'หยดน้ำที่ตกกระทบเซนเซอร์ไม่หยุด ขับเคลื่อนภาพแบบเรียลไทม์ที่แปรเปลี่ยนอยู่ตลอดเวลา สะท้อนการผุกร่อนที่ค่อย ๆ เกิดขึ้น ผู้ชมสามารถเข้าไปหยุดหยดน้ำเพื่อปกป้องประติมากรรมจากการกัดกร่อนได้ แต่สุดท้ายระบบก็จะกลับมาวนซ้ำเสมอ เผยให้เห็นว่าการแทรกแซงของมนุษย์เป็นเพียงสิ่งชั่วคราว เมื่อเทียบกับกาลเวลาและธรรมชาติ',
     'Physical computing, sensor integration, creative coding, real-time visuals, spatial design':
       'ฟิสิคัลคอมพิวติง การใช้เซนเซอร์ ครีเอทีฟโค้ดดิง ภาพเรียลไทม์ การออกแบบพื้นที่',
     'A diorama and light-driven materials installation inspired by the shifting landscape and ecological narrative of the Rio Tinto.':
-      'อินสตอลเลชันไดโอรามาด้วยวัสดุและแสง ได้แรงบันดาลใจจากภูมิทัศน์ที่เปลี่ยนแปลงและเรื่องราวทางนิเวศของแม่น้ำ Rio Tinto',
+      'งานศิลปะจัดวางในรูปแบบไดโอรามาที่ใช้วัสดุและแสงเป็นหัวใจ ได้แรงบันดาลใจจากภูมิทัศน์ที่เปลี่ยนแปลงไปและเรื่องราวทางนิเวศของแม่น้ำ Rio Tinto',
     'The work traces water moving from murky translucency to luminous purity, a symbol of “stop and change”, reminding us that purity is only achieved through deliberate effort and creative reimagination.':
-      'ผลงานไล่เรียงสายน้ำจากความขุ่นมัวไปสู่ความใสบริสุทธิ์ — สัญลักษณ์ของ “หยุดและเปลี่ยน” ที่ย้ำว่าความบริสุทธิ์เกิดขึ้นได้ด้วยความตั้งใจและการคิดใหม่อย่างสร้างสรรค์เท่านั้น',
+      'ผลงานพาสายน้ำเดินทางจากความขุ่นมัวไปสู่ความใสกระจ่าง เป็นสัญลักษณ์ของ “หยุดและเปลี่ยน” ที่ย้ำเตือนว่าความบริสุทธิ์จะเกิดขึ้นได้ก็ต่อเมื่อเราตั้งใจลงมือ และกล้าคิดใหม่อย่างสร้างสรรค์',
     'The work traces water moving from murky translucency to luminous purity. Designed as a point of pause, it asks the audience to recognise that purity, environmental or conceptual, never happens passively: it is a symbol of “stop and change”, achieved only through deliberate effort and creative reimagination.':
-      'ผลงานไล่เรียงสายน้ำจากความขุ่นมัวไปสู่ความใสบริสุทธิ์ ออกแบบให้เป็นจุดหยุดพัก ชวนผู้ชมตระหนักว่าความบริสุทธิ์ ทั้งทางสิ่งแวดล้อมและทางความคิด ไม่เคยเกิดขึ้นเอง มันคือสัญลักษณ์ของ “หยุดและเปลี่ยน” ที่ต้องอาศัยความตั้งใจและการคิดใหม่อย่างสร้างสรรค์',
+      'ผลงานพาสายน้ำเดินทางจากความขุ่นมัวไปสู่ความใสกระจ่าง ออกแบบให้เป็นจุดที่ชวนผู้ชมหยุดคิด และตระหนักว่าความบริสุทธิ์ ไม่ว่าจะในสิ่งแวดล้อมหรือในความคิด ไม่เคยเกิดขึ้นได้เอง แต่เป็นสัญลักษณ์ของ “หยุดและเปลี่ยน” ที่ต้องอาศัยความตั้งใจและการคิดใหม่อย่างสร้างสรรค์',
     'Spatial crafting, material experimentation, lighting & diffusion, environmental storytelling':
       'งานสร้างพื้นที่ การทดลองวัสดุ แสงและการกระจายแสง การเล่าเรื่องสิ่งแวดล้อม',
     'An unofficial audio-reactive tour poster for Creepy Nuts’ 2026 Asia Tour.':
-      'โปสเตอร์ทัวร์ตอบสนองเสียง (ไม่เป็นทางการ) สำหรับ Creepy Nuts 2026 Asia Tour',
+      'โปสเตอร์ทัวร์ Creepy Nuts 2026 Asia Tour แบบเคลื่อนไหวตามเสียงเพลง (ไม่เป็นทางการ)',
     'The poster breathes with the music: a curved wall of speakers, striped light and red type pulse, warp and glitch in time with the track, turning a static tour announcement into a moving visual.':
-      'โปสเตอร์หายใจไปพร้อมดนตรี: กำแพงลำโพงโค้ง แสงลายเส้น และตัวอักษรสีแดงเต้น บิด และกลิตช์ตามจังหวะเพลง เปลี่ยนประกาศทัวร์ธรรมดาให้กลายเป็นภาพเคลื่อนไหว',
+      'โปสเตอร์ที่หายใจไปพร้อมกับดนตรี กำแพงลำโพงโค้ง แสงเป็นริ้ว และตัวอักษรสีแดง ต่างเต้น บิดเบี้ยว และกลิตช์ไปตามจังหวะเพลง เปลี่ยนประกาศทัวร์ที่เคยนิ่ง ๆ ให้กลายเป็นภาพเคลื่อนไหว',
     'Two pieces for the Freshmen Night 2026 concert, under the theme “รับเพื่อนก้าวใหม่ Doll House”: the key visual for the whole event, and the LED stage visuals for Violette Wautier’s set.':
-      'สองผลงานสำหรับคอนเสิร์ต Freshmen Night 2026 ภายใต้ธีม “รับเพื่อนก้าวใหม่ Doll House”: คีย์วิชวลของทั้งงาน และภาพบนจอ LED สำหรับการแสดงของ Violette Wautier',
+      'ผลงานสองชิ้นสำหรับคอนเสิร์ต Freshmen Night 2026 ภายใต้ธีม “รับเพื่อนก้าวใหม่ Doll House” ได้แก่ คีย์วิชวลหลักของงาน และวิชวลบนจอ LED ประกอบโชว์ของ Violette Wautier',
     'The key visual carries the event identity across the opening sequence and the ultra-wide stage screen. For Violette Wautier, drifting petal fields accompany her song “Give Up Give In” behind the performance.':
-      'คีย์วิชวลถ่ายทอดอัตลักษณ์ของงานตั้งแต่ช่วงเปิดไปจนถึงจอเวทีขนาดกว้างพิเศษ ส่วนการแสดงของ Violette Wautier มีทุ่งกลีบดอกไม้ล่องลอยประกอบเพลง “Give Up Give In”',
+      'คีย์วิชวลถ่ายทอดอัตลักษณ์ของงานทั้งในช่วงเปิดงานและบนจอเวทีแบบอัลตราไวด์ ส่วนโชว์ของ Violette Wautier มีทุ่งกลีบดอกไม้ลอยล่องอยู่ด้านหลัง ประกอบเพลง “Give Up Give In”',
     'Real-time projected visuals for a live dub performance.':
-      'ภาพฉายแบบเรียลไทม์สำหรับการแสดงดนตรีดับสด',
+      'ภาพฉายแบบเรียลไทม์ประกอบการแสดงสดดนตรีดับ',
     'Mandala-like geometry, scanned forms and generative motion built in TouchDesigner and performed live alongside the music.':
-      'เรขาคณิตคล้ายมณฑล รูปทรงจากการสแกน และการเคลื่อนไหวแบบเจเนอเรทีฟ สร้างใน TouchDesigner และเล่นสดไปพร้อมกับดนตรี',
+      'ลวดลายเรขาคณิตคล้ายมันดาลา รูปทรงจากการสแกน และการเคลื่อนไหวแบบเจเนอเรทีฟ สร้างด้วย TouchDesigner และเล่นสดไปพร้อมกับดนตรี',
     'Visuals for Diage club nights, wrapping the DJ booth and LED wall.':
       'ภาพสำหรับค่ำคืนของคลับ Diage ห่อหุ้มทั้งบูธดีเจและจอ LED',
     'Visuals for the DJ booth and LED wall at Diage 2026, a digital arts and electronic music festival at CLOUD 11, Bangkok (31 Oct to 1 Nov 2026).':
-      'ภาพสำหรับบูธดีเจและจอ LED ในงาน Diage 2026 เทศกาลดิจิทัลอาร์ตและดนตรีอิเล็กทรอนิกส์ ที่ CLOUD 11 กรุงเทพฯ (31 ต.ค. ถึง 1 พ.ย. 2026)',
+      'วิชวลสำหรับบูธดีเจและจอ LED ในงาน Diage 2026 เทศกาลดิจิทัลอาร์ตและดนตรีอิเล็กทรอนิกส์ ณ CLOUD 11 กรุงเทพฯ (31 ต.ค. – 1 พ.ย. 2026)',
     'Colourful bubble fields and neon line-work for Yorsab; monochrome circuitry and network textures for NVST.':
-      'ทุ่งฟองสีสันและเส้นนีออนสำหรับ Yorsab ลายวงจรและเครือข่ายขาวดำสำหรับ NVST',
+      'ฟองสีสันสดใสเต็มฉากและลายเส้นนีออนสำหรับ Yorsab ส่วน NVST เป็นลายวงจรและเท็กซ์เจอร์เครือข่ายโทนขาวดำ',
     'Two sets of shows: colourful bubble fields and neon line-work for Yorsab, and monochrome circuitry and network textures for NVST.':
-      'สองชุดการแสดง: ทุ่งฟองสีสันและเส้นนีออนสำหรับ Yorsab และลายวงจรและเครือข่ายขาวดำสำหรับ NVST',
+      'วิชวลสองชุดสำหรับสองโชว์ ได้แก่ ฟองสีสันสดใสเต็มฉากและลายเส้นนีออนสำหรับ Yorsab และลายวงจรกับเท็กซ์เจอร์เครือข่ายโทนขาวดำสำหรับ NVST',
     'A digital sculpture of a huntress caught mid-motion, wrapped in flowing ribbons, fabric and feathers.':
-      'ประติมากรรมดิจิทัลของนักล่าหญิงในจังหวะเคลื่อนไหว ห่อหุ้มด้วยริบบิ้น ผ้า และขนนกที่พลิ้วไหว',
+      'ประติมากรรมดิจิทัลรูปนักล่าหญิงที่หยุดนิ่งกลางความเคลื่อนไหว ห่อหุ้มด้วยริบบิ้น ผืนผ้า และขนนกที่พลิ้วไหว',
     'Sculpted as a single white figure so that form, movement and silhouette carry the piece, each ribbon and fold leading the eye through the pose.':
-      'ปั้นเป็นรูปทรงสีขาวชิ้นเดียว ให้รูปทรง การเคลื่อนไหว และเงาร่างเป็นตัวเล่าเรื่อง ทุกริบบิ้นและรอยพับนำสายตาไปตามท่าทาง',
+      'ปั้นเป็นฟิกเกอร์สีขาวล้วน เพื่อให้รูปทรง การเคลื่อนไหว และซิลูเอตเป็นตัวเล่าเรื่อง ริบบิ้นและรอยพับทุกเส้นนำสายตาไปตามท่วงท่า',
     'A series of illustrated postcards built around ribbons, wings and hearts coming undone.':
-      'ชุดโปสการ์ดภาพประกอบที่เล่าเรื่องริบบิ้น ปีก และหัวใจที่ค่อย ๆ คลายออก',
+      'ชุดโปสการ์ดภาพประกอบที่ถ่ายทอดริบบิ้น ปีก และหัวใจที่ค่อย ๆ คลายปมออก',
     'Each card is a small scene of figures tangled in bows, petals and pink light, painted as a set that can be collected and given.':
-      'แต่ละใบคือฉากเล็ก ๆ ตัวละครพันอยู่กับโบว์ กลีบดอกไม้ และแสงสีชมพู วาดเป็นชุดสำหรับสะสมและมอบให้กัน',
+      'การ์ดแต่ละใบคือฉากเล็ก ๆ ของตัวละครที่พันอยู่กับโบว์ กลีบดอกไม้ และแสงสีชมพู วาดขึ้นเป็นชุดให้สะสมหรือมอบให้กัน',
     'RibbonGaze, an artist booth at Illust Fusion EXPO.':
       'RibbonGaze บูธศิลปินในงาน Illust Fusion EXPO',
     'Prints, postcards, acrylic keychains and stickers of the RibbonGaze illustrations, displayed on wooden stands with greenery for the fair.':
-      'ภาพพิมพ์ โปสการ์ด พวงกุญแจอะคริลิก และสติกเกอร์จากภาพประกอบ RibbonGaze จัดแสดงบนชั้นไม้ประดับต้นไม้สำหรับงาน',
+      'ภาพพิมพ์ โปสการ์ด พวงกุญแจอะคริลิก และสติกเกอร์จากภาพประกอบ RibbonGaze จัดแสดงบนชั้นไม้ตกแต่งด้วยต้นไม้สีเขียวภายในงาน',
     'A special-edition clear resin keychain: a ribbon bow with flame-like wings.':
-      'พวงกุญแจเรซินใสรุ่นพิเศษ: โบว์ริบบิ้นกับปีกรูปเปลวไฟ',
+      'พวงกุญแจเรซินใสรุ่นพิเศษ เป็นรูปโบว์ริบบิ้นกับปีกที่เหมือนเปลวไฟ',
     'The RibbonGaze motif turned into a small, light-catching object, made as a limited special alongside the illustration merchandise.':
-      'นำลวดลาย RibbonGaze มาทำเป็นวัตถุชิ้นเล็กที่รับแสงได้สวย ผลิตจำนวนจำกัดคู่กับสินค้าภาพประกอบ',
+      'หยิบลวดลาย RibbonGaze มาทำเป็นชิ้นงานเล็ก ๆ ที่รับแสงได้สวย ผลิตจำนวนจำกัดเป็นรุ่นพิเศษควบคู่กับสินค้าภาพประกอบ',
     'Lilith, a sorceress and paladin seated on her throne, sculpted in 3D from an original character sketch.':
-      'ลิลิธ จอมเวทผู้เป็นอัศวินศักดิ์สิทธิ์ นั่งอยู่บนบัลลังก์ ปั้นเป็น 3D จากภาพสเก็ตช์ตัวละครต้นฉบับ',
+      'ลิลิธ จอมเวทและพาลาดินผู้ประทับบนบัลลังก์ ปั้นเป็นโมเดล 3D จากภาพสเก็ตช์ตัวละครออริจินัล',
     'A white figure wrapped in red thorns and ribbons, presented as a turntable so the throne, spear and folds can be read from every side.':
-      'รูปทรงสีขาวพันด้วยหนามและริบบิ้นสีแดง นำเสนอแบบหมุนรอบเพื่อให้เห็นบัลลังก์ หอก และรอยพับได้ทุกด้าน',
+      'ฟิกเกอร์สีขาวที่พันด้วยหนามและริบบิ้นสีแดง นำเสนอแบบหมุนรอบตัว ให้เห็นบัลลังก์ หอก และรอยพับของผ้าได้ครบทุกด้าน',
     'A 3D-printed figure rising from a pile of sinking objects, marked with red paper and pins.':
-      'ตัวละครพิมพ์ 3 มิติที่ลุกขึ้นจากกองวัตถุที่กำลังจมลง ปักด้วยกระดาษและหมุดสีแดง',
+      'ฟิกเกอร์พิมพ์ 3 มิติที่โผล่ขึ้นจากกองสิ่งของที่กำลังจมลง มีกระดาษสีแดงและหมุดปักเป็นจุดสังเกต',
     'White prints of a girl, books, frames and debris are assembled on a plinth; small red notes and push-pins pick out where attention lands.':
-      'ชิ้นงานพิมพ์สีขาวของเด็กผู้หญิง หนังสือ กรอบรูป และเศษวัตถุประกอบอยู่บนแท่น กระดาษโน้ตและหมุดสีแดงชี้จุดที่สายตาควรหยุดมอง',
+      'งานพิมพ์สีขาวรูปเด็กผู้หญิง หนังสือ กรอบรูป และเศษซากต่าง ๆ ถูกนำมาประกอบกันบนแท่น โดยมีกระดาษโน้ตสีแดงและหมุดปักเล็ก ๆ ชี้จุดที่สายตาควรหยุดมอง',
     'An unofficial lyric video for MUQUE’s “Goodluck Havefun” (G.L.H.F).':
-      'ลิริกวิดีโอ (ไม่เป็นทางการ) สำหรับเพลง “Goodluck Havefun” (G.L.H.F) ของ MUQUE',
+      'ลิริกวิดีโอเพลง “Goodluck Havefun” (G.L.H.F) ของ MUQUE (ไม่เป็นทางการ)',
     'A red-and-black world of dice, cards and stacked screens, with the Japanese lyrics set as kinetic type that crashes through a 3D casino-like stage. Alongside the video, a series of experimental posters explores the same GOODLUCK / HAVEFUN graphic language.':
-      'โลกสีแดงดำของลูกเต๋า ไพ่ และจอซ้อนชั้น เนื้อเพลงภาษาญี่ปุ่นถูกจัดเป็นตัวอักษรเคลื่อนไหวพุ่งทะลุเวที 3D คล้ายคาสิโน ควบคู่กับชุดโปสเตอร์ทดลองที่ใช้ภาษากราฟิก GOODLUCK / HAVEFUN เดียวกัน',
+      'โลกโทนแดงดำที่เต็มไปด้วยลูกเต๋า ไพ่ และจอที่ซ้อนกันเป็นชั้น เนื้อเพลงภาษาญี่ปุ่นถูกจัดเป็นคิเนติกไทป์ที่พุ่งทะลุเวที 3D บรรยากาศคาสิโน นอกจากวิดีโอแล้ว ยังมีชุดโปสเตอร์ทดลองที่ต่อยอดภาษากราฟิก GOODLUCK / HAVEFUN เดียวกัน',
 
     // ---- work 16
     'Information design': 'การออกแบบสารสนเทศ',
@@ -306,9 +306,9 @@
     'Energy vs price': 'พลังงานเทียบราคา',
     'Ingredients breakdown': 'สัดส่วนส่วนผสม',
     'An information-design poster asking which drinks on the Thai menu give the most energy for the money.':
-      'โปสเตอร์ออกแบบสารสนเทศที่ตั้งคำถามว่า เครื่องดื่มไทยเมนูไหนให้พลังงานคุ้มค่าเงินที่สุด',
+      'โปสเตอร์อินโฟกราฟิกที่ชวนหาคำตอบว่า เครื่องดื่มไทยเมนูไหนให้พลังงานคุ้มค่าเงินที่สุด',
     'One hundred drinks from Thai markets are charted by price and calories, with their ingredients broken down into sugar, milk, caffeine, natural sources and alcohol, revealing how much of a “healthy” smoothie is really sugar and additives.':
-      'เครื่องดื่ม 100 เมนูจากตลาดไทยถูกจัดวางตามราคาและแคลอรี พร้อมแยกส่วนผสมเป็นน้ำตาล นม คาเฟอีน วัตถุดิบธรรมชาติ และแอลกอฮอล์ เผยให้เห็นว่าสมูทตี้ที่ดู “เฮลตี้” นั้นแท้จริงเป็นน้ำตาลและสารเติมแต่งมากแค่ไหน',
+      'เครื่องดื่ม 100 เมนูจากตลาดไทยถูกนำมาเทียบกันตามราคาและแคลอรี พร้อมแยกส่วนผสมออกเป็นน้ำตาล นม คาเฟอีน วัตถุดิบจากธรรมชาติ และแอลกอฮอล์ เผยให้เห็นว่าสมูทตี้ที่ดู “เฮลตี้” จริง ๆ แล้วเป็นน้ำตาลและสารเติมแต่งไปมากแค่ไหน',
     // ---- about
     'Bio': 'ประวัติ',
     'A multidisciplinary designer working between installation, real-time visuals and exhibition space. The work often begins with a Thai idiom or a landscape, such as water wearing away stone, fruit picked before it ripens or a river slowly clearing, and turns it into something people can stand inside, touch or interrupt.':
