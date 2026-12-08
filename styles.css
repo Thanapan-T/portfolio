@@ -1999,7 +1999,9 @@ html:not([lang="th"]) .work-page #work .proc-text > .l-th { display: none; }
    pointing at one shuffles through its works (site.js), each named at the bottom */
 .landing.no-lists .band { display: none !important; }
 .landing .reel-cap {
-  position: absolute; left: 1rem; right: 1rem; top: calc(100% + 1.4rem); z-index: 2;
+  /* in the heading's own flow (so it lines up with the title whatever the
+     column's padding), but with no height, so showing it never moves anything */
+  position: relative; top: 1.4rem; height: 0; overflow: visible; z-index: 2;
   display: flex; flex-direction: column; gap: .35em;
   opacity: 0; transform: translateY(6px);
   transition: opacity .3s ease, transform .3s ease;
