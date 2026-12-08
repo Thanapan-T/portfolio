@@ -178,6 +178,7 @@
     'Interactive stage visuals': 'ภาพบนเวทีแบบมีปฏิสัมพันธ์',
     'Projected visuals for a Khon stage production. UWB tags track each performer, and TouchDesigner turns their positions into light on the floor that follows every dancer.': 'ภาพฉายสำหรับการแสดงโขนบนเวที นักแสดงแต่ละคนติดแท็ก UWB และ TouchDesigner เปลี่ยนตำแหน่งเป็นแสงบนพื้นที่เคลื่อนตามนักแสดงทุกคน',
     'Passage Upon the Sea': 'นฤมิตรข้ามสมุทร',
+    'Up on the River': 'ตำน้ำพริกละลายแม่น้ำ',
     'Poster — fishing-tool wisdom': 'โปสเตอร์ — ภูมิปัญญาอุปกรณ์ตกปลา',
     'Identity guide': 'คู่มืออัตลักษณ์',
     'Poster — fish of the Chao Phraya estuary': 'โปสเตอร์ — ปลาปากแม่น้ำเจ้าพระยา',
