@@ -1506,3 +1506,12 @@ window.whenReelsReady = (() => {
   addEventListener('orientationchange', set);
   if (window.visualViewport) visualViewport.addEventListener('resize', set);
 })();
+
+/* Index: live Bangkok time under the location (.who-clock) */
+(() => {
+  const el = document.querySelector('.who-clock');
+  if (!el) return;
+  const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Bangkok', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+  const tick = () => { el.textContent = fmt.format(new Date()); setTimeout(tick, 1000 - Date.now() % 1000); };
+  tick();
+})();
