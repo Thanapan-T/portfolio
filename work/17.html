@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,300..700;1,100..125,300..700&family=Noto+Sans+Thai:wght@400;600&display=block" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=20261208s">
+<link rel="stylesheet" href="../styles.css?v=20261208t">
 <script>try{var g=sessionStorage.getItem("grain");if(g)document.documentElement.style.setProperty("--grain","url("+g+")")}catch(e){}try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&(sessionStorage.getItem("curtain")||!sessionStorage.getItem("introSeen")||(performance.getEntriesByType("navigation")[0]||{}).type==="reload"))document.documentElement.classList.add("curtain-on")}catch(e){}</script>
 </head>
 <body class="work-page">
@@ -47,18 +47,19 @@
       <dl class="w-meta">
         <dt><span class="l-en">Client / Partner</span><span class="l-th">ลูกค้า / ผู้ร่วมงาน</span></dt><dd><span class="l-en">Collaboration project</span><span class="l-th">โปรเจกต์ร่วมกัน</span></dd>
         <dt><span class="l-en">Team</span><span class="l-th">ทีม</span></dt><dd>Nattakit S.<br>Taechathorn M.<br>Thanapan T.</dd>
-        <dt><span class="l-en">Expertise</span><span class="l-th">ความเชี่ยวชาญ</span></dt><dd><span class="l-en">UWB position tracking, ESP32 firmware, TouchDesigner, real-time visuals, floor projection</span><span class="l-th">การติดตามตำแหน่งด้วย UWB เฟิร์มแวร์ ESP32 TouchDesigner ภาพเรียลไทม์ การฉายภาพบนพื้น</span></dd>
+        <dt><span class="l-en">Role</span><span class="l-th">บทบาท</span></dt><dd><span class="l-en">Visuals &amp; electronics</span><span class="l-th">งานภาพและงานอิเล็กทรอนิกส์</span></dd>
+        <dt><span class="l-en">Expertise</span><span class="l-th">ความเชี่ยวชาญ</span></dt><dd><span class="l-en">Electronics, UWB position tracking, ESP32 firmware, TouchDesigner, real-time visuals, floor projection</span><span class="l-th">อิเล็กทรอนิกส์ การติดตามตำแหน่งด้วย UWB เฟิร์มแวร์ ESP32 TouchDesigner ภาพเรียลไทม์ การฉายภาพบนพื้น</span></dd>
       </dl>
     </div>
     <div class="span-2 info w-text" data-notr>
       <div class="l-en">
         <p class="w-sec">Overview</p>
-        <p>Projected visuals for a Khon (Thai masked dance drama) stage production: painted scenery on the backdrop and moving water across the floor.</p>
+        <p>Projected visuals and the electronics behind them for a Khon (Thai masked dance drama) stage production: painted scenery on the backdrop and moving water across the floor.</p>
         <p>Each performer wears a small UWB tag. Four anchors around the stage track the tags live, and TouchDesigner turns their positions into light projected on the floor that follows every dancer.</p>
       </div>
       <div class="l-th">
         <p class="w-sec">Overview</p>
-        <p>ภาพฉายสำหรับการแสดงโขนบนเวที ทั้งฉากหลังที่เปลี่ยนไปตามเรื่องและผืนน้ำที่เคลื่อนไหวบนพื้นเวที</p>
+        <p>ภาพฉายและงานอิเล็กทรอนิกส์เบื้องหลังสำหรับการแสดงโขนบนเวที ทั้งฉากหลังที่เปลี่ยนไปตามเรื่องและผืนน้ำที่เคลื่อนไหวบนพื้นเวที</p>
         <p>นักแสดงแต่ละคนติดแท็ก UWB ขนาดเล็ก เสาสัญญาณสี่ตัวรอบเวทีติดตามตำแหน่งแบบสด และ TouchDesigner เปลี่ยนตำแหน่งเหล่านั้นเป็นแสงที่ฉายลงบนพื้นและเคลื่อนตามนักแสดงทุกคน</p>
       </div>
     </div>
@@ -82,11 +83,11 @@
         <p class="proc-sub">01 — Building the system</p>
         <div class="l-en">
           <p>The core of the work is the tracking system. Each performer wears a small UWB tag, and anchors around the stage measure their distance to every tag to work out where each performer is standing.</p>
-          <p>The tags and anchors are ESP32 boards with UWB modules, programmed in Arduino and housed in small cases. Each board was tested on the bench first, with its readings checked live on a laptop.</p>
+          <p>The electronics were built for the show: the tags and anchors are ESP32 boards with UWB modules, wired, programmed in Arduino and housed in small cases. Each board was tested on the bench first, with its readings checked live on a laptop.</p>
         </div>
         <div class="l-th">
           <p>หัวใจของงานนี้คือระบบติดตามตำแหน่ง นักแสดงแต่ละคนติดแท็ก UWB ขนาดเล็ก และเสาสัญญาณรอบเวทีจะวัดระยะถึงแท็กแต่ละตัวเพื่อหาตำแหน่งที่นักแสดงยืนอยู่</p>
-          <p>แท็กและเสาสัญญาณเป็นบอร์ด ESP32 พร้อมโมดูล UWB ที่เขียนโปรแกรมด้วย Arduino และบรรจุในกล่องขนาดเล็ก บอร์ดแต่ละตัวถูกทดสอบบนโต๊ะก่อน พร้อมตรวจค่าที่อ่านได้แบบสดบนแล็ปท็อป</p>
+          <p>งานอิเล็กทรอนิกส์สร้างขึ้นเองสำหรับการแสดงนี้ แท็กและเสาสัญญาณเป็นบอร์ด ESP32 พร้อมโมดูล UWB ที่ต่อวงจรและเขียนโปรแกรมด้วย Arduino และบรรจุในกล่องขนาดเล็ก บอร์ดแต่ละตัวถูกทดสอบบนโต๊ะก่อน พร้อมตรวจค่าที่อ่านได้แบบสดบนแล็ปท็อป</p>
         </div>
       </div>
       <div class="grid proc-grid" style="--columns:3">
@@ -271,7 +272,7 @@
 </div>
 
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="../i18n.js?v=20261208s"></script>
-<script src="../site.js?v=20261208s"></script>
+<script src="../i18n.js?v=20261208t"></script>
+<script src="../site.js?v=20261208t"></script>
 </body>
 </html>

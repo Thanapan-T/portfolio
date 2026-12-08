@@ -176,7 +176,7 @@
     'Fire scene — video': 'ฉากไฟ — วิดีโอ',
     'Whole stage — video': 'มุมมองทั้งเวที — วิดีโอ',
     'Interactive stage visuals': 'ภาพบนเวทีแบบมีปฏิสัมพันธ์',
-    'Projected visuals for a Khon stage production. UWB tags track each performer, and TouchDesigner turns their positions into light on the floor that follows every dancer.': 'ภาพฉายสำหรับการแสดงโขนบนเวที นักแสดงแต่ละคนติดแท็ก UWB และ TouchDesigner เปลี่ยนตำแหน่งเป็นแสงบนพื้นที่เคลื่อนตามนักแสดงทุกคน',
+    'Projected visuals and electronics for a Khon stage production. Custom-built UWB tags track each performer, and TouchDesigner turns their positions into light on the floor that follows every dancer.': 'ภาพฉายและงานอิเล็กทรอนิกส์สำหรับการแสดงโขนบนเวที แท็ก UWB ที่สร้างขึ้นเองติดตามนักแสดงแต่ละคน และ TouchDesigner เปลี่ยนตำแหน่งเป็นแสงบนพื้นที่เคลื่อนตามนักแสดงทุกคน',
     'Passage Upon the Sea': 'นฤมิตรข้ามสมุทร',
     'Up on the River': 'ตำน้ำพริกละลายแม่น้ำ',
     'Poster — fishing-tool wisdom': 'โปสเตอร์ — ภูมิปัญญาอุปกรณ์ตกปลา',
