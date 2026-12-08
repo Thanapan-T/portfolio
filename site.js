@@ -1072,6 +1072,12 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
       img.setAttribute('src', a.dataset.image);
       if (a.dataset.pos) img.style.objectPosition = a.dataset.pos;
       list = [build(img)];
+    } else if (a.dataset.images) {              /* several photos of the work */
+      list = a.dataset.images.trim().split(/\s+/).map(src => {
+        const img = document.createElement('img');
+        img.setAttribute('src', src);
+        return build(img);
+      });
     } else if (a.dataset.videos) {              /* every video of the work (more than its card shows) */
       list = a.dataset.videos.trim().split(/\s+/).map(src => {
         const v = document.createElement('video');
@@ -1191,18 +1197,25 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
     const m = document.createElement('span'); m.className = 'rc-meta'; m.textContent = meta ? meta.textContent.trim() : '';
     c.cap.append(n, m);
   };
-  const step = c => {
-    if (!c.order.length || c.i >= c.order.length) {
-      const last = c.now;
-      c.order = shuffle(c.links.slice());
-      if (c.order.length > 1 && c.order[0] === last) c.order.push(c.order.shift());   /* never the same work twice in a row */
-      c.i = 0;
+  /* one round = every clip of every work in the category, once each, in a
+     random order with no work twice in a row (nor across two rounds) */
+  const round = (c, last) => {
+    const pool = shuffle(c.links.flatMap(a => { const t = target(a); return t ? t.list.map((_, k) => ({ a, k })) : []; }));
+    const out = [];
+    let prev = last;
+    while (pool.length) {
+      let j = pool.findIndex(e => e.a !== prev);
+      if (j < 0) j = 0;                         /* only one work left: it has to repeat */
+      const e = pool.splice(j, 1)[0];
+      out.push(e); prev = e.a;
     }
-    const a = c.order[c.i++];
-    const t = target(a);
-    const first = t && t.list.length > 1 ? Math.floor(Math.random() * t.list.length) : 0;
+    return out;
+  };
+  const step = c => {
+    if (!c.order.length || c.i >= c.order.length) { c.order = round(c, c.now); c.i = 0; }
+    const { a, k } = c.order[c.i++];
     c.now = a;
-    open(a, first);
+    open(a, k);
     caption(c, a);
     c.cap.classList.remove('show'); void c.cap.offsetWidth; c.cap.classList.add('show');
   };
@@ -1255,7 +1268,7 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
     later(c, () => {
       const stills = c.stills && c.stills.length ? c.stills : stillsOf(c);
       let k = 0;
-      const cut = () => { c.flash.src = stills[k++ % stills.length]; c.flash.classList.add('on'); };
+      const cut = () => { if (k >= stills.length) return; c.flash.src = stills[k++]; c.flash.classList.add('on'); };   /* each still once, then hold */
       cut();
       c.flashTimer = setInterval(cut, FLASH);
       c.wipe.classList.add('out');
@@ -1272,7 +1285,7 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
       if (c.head) c.head.classList.remove('intro-on');   /* the heading comes back, the work names under it */
       later(c, () => c.title.classList.add('done'), 900);
       c.timer = setInterval(() => step(c), STEP);
-    }, typed + WIPE + CUTS * FLASH);
+    }, typed + WIPE + Math.min(CUTS, (c.stills || stillsOf(c)).length) * FLASH);
   };
   const start = c => {
     if (c.active) return;
