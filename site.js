@@ -1137,7 +1137,7 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
 
   /* No lists (.no-lists): pointing at a category shuffles through its works
      like reels: quick cuts in a random order, one clip or picture of each
-     work, its name at the bottom; a click opens the work on screen. Leaving
+     work, its name under the category title; a click opens the work on screen. Leaving
      the column goes back to the slow showreel. */
   if (!landing.classList.contains('no-lists') || !matchMedia('(hover: hover)').matches) return;
   const STEP = 2400;                            /* ms per work */
@@ -1149,7 +1149,8 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
     const cap = document.createElement('div');
     cap.className = 'reel-cap';
     cap.dataset.notr = '';
-    reel.appendChild(cap);
+    /* the name sits right under the category title */
+    (landing.querySelector(`.band-head.${key}`) || reel).appendChild(cap);
     return { key, reel, links, cap, order: [], i: 0, timer: null, now: null };
   }).filter(Boolean);
   const caption = (c, a) => {
