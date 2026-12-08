@@ -91,15 +91,15 @@ window.curtainDone = (() => {
     } else {                                       /* opening sequence: letters rise in */
       const chars = fill('Thanapan Tiratatri', true);
       if (document.fonts) await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 700))]);
-      await run(chars, [{ transform: 'translateY(110%)' }, { transform: 'none' }], { duration: 450, easing: EASE_OUT, delay: 30 }, 14);
-      await new Promise(r => setTimeout(r, 120));
+      await run(chars, [{ transform: 'translateY(110%)' }, { transform: 'none' }], { duration: 600, easing: EASE_OUT, delay: 50 }, 18);
+      await new Promise(r => setTimeout(r, 200));
     }
     await reelsLoaded();
     const chars = [...line.children];
     const quick = label === '-';                   /* opening a work page: a quicker plain slide */
-    run(chars, [{ transform: 'none' }, { transform: 'translateY(-110%)' }], { duration: 300, easing: 'cubic-bezier(.55, 0, .75, .2)' }, 8);
+    run(chars, [{ transform: 'none' }, { transform: 'translateY(-110%)' }], { duration: 400, easing: 'cubic-bezier(.55, 0, .75, .2)' }, 10);
     await curtain.animate([{ transform: 'none' }, { transform: 'translateY(-100%)' }],
-      { duration: quick ? 320 : 480, easing: EASE_IO, delay: quick ? 20 : 60, fill: 'both' }).finished;
+      { duration: quick ? 400 : 700, easing: EASE_IO, delay: quick ? 30 : 120, fill: 'both' }).finished;
     curtain.remove();
   };
 
@@ -126,10 +126,10 @@ window.curtainDone = (() => {
     chars.forEach(c => (c.style.transform = 'translateY(110%)'));
     document.body.appendChild(curtain);
     const go = () => { location.href = a.href; };
-    curtain.animate([{ transform: 'translateY(100%)' }, { transform: 'none' }], { duration: label ? 400 : 280, easing: EASE_IO, fill: 'both' })
-      .finished.then(() => run(chars, [{ transform: 'translateY(110%)' }, { transform: 'none' }], { duration: 300, easing: EASE_OUT }, 18))
+    curtain.animate([{ transform: 'translateY(100%)' }, { transform: 'none' }], { duration: label ? 550 : 340, easing: EASE_IO, fill: 'both' })
+      .finished.then(() => run(chars, [{ transform: 'translateY(110%)' }, { transform: 'none' }], { duration: 400, easing: EASE_OUT }, 25))
       .then(go);
-    setTimeout(go, label ? 1100 : 700);   /* safety if animations stall */
+    setTimeout(go, label ? 1500 : 900);   /* safety if animations stall */
   }, true);
 
   /* back/forward cache: never come back to a closed curtain */
@@ -814,7 +814,7 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
     if (v.preload === 'none') v.preload = 'auto';
     if (v.readyState === 0 && v.networkState !== 2) v.load();
     v.addEventListener('loadeddata', res, { once: true });
-    setTimeout(res, 300);
+    setTimeout(res, 600);
   });
   const io = new IntersectionObserver(entries => entries.forEach(e => {
     if (!e.isIntersecting) return;
