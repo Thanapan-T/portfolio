@@ -385,9 +385,9 @@
 
   /* TH / EN changes only the descriptions of the works (the index project
      texts here; the work pages swap their .l-en / .l-th description blocks in
-     CSS) and the bio on the About page. Titles, headings, labels, captions and
-     buttons stay in English. */
-  const DESC = '.project .info, .about-page .bio';
+     CSS), the bio on the About page and the role in the top bar. Titles,
+     headings, labels, captions and buttons stay in English. */
+  const DESC = '.project .info, .about-page .bio, .site-nav .role';
   const NOT_DESC = '.kind, .w-sec, h1, h2, h3, dt, dd, .caption, figcaption';
   const isDesc = n => { const el = n.parentElement; return !!(el && el.closest(DESC) && !el.closest(NOT_DESC)); };
   const apply = () => {
