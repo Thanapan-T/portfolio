@@ -2058,3 +2058,12 @@ html:not([lang="th"]) .work-page #work .proc-text > .l-th { display: none; }
 /* the category heading steps aside while its name writes itself in the middle */
 .landing .band-head h2 { transition: opacity .25s ease, transform .25s ease; }
 .landing .band-head.intro-on h2 { opacity: 0; transform: translateY(-.4em); }
+/* film grain over the intro (the curtain's --grain tile, flickering the same
+   way): on the swipe panel, the written name and the fast shuffle */
+.landing .reel > .reel-title { overflow: hidden; }
+.landing .reel.shuffling > .reel-title:not(.gone)::after {
+  content: ""; position: absolute; inset: -15%; z-index: -1;
+  background-image: var(--grain, none);
+  opacity: .22; pointer-events: none;
+  animation: grain .6s steps(6) infinite;
+}
