@@ -2088,3 +2088,6 @@ html:not([lang="th"]) .work-page #work .proc-text > .l-th { display: none; }
 /* Index: location and live Bangkok time above About */
 .landing .who .who-loc { margin: 0 0 .9rem; font-size: var(--t-label); text-transform: uppercase; letter-spacing: .07em; line-height: 1.6; color: var(--swatch-4); }
 .landing .who .who-clock { font-variant-numeric: tabular-nums; color: var(--swatch-2); }
+
+/* Index: project descriptions a step smaller than body text */
+body:not(.work-page) .project .info p { font-size: .9rem; }
