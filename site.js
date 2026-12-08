@@ -572,6 +572,14 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
       if (first) smoothScrollTo(first);
     }
   }));
+  /* a category is picked: a click anywhere else on the landing (outside the
+     three categories, links and buttons) puts it back to the default view */
+  const landing = document.querySelector('.landing');
+  if (landing) landing.addEventListener('click', e => {
+    if (!document.body.dataset.filter) return;
+    if (e.target.closest('[data-pick], .band-head, .band, .reel, a, button')) return;
+    set('all');
+  });
 })();
 
 /* Index landing: each category's works list scrolls as a slow vertical
@@ -920,6 +928,7 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
     if (t.closest('img.zoomable')) return 'Enlarge';
     if (t.closest('.lang-toggle')) return 'Switch language';
     if (t.closest('.reel.shuffling')) return 'View project';
+    if (document.body.dataset.filter && t.closest('.landing') && !t.closest('[data-pick], .band-head, .band, .reel, a, button')) return 'Show all';
     if (t.closest('.reel[data-pick], .pick')) return 'View category';
     const a = t.closest('a[href], button');
     if (!a) return '';
