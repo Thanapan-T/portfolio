@@ -2093,6 +2093,6 @@ html:not([lang="th"]) .work-page #work .proc-text > .l-th { display: none; }
 body:not(.work-page) .project .info p { font-size: .9rem; }
 
 /* Index: each work's expertise under its description */
-body:not(.work-page) .project .info .ix-exp { margin: 1.4rem 0 0; }
-body:not(.work-page) .project .info .ix-exp dt { font-size: var(--t-label); text-transform: uppercase; letter-spacing: .07em; color: var(--swatch-4); margin: 0 0 .35rem; }
+body:not(.work-page) .project .info .ix-exp { margin: 2.8rem 0 0; padding: 1.1rem 0 1.2rem; border-top: 1px solid var(--swatch-5); border-bottom: 1px solid var(--swatch-5); }   /* its own section, a step below the text */
+body:not(.work-page) .project .info .ix-exp dt { font-size: var(--t-label); text-transform: uppercase; letter-spacing: .07em; color: var(--swatch-4); margin: 0 0 .6rem; }
 body:not(.work-page) .project .info .ix-exp dd { margin: 0; font-size: .9rem; font-weight: 500; line-height: 1.6; text-transform: none; letter-spacing: 0; color: var(--swatch-2); }
