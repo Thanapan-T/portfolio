@@ -228,17 +228,17 @@
 
     // ---- descriptions
     'An exhibition pavilion where the old does not leave and the new does not run away.':
-      'พาวิลเลียนนิทรรศการที่ของเก่าไม่จากไป และของใหม่ก็ไม่หนีหาย',
+      'นิทรรศการเก่าไม่ไปใหม่ไม่หนี (Past Forward) จะพาไปพบกับการสร้างสรรค์ความเป็นไปได้ในรูปแบบใหม่ ผ่านการออกแบบภายใต้แนวความคิด “Coexistence between the old & the new” ในบริบทย่านสวนหลวง-สามย่าน',
     'A scaffold-and-bamboo structure draped in fabric, holding panels and a hands-on activity table, designed as a meeting place for past and present.':
-      'โครงสร้างนั่งร้านผสมไม้ไผ่คลุมด้วยผ้า ติดแผงนิทรรศการและโต๊ะกิจกรรมให้ผู้ชมได้ลงมือทำ ออกแบบให้เป็นพื้นที่ที่อดีตและปัจจุบันได้มาพบกัน',
+      'จัดขึ้นที่ศาลเจ้าปึงเถ่ากง โครงการดราก้อนทาวน์ จัดทำขึ้นด้วยโครงสร้างนั่งร้าน ติดแผงนิทรรศการและโต๊ะกิจกรรมให้ผู้ชมได้ลงมือทำ Workshop และศึกษาเรื่องราวของชุมชนสามย่านแต่ก่อนและปัจจุบัน',
     'A light interactive installation about patience between people and nature. It looks at how rushing for more spoils the result, using the growth of fruit as a lesson: things turn out best when they are given time to grow.':
       'งานศิลปะจัดวางแสงแบบอินเทอร์แอคทีฟ ว่าด้วยความอดทนระหว่างคนกับธรรมชาติ ผลงานใช้การเติบโตของผลไม้สะท้อนว่า ความใจร้อนอยากได้มากเกินไปมักทำให้ผลลัพธ์เสียไป และทุกสิ่งจะออกมาดีที่สุดเมื่อได้รับเวลาให้เติบโต',
     'Light and sound mark each stage of growth. When visitors step too close, the growth stops; when they step back, it starts again. Rushing nature does harm, while patience lets life flourish.':
       'แสงและเสียงบอกเล่าการเติบโตในแต่ละช่วง เมื่อผู้ชมเดินเข้าใกล้เกินไป การเติบโตจะหยุดลง และเมื่อถอยออกมา ก็จะกลับมาเติบโตอีกครั้ง การเร่งธรรมชาติมีแต่จะเกิดผลเสีย ขณะที่ความอดทนทำให้ชีวิตงอกงาม',
     'An interactive media installation exploring impermanence, human effort and natural erosion, based on the Thai idiom “น้ำหยดลงหินทุกวัน หินมันยังกร่อน”.':
-      'งานศิลปะจัดวางสื่อแบบอินเทอร์แอคทีฟ ที่สำรวจความไม่เที่ยง ความพยายามของมนุษย์ และการกัดกร่อนตามธรรมชาติ โดยตั้งต้นจากสำนวนไทย “น้ำหยดลงหินทุกวัน หินมันยังกร่อน”',
+      'งาน interactive เกี่ยวกับความพยายามของมนุษย์และความไม่แน่นอน จากสำนวนไทย “น้ำหยดลงหินทุกวัน หินมันยังกร่อน”',
     'A constant stream of water droplets strikes an electronic sensor, driving real-time visuals that shift continuously and mirror gradual decay. Spectators can intervene to stop the flow and shield the sculpture from erosion, but the system always resumes its cycle.':
-      'หยดน้ำที่ตกกระทบเซนเซอร์ไม่หยุด ขับเคลื่อนภาพแบบเรียลไทม์ที่แปรเปลี่ยนอยู่ตลอดเวลา สะท้อนการผุกร่อนที่ค่อย ๆ เกิดขึ้น ผู้ชมสามารถเข้าไปหยุดหยดน้ำเพื่อปกป้องประติมากรรมจากการกัดกร่อนได้ แต่สุดท้ายระบบก็จะกลับมาวนซ้ำเสมอ',
+      'หยดน้ำที่ตกกระทบเซนเซอร์ไม่หยุด ขับเคลื่อนภาพแบบเรียลไทม์ที่แปรเปลี่ยนอยู่ตลอดเวลา สะท้อนการผุกร่อนที่ค่อย ๆ เกิดขึ้น ผู้ชมสามารถเข้าไปหยุดหยดน้ำเพื่อปกป้องประติมากรรมจากการกัดกร่อนได้ แต่สุดท้ายระบบก็จะกลับมาวนซ้ำเสมอ เมื่อผู้ชมเดินจากไปจากห้อง ๆ นั้น',
     'A constant stream of water droplets strikes an electronic sensor, driving real-time visuals that shift continuously and mirror gradual decay. Spectators can intervene to stop the flow and shield the sculpture from erosion, but the system always resumes its cycle, revealing how transient human intervention is against time and natural process.':
       'หยดน้ำที่ตกกระทบเซนเซอร์ไม่หยุด ขับเคลื่อนภาพแบบเรียลไทม์ที่แปรเปลี่ยนอยู่ตลอดเวลา สะท้อนการผุกร่อนที่ค่อย ๆ เกิดขึ้น ผู้ชมสามารถเข้าไปหยุดหยดน้ำเพื่อปกป้องประติมากรรมจากการกัดกร่อนได้ แต่สุดท้ายระบบก็จะกลับมาวนซ้ำเสมอ เผยให้เห็นว่าการแทรกแซงของมนุษย์เป็นเพียงสิ่งชั่วคราว เมื่อเทียบกับกาลเวลาและธรรมชาติ',
     'Physical computing, sensor integration, creative coding, real-time visuals, spatial design':
@@ -246,23 +246,23 @@
     'A diorama and light-driven materials installation inspired by the shifting landscape and ecological narrative of the Rio Tinto.':
       'งานศิลปะจัดวางในรูปแบบไดโอรามาที่ใช้วัสดุและแสงเป็นหัวใจ ได้แรงบันดาลใจจากภูมิทัศน์ที่เปลี่ยนแปลงไปและเรื่องราวทางนิเวศของแม่น้ำ Rio Tinto',
     'The work traces water moving from murky translucency to luminous purity, a symbol of “stop and change”, reminding us that purity is only achieved through deliberate effort and creative reimagination.':
-      'ผลงานพาสายน้ำเดินทางจากความขุ่นมัวไปสู่ความใสกระจ่าง เป็นสัญลักษณ์ของ “หยุดและเปลี่ยน” ที่ย้ำเตือนว่าความบริสุทธิ์จะเกิดขึ้นได้ก็ต่อเมื่อเราตั้งใจลงมือ และกล้าคิดใหม่อย่างสร้างสรรค์',
+      'ผลงานเป็นตัวแทนของแม่น้ำที่ไล่ไปจากความขุ่นมัวไปสู่ความใส เป็นสัญลักษณ์ของ “หยุดและเปลี่ยน” ที่ย้ำเตือนว่าความบริสุทธิ์จะเกิดขึ้นได้ก็ต่อเมื่อเราตั้งใจลงมือ และไม่ตำน้ำพริกละลายแม่น้ำ',
     'The work traces water moving from murky translucency to luminous purity. Designed as a point of pause, it asks the audience to recognise that purity, environmental or conceptual, never happens passively: it is a symbol of “stop and change”, achieved only through deliberate effort and creative reimagination.':
       'ผลงานพาสายน้ำเดินทางจากความขุ่นมัวไปสู่ความใสกระจ่าง ออกแบบให้เป็นจุดที่ชวนผู้ชมหยุดคิด และตระหนักว่าความบริสุทธิ์ ไม่ว่าจะในสิ่งแวดล้อมหรือในความคิด ไม่เคยเกิดขึ้นได้เอง แต่เป็นสัญลักษณ์ของ “หยุดและเปลี่ยน” ที่ต้องอาศัยความตั้งใจและการคิดใหม่อย่างสร้างสรรค์',
     'Spatial crafting, material experimentation, lighting & diffusion, environmental storytelling':
       'งานสร้างพื้นที่ การทดลองวัสดุ แสงและการกระจายแสง การเล่าเรื่องสิ่งแวดล้อม',
     'An unofficial audio-reactive tour poster for Creepy Nuts’ 2026 Asia Tour.':
-      'โปสเตอร์ทัวร์ Creepy Nuts 2026 Asia Tour แบบเคลื่อนไหวตามเสียงเพลง (ไม่เป็นทางการ)',
+      'โปสเตอร์ทัวร์ Creepy Nuts 2026 Asia Tour แบบเคลื่อนไหวตามเสียงเพลง',
     'The poster breathes with the music: a curved wall of speakers, striped light and red type pulse, warp and glitch in time with the track, turning a static tour announcement into a moving visual.':
       'โปสเตอร์ที่หายใจไปพร้อมกับดนตรี กำแพงลำโพงโค้ง แสงเป็นริ้ว และตัวอักษรสีแดง ต่างเต้น บิดเบี้ยว และกลิตช์ไปตามจังหวะเพลง เปลี่ยนประกาศทัวร์ที่เคยนิ่ง ๆ ให้กลายเป็นภาพเคลื่อนไหว',
     'Two pieces for the Freshmen Night 2026 concert, under the theme “รับเพื่อนก้าวใหม่ Doll House”: the key visual for the whole event, and the LED stage visuals for Violette Wautier’s set.':
-      'ผลงานสองชิ้นสำหรับคอนเสิร์ต Freshmen Night 2026 ภายใต้ธีม “รับเพื่อนก้าวใหม่ Doll House” ได้แก่ คีย์วิชวลหลักของงาน และวิชวลบนจอ LED ประกอบโชว์ของ Violette Wautier',
+      'ผลงานสำหรับคอนเสิร์ตรับเพื่อนก้าวใหม่ Freshmen Night 2026 ภายใต้ธีม Doll House รับหน้าที่เป็นผู้ผลิตคีย์วิชวลหลักของงาน และวิชวลบนจอ LED ประกอบโชว์ของ Violette Wautier ในเพลง Give up, Give in',
     'The key visual carries the event identity across the opening sequence and the ultra-wide stage screen. For Violette Wautier, drifting petal fields accompany her song “Give Up Give In” behind the performance.':
       'คีย์วิชวลถ่ายทอดอัตลักษณ์ของงานทั้งในช่วงเปิดงานและบนจอเวทีแบบอัลตราไวด์ ส่วนโชว์ของ Violette Wautier มีทุ่งกลีบดอกไม้ลอยล่องอยู่ด้านหลัง ประกอบเพลง “Give Up Give In”',
     'Real-time projected visuals for a live dub performance.':
-      'ภาพฉายแบบเรียลไทม์ประกอบการแสดงสดดนตรีดับ',
+      'ภาพฉายแบบเรียลไทม์ประกอบการแสดงสดดนตรี Dub ของพี่อาร์ต Cool dub Club',
     'Mandala-like geometry, scanned forms and generative motion built in TouchDesigner and performed live alongside the music.':
-      'ลวดลายเรขาคณิตคล้ายมันดาลา รูปทรงจากการสแกน และการเคลื่อนไหวแบบเจเนอเรทีฟ สร้างด้วย TouchDesigner และเล่นสดไปพร้อมกับดนตรี',
+      'Generative Art จาก TouchDesigner และระบบ patchdeck ที่สร้างขึ้นเพื่อ VJ',
     'Visuals for Diage club nights, wrapping the DJ booth and LED wall.':
       'ภาพสำหรับค่ำคืนของคลับ Diage ห่อหุ้มทั้งบูธดีเจและจอ LED',
     'Visuals for the DJ booth and LED wall at Diage 2026, a digital arts and electronic music festival at CLOUD 11, Bangkok (31 Oct to 1 Nov 2026).':
