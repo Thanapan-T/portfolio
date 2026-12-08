@@ -2008,7 +2008,7 @@ html:not([lang="th"]) .work-page #work .proc-text > .l-th { display: none; }
   pointer-events: none;
 }
 .landing .reel-cap.show { opacity: 1; transform: none; }
-.landing .reel-cap .rc-name { font-size: var(--t-title); font-weight: 500; line-height: 1.1; color: #fff; text-shadow: 0 1px 12px rgba(0,0,0,.5); }
+.landing .reel-cap .rc-name { font-size: 1.25rem; font-weight: 500; line-height: 1.2; color: var(--swatch-1);   /* Title size, like {Capabilities} */ text-shadow: 0 1px 12px rgba(0,0,0,.5); }
 .landing .reel-cap .rc-meta { font-size: var(--t-label); letter-spacing: .07em; text-transform: uppercase; color: var(--swatch-1); }
 /* computers: About and its icons sit higher, nearer the middle of the screen */
 @media (min-width: 901px) {
