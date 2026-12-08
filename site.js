@@ -812,14 +812,14 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
     if (v.preload === 'none') v.preload = 'auto';
     if (v.readyState === 0 && v.networkState !== 2) v.load();
     v.addEventListener('loadeddata', res, { once: true });
-    setTimeout(res, 1500);
+    setTimeout(res, 600);
   });
   const io = new IntersectionObserver(entries => entries.forEach(e => {
     if (!e.isIntersecting) return;
     io.unobserve(e.target);
     const t = e.target.querySelector('.thumb');
     ready(t.querySelector('video')).then(() => t.classList.add('in'));
-  }), { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+  }), { rootMargin: '0px 0px -3% 0px', threshold: 0.05 });
   document.querySelectorAll('.project .card').forEach(card => {
     card.querySelectorAll('.thumb').forEach((t, i) => {
       t.style.setProperty('--i', i);
