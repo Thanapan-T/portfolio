@@ -1135,10 +1135,11 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
     landing.addEventListener('mouseout', e => { const a = linkOf(e.target); if (a && !a.contains(e.relatedTarget)) close(a); });
   }
 
-  /* No lists (.no-lists): pointing at a category shuffles through its works
-     like reels: quick cuts in a random order, one clip or picture of each
-     work, its name under the category title; a click opens the work on screen. Leaving
-     the column goes back to the slow showreel. */
+  /* No lists (.no-lists): pointing at a category plays a short intro (see
+     intro below), then shuffles through its works like reels: quick cuts in
+     a random order, one clip or picture of each work, its name under the
+     category title; a click opens the work on screen. Leaving the column
+     goes back to the slow showreel. */
   if (!landing.classList.contains('no-lists') || !matchMedia('(hover: hover)').matches) return;
   const STEP = 2400;                            /* ms per work */
   const shuffle = arr => { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; };
@@ -1175,14 +1176,77 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
     caption(c, a);
     c.cap.classList.remove('show'); void c.cap.offsetWidth; c.cap.classList.add('show');
   };
+  /* entering a category plays an intro first: a panel swipes up, the
+     category's name writes itself in the middle, the panel swipes away into
+     a fast shuffle of the category's stills, then the normal shuffle */
+  const later = (c, fn, ms) => c.waits.push(setTimeout(fn, ms));
+  const stillsOf = c => {
+    const out = [];
+    c.links.forEach(a => {
+      const t = target(a);
+      (t ? t.list : []).forEach(el => out.push(el.tagName === 'VIDEO' ? el.poster : el.dataset.src));
+    });
+    c.reel.querySelectorAll(':scope > .fg').forEach(el => out.push(el.tagName === 'VIDEO' ? el.poster : el.getAttribute('src')));
+    return shuffle([...new Set(out.filter(Boolean))]);
+  };
+  cols.forEach(c => {
+    c.waits = [];
+    c.name = (landing.querySelector(`.band-head.${c.key} .brace`) || {}).textContent || '';
+    c.name = '{' + c.name.replace(/\s+/g, ' ').trim() + '}';
+    c.wipe = document.createElement('div'); c.wipe.className = 'reel-wipe';
+    c.flash = document.createElement('img'); c.flash.className = 'reel-flash'; c.flash.alt = '';
+    c.title = document.createElement('div'); c.title.className = 'reel-title'; c.title.dataset.notr = '';
+    c.reel.append(c.flash, c.wipe, c.title);
+  });
+  /* the stills load once the page has settled, so the fast shuffle never waits */
+  Promise.resolve(window.curtainDone).then(() => setTimeout(() => cols.forEach(c => { c.stills = stillsOf(c); c.stills.forEach(src => { new Image().src = src; }); }), 3000));
+  const reset = c => {
+    c.waits.forEach(clearTimeout); c.waits = [];
+    clearInterval(c.flashTimer); c.flashTimer = null;
+    c.wipe.className = 'reel-wipe';
+    c.flash.classList.remove('on');
+    c.title.className = 'reel-title';
+    c.title.textContent = '';
+  };
+  const intro = c => {
+    const WIPE = 450, FLASH = 260, CUTS = 9;
+    /* 1. swipe up */
+    void c.wipe.offsetWidth; c.wipe.classList.add('in');
+    /* 2. the name writes itself, letter by letter */
+    const chars = [...c.name].map(ch => { const sp = document.createElement('span'); sp.className = 'ch'; sp.textContent = ch; c.title.appendChild(sp); return sp; });
+    const per = Math.max(25, Math.min(60, 700 / chars.length));
+    chars.forEach((sp, k) => later(c, () => sp.classList.add('on'), WIPE * 0.6 + k * per));
+    const typed = WIPE * 0.6 + chars.length * per + 150;
+    /* 3. the panel swipes away into a fast shuffle of stills */
+    later(c, () => {
+      const stills = c.stills && c.stills.length ? c.stills : stillsOf(c);
+      let k = 0;
+      const cut = () => { c.flash.src = stills[k++ % stills.length]; c.flash.classList.add('on'); };
+      cut();
+      c.flashTimer = setInterval(cut, FLASH);
+      c.wipe.classList.add('out');
+    }, typed);
+    /* 4. back to the normal shuffle, the name fading away */
+    later(c, () => {
+      clearInterval(c.flashTimer); c.flashTimer = null;
+      c.title.classList.add('gone');
+      step(c);
+      c.flash.classList.remove('on');
+      c.timer = setInterval(() => step(c), STEP);
+    }, typed + WIPE + CUTS * FLASH);
+  };
   const start = c => {
-    if (c.timer) return;
+    if (c.active) return;
+    c.active = true;
     c.reel.classList.add('shuffling');
-    c.order = []; step(c);
-    c.timer = setInterval(() => step(c), STEP);
+    c.order = [];
+    reset(c);
+    intro(c);
   };
   const stop = c => {
-    if (!c.timer) return;
+    if (!c.active) return;
+    c.active = false;
+    reset(c);
     clearInterval(c.timer); c.timer = null;
     c.reel.classList.remove('shuffling');
     c.cap.classList.remove('show');

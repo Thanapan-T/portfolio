@@ -2021,3 +2021,37 @@ html:not([lang="th"]) .work-page #work .proc-text > .l-th { display: none; }
 @media (max-width: 900px) {
   .landing.no-lists .band-head { min-height: 56vw; }
 }
+
+/* Index landing: the intro when a category is entered (site.js): a panel
+   swipes up, the category's name writes itself in the middle, the panel
+   swipes away into a fast shuffle of stills, then the normal shuffle */
+.landing .reel > .reel-wipe {
+  position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background: #0b0b0c;
+  transform: translateY(100%);
+}
+.landing .reel > .reel-wipe.in  { transform: translateY(0);     transition: transform .45s cubic-bezier(.7, 0, .3, 1); }
+.landing .reel > .reel-wipe.out { transform: translateY(-100%); transition: transform .45s cubic-bezier(.7, 0, .3, 1); }
+.landing .reel > .reel-flash {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2;
+  opacity: 0; pointer-events: none; transition: none;   /* hard cuts */
+}
+.landing .reel > .reel-flash.on { opacity: 1 !important; }
+.landing .reel > .reel-title {
+  position: absolute; inset: 0; z-index: 4; pointer-events: none;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; align-content: center;
+  padding: 0 1.5rem; text-align: center;
+  font-size: clamp(1.8rem, 3vw, 3.2rem); font-weight: 500; line-height: 1.1; color: #fff;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, .55);
+  opacity: 1 !important; transition: opacity .35s ease;
+}
+.landing .reel > .reel-title.gone { opacity: 0 !important; }
+.landing .reel-title .ch {
+  display: inline-block; white-space: pre;
+  opacity: 0; transform: translateY(.35em);
+  transition: opacity .18s ease, transform .18s ease;
+}
+.landing .reel-title .ch.on { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .landing .reel > .reel-wipe.in, .landing .reel > .reel-wipe.out, .landing .reel-title .ch { transition: none; }
+}
