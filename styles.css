@@ -2043,9 +2043,11 @@ html:not([lang="th"]) .work-page #work .proc-text > .l-th { display: none; }
   padding: 0 1.5rem; text-align: center;
   font-size: clamp(1.8rem, 3vw, 3.2rem); font-weight: 500; line-height: 1.1; color: #fff;
   text-shadow: 0 2px 24px rgba(0, 0, 0, .55);
-  opacity: 1 !important; transition: opacity .35s ease;
+  opacity: 1 !important; transition: opacity .8s ease;
 }
 .landing .reel > .reel-title.gone { opacity: 0 !important; }
+.landing .reel > .reel-title.gone.done { visibility: hidden; }   /* faded out: stop painting the grain */
+.landing .reel > .reel-flash.leave { transition: opacity .8s ease; }   /* the fast shuffle fades into the normal one */
 .landing .reel-title .ch {
   display: inline-block; white-space: pre;
   opacity: 0; transform: translateY(.35em);
@@ -2056,12 +2058,13 @@ html:not([lang="th"]) .work-page #work .proc-text > .l-th { display: none; }
   .landing .reel > .reel-wipe.in, .landing .reel > .reel-wipe.out, .landing .reel-title .ch { transition: none; }
 }
 /* the category heading steps aside while its name writes itself in the middle */
-.landing .band-head h2 { transition: opacity .25s ease, transform .25s ease; }
+.landing .band-head h2 { transition: opacity .6s ease, transform .6s cubic-bezier(.2, .7, .2, 1); }
+.landing .band-head.intro-on h2 { transition-duration: .25s; }   /* goes quickly, comes back slowly */
 .landing .band-head.intro-on h2 { opacity: 0; transform: translateY(-.4em); }
 /* film grain over the intro (the curtain's --grain tile, flickering the same
    way): on the swipe panel, the written name and the fast shuffle */
 .landing .reel > .reel-title { overflow: hidden; }
-.landing .reel.shuffling > .reel-title:not(.gone)::after {
+.landing .reel.shuffling > .reel-title::after {
   content: ""; position: absolute; inset: -15%; z-index: -1;
   background-image: var(--grain, none);
   opacity: .22; pointer-events: none;

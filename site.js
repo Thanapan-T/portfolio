@@ -1205,7 +1205,7 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
     c.waits.forEach(clearTimeout); c.waits = [];
     clearInterval(c.flashTimer); c.flashTimer = null;
     c.wipe.className = 'reel-wipe';
-    c.flash.classList.remove('on');
+    c.flash.classList.remove('on', 'leave');
     c.title.className = 'reel-title';
     c.title.textContent = '';
     if (c.head) c.head.classList.remove('intro-on');
@@ -1233,10 +1233,14 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
     /* 4. back to the normal shuffle, the name fading away */
     later(c, () => {
       clearInterval(c.flashTimer); c.flashTimer = null;
+      /* smooth hand-over: the first work starts underneath while the fast
+         shuffle, the name and the grain fade away together */
+      step(c);
+      c.flash.classList.add('leave');
+      c.flash.classList.remove('on');
       c.title.classList.add('gone');
       if (c.head) c.head.classList.remove('intro-on');   /* the heading comes back, the work names under it */
-      step(c);
-      c.flash.classList.remove('on');
+      later(c, () => c.title.classList.add('done'), 900);
       c.timer = setInterval(() => step(c), STEP);
     }, typed + WIPE + CUTS * FLASH);
   };
