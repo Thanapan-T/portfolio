@@ -155,7 +155,7 @@ const lenis = (() => {
   /* in-page links (#project-7, Top) glide instead of jumping */
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]');
-    if (!a) return;
+    if (!a || a.closest('.quick-view')) return;   /* the viewer's Close link is not a jump to the top */
     const id = a.getAttribute('href').slice(1);
     const target = id ? document.getElementById(id) : 0;
     if (target === null) return;
@@ -545,7 +545,8 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
   document.querySelectorAll('img.zoomable').forEach(img => img.addEventListener('click', () => open(img)));
   qv.querySelector('.qv-zone.prev').addEventListener('click', () => step(-1));
   qv.querySelector('.qv-zone.next').addEventListener('click', () => step(1));
-  qv.querySelector('.qv-close').addEventListener('click', e => { e.preventDefault(); close(); });
+  /* a click anywhere closes the viewer, except the narrow strips at the sides (previous / next) */
+  qv.addEventListener('click', e => { if (e.target.closest('.qv-zone')) return; e.preventDefault(); close(); });
   document.addEventListener('keydown', e => {
     if (!qv.classList.contains('open')) return;
     if (e.key === 'Escape') close();
@@ -932,7 +933,7 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
     if (own) return own.dataset.cursor;
     if (t.closest('.qv-zone.prev')) return 'Previous';
     if (t.closest('.qv-zone.next')) return 'Next';
-    if (t.closest('.qv-close')) return 'Close';
+    if (t.closest('.quick-view')) return 'Close';
     if (t.closest('img.zoomable')) return 'Enlarge';
     if (t.closest('.lang-toggle')) return 'Switch language';
     if (t.closest('.reel.shuffling')) return 'View project';

@@ -191,7 +191,8 @@
     display: block;
   }
   .quick-view .qv-cap { color: var(--swatch-4); margin-top: .8em; text-align: center; min-height: 1.25em; }
-  .quick-view .qv-zone { position: absolute; top: 0; bottom: 0; width: 50%; }
+  .quick-view .qv-zone { position: absolute; top: 0; bottom: 0; width: 12%; z-index: 1; }   /* side strips: previous / next; a click anywhere else closes */
+  .quick-view { cursor: pointer; }
   .quick-view .qv-zone.prev { left: 0;  cursor: w-resize; }
   .quick-view .qv-zone.next { right: 0; cursor: e-resize; }
   .quick-view .qv-close {
