@@ -2076,3 +2076,10 @@ html:not([lang="th"]) .work-page #work .proc-text > .l-th { display: none; }
   text-align: center; font-size: var(--t-label); letter-spacing: .12em; text-transform: uppercase;
   color: var(--swatch-4, #8a8a8a); font-variant-numeric: tabular-nums;
 }
+
+/* Matched pairs (Diage / Yorsab): a live shot beside its render, both at one shared height;
+   site.js sets each item's share of the row (--w) from its ratio, as on phones */
+.work-page #work .grid.pairs { display: flex; flex-wrap: wrap; gap: 0 8px; align-items: flex-start; }
+.work-page #work .grid.pairs > figure { width: var(--w, calc(50% - 4px)); margin: 0 0 1.2em; }
+.work-page #work .grid.pairs > figure.m-full { width: 100%; }
+@media (max-width: 900px) { .work-page #work .grid.pairs > figure { margin: 0 0 10px; } }

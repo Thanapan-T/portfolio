@@ -191,8 +191,10 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
   document.querySelectorAll('.work-page #work .grid:not(.video-grid):not(.proc-grid)').forEach(g => {
     const figs = [...g.children].filter(f => f.matches('figure') && !f.classList.contains('hero-src'));
     if (!figs.length) return;
-    figs[0].classList.add('m-full');
-    if ((figs.length - 1) % 2 === 1) figs[figs.length - 1].classList.add('m-full');
+    /* .pairs: matched pairs from the first item, on every screen size (no lead picture) */
+    const lead = g.classList.contains('pairs') ? 0 : 1;
+    if (lead) figs[0].classList.add('m-full');
+    if ((figs.length - lead) % 2 === 1) figs[figs.length - 1].classList.add('m-full');
     /* pair the rest; each takes a share of the row in proportion to its ratio */
     const ratio = f => new Promise(res => {
       const m = f.querySelector('img, video');
@@ -204,7 +206,7 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
       im.onerror = () => res(1.5);
       im.src = src;
     });
-    const rest = figs.slice(1).filter(f => !f.classList.contains('m-full'));
+    const rest = figs.slice(lead).filter(f => !f.classList.contains('m-full'));
     for (let i = 0; i + 1 < rest.length; i += 2) {
       const a = rest[i], b = rest[i + 1];
       Promise.all([ratio(a), ratio(b)]).then(([ra, rb]) => {
