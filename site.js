@@ -56,10 +56,10 @@ window.curtainDone = (() => {
   const run = (els, kf, opt, step = 0) => Promise.all(els.map((el, i) =>
     el.animate(kf, { ...opt, delay: (opt.delay || 0) + i * step, fill: 'both' }).finished));
 
-  /* Index: the curtain stays until every showreel video can play through
-     (window.whenReelsReady, set up further down), showing how far along it
-     is; a very slow connection is let in after REELS_MAX all the same */
-  const REELS_MAX = 30000;
+  /* Index: the curtain stays until the visual each showreel box opens on is
+     ready (window.whenReelsReady, set up further down), showing how far along
+     it is; a very slow connection is let in after REELS_MAX all the same */
+  const REELS_MAX = 15000;
   const reelsLoaded = () => {
     if (!document.querySelector('.landing .reel') || !window.whenReelsReady) return null;
     const bar = document.createElement('div');
@@ -741,6 +741,9 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
           } else el.pause();
         }
       });
+      /* the next visual starts loading while this one plays, so the change never waits */
+      const nx = items[(n + 1) % items.length];
+      if (visible && nx && nx.tagName === 'VIDEO' && !nx.getAttribute('src') && nx.dataset.src) { nx.preload = 'auto'; nx.src = nx.dataset.src; }
     };
     const start = () => {
       if (timer || still) return;
@@ -1153,10 +1156,6 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
       else new Image().src = el.dataset.src;
     });
   }, 2500));
-  /* every hover preview's videos (the very elements that play later), for the loading wait */
-  window.previewVideos = () => [...landing.querySelectorAll('.entry a[href^="#project-"]')]
-    .flatMap(a => { const t = target(a); return t ? t.list : []; })
-    .filter(el => el.tagName === 'VIDEO');
   if (landing.querySelector('.band.carousel')) {
     landing.addEventListener('carousel-focus', e => open(e.target));
     landing.addEventListener('carousel-blur', e => close(e.target));
@@ -1315,29 +1314,34 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
   }, true));
 })();
 
-/* Index: load the showreels before the curtain lifts. The showreel boxes'
-   videos and (computers) every hover preview's videos start loading at once,
-   the same elements that play later, so nothing is fetched twice; the
-   promise settles once each one can play through (or failed). */
+/* Index: before the curtain lifts, load only what shows first: the visual
+   each showreel box opens on (the reel code has marked it .on). A video
+   counts once it can play through, a picture once it has loaded. Everything
+   else (the next visuals, the hover previews) loads after, as it is needed. */
 window.whenReelsReady = (() => {
   let ready = null;
   return onProgress => {
     if (ready) return ready;
-    const boxes = [...document.querySelectorAll('.landing .reel > video')];
-    const previews = matchMedia('(hover: hover)').matches && window.previewVideos ? window.previewVideos() : [];
-    const vids = [...new Set([...boxes, ...previews])];
+    const first = [...document.querySelectorAll('.landing .reel > .fg.on')];
     let n = 0;
-    const tick = () => { n++; if (onProgress) onProgress(n / vids.length); };
-    ready = Promise.all(vids.map(v => new Promise(res => {
+    const tick = () => { n++; if (onProgress) onProgress(n / first.length); };
+    ready = Promise.all(first.map(el => new Promise(res => {
       const ok = () => { tick(); res(); };
-      if (v.readyState >= 4) return ok();
-      v.addEventListener('canplaythrough', ok, { once: true });
-      v.addEventListener('error', ok, { once: true });
-      v.preload = 'auto';
-      if (!v.getAttribute('src') && v.dataset.src) v.src = v.dataset.src;
-      else v.load();
+      if (el.tagName === 'VIDEO') {
+        if (el.readyState >= 4) return ok();
+        el.addEventListener('canplaythrough', ok, { once: true });
+        el.addEventListener('error', ok, { once: true });
+        el.preload = 'auto';
+        if (!el.getAttribute('src') && el.dataset.src) el.src = el.dataset.src;
+        else el.load();
+      } else {
+        el.loading = 'eager';
+        if (el.complete && el.naturalWidth) return ok();
+        el.addEventListener('load', ok, { once: true });
+        el.addEventListener('error', ok, { once: true });
+      }
     })));
-    if (!vids.length && onProgress) onProgress(1);
+    if (!first.length && onProgress) onProgress(1);
     return ready;
   };
 })();
