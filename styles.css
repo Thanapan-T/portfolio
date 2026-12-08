@@ -2101,3 +2101,17 @@ body:not(.work-page) .project .info .ix-exp dd { margin: 0; font-size: .9rem; fo
 @media (max-width: 900px) {
   body .landing.lh-ease { transition: height .5s cubic-bezier(.22, 1, .36, 1); }
 }
+
+/* Phones, work pages: a pair too wide to sit side by side at a useful height runs one per row (site.js: .m-solo) */
+@media (max-width: 900px) {
+  .work-page #work .grid:not(.video-grid) > figure.m-solo { width: 100%; }
+}
+
+/* Phones, index: three-up cards in rows (site.js .m-rows): a pair shares one height,
+   anything else runs full width; each picture keeps its own shape (--nr) */
+@media (max-width: 900px) {
+  body:not(.work-page) .project .card.three.m-rows { display: flex; flex-wrap: wrap; gap: 0 8px; column-count: auto; }
+  body:not(.work-page) .project .card.three.m-rows > figure { width: var(--w, 100%); margin: 0 0 8px; }
+  body:not(.work-page) .project .card.three.m-rows .thumb img,
+  body:not(.work-page) .project .card.three.m-rows .thumb video { aspect-ratio: var(--nr) !important; width: 100%; height: auto; }
+}

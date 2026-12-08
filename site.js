@@ -195,7 +195,7 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
     const pairs = g.classList.contains('pairs');
     const lead = pairs ? 0 : 1;
     if (lead) figs[0].classList.add('m-full');
-    if (pairs) figs.forEach(f => { if (f.classList.contains('wide')) f.classList.add('m-full'); });   /* a .wide one stays full width */
+    figs.forEach(f => { if (f.classList.contains('wide')) f.classList.add('m-full'); });   /* a .wide one stays full width on phones too */
     const free = figs.slice(lead).filter(f => !f.classList.contains('m-full'));
     if (free.length % 2 === 1) free[free.length - 1].classList.add('m-full');
     /* pair the rest; each takes a share of the row in proportion to its ratio */
@@ -213,6 +213,8 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
     for (let i = 0; i + 1 < rest.length; i += 2) {
       const a = rest[i], b = rest[i + 1];
       Promise.all([ratio(a), ratio(b)]).then(([ra, rb]) => {
+        /* side by side they would be too short (wide videos and renders): one per row on phones */
+        if (ra + rb > 3.2) { a.classList.add('m-solo'); b.classList.add('m-solo'); return; }
         a.style.setProperty('--w', `calc((100% - 8px) * ${ra / (ra + rb)})`);
         b.style.setProperty('--w', `calc((100% - 8px) * ${rb / (ra + rb)})`);
       });
@@ -1525,4 +1527,46 @@ window.whenReelsReady = (() => {
   const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Bangkok', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
   const tick = () => { el.textContent = fmt.format(new Date()); setTimeout(tick, 1000 - Date.now() % 1000); };
   tick();
+})();
+
+/* Phones, index: three-up cards as rows instead of masonry columns. The first
+   picture runs full width; after it, two pictures share a row at one height when
+   that stays a useful size, otherwise (wide videos and photos) each gets the
+   full width. Shapes come from the files themselves, measured as a card nears
+   the screen (styles: .card.three.m-rows, --w, --nr). */
+(() => {
+  const cards = document.querySelectorAll('body:not(.work-page) .project .card.three');
+  if (!cards.length) return;
+  const ratio = m => new Promise(res => {
+    if (!m) return res(1.5);
+    if (m.tagName === 'IMG' && m.complete && m.naturalWidth) return res(m.naturalWidth / m.naturalHeight);
+    const src = m.tagName === 'IMG' ? (m.currentSrc || m.getAttribute('src')) : m.getAttribute('poster');
+    if (!src) return res(1.5);
+    const im = new Image();
+    im.onload = () => res(im.naturalWidth / im.naturalHeight || 1.5);
+    im.onerror = () => res(1.5);
+    im.src = src;
+  });
+  const lay = card => {
+    const figs = [...card.children].filter(f => f.matches('figure'));
+    const media = figs.map(f => f.querySelector('.thumb img, .thumb video'));
+    Promise.all(media.map(ratio)).then(rs => {
+      media.forEach((m, k) => m && m.style.setProperty('--nr', rs[k]));
+      let i = 1;
+      while (i < figs.length) {
+        if (i + 1 < figs.length && rs[i] + rs[i + 1] <= 3.2) {
+          const s = rs[i] + rs[i + 1];
+          figs[i].style.setProperty('--w', `calc((100% - 8px) * ${rs[i] / s})`);
+          figs[i + 1].style.setProperty('--w', `calc((100% - 8px) * ${rs[i + 1] / s})`);
+          i += 2;
+        } else i += 1;
+      }
+      card.classList.add('m-rows');
+    });
+  };
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target); lay(e.target);
+  }), { rootMargin: '150% 0px' });
+  cards.forEach(c => io.observe(c));
 })();
