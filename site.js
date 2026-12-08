@@ -1050,6 +1050,8 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
 (() => {
   const landing = document.querySelector('.landing');
   if (!landing || !landing.querySelector('.entry a[href^="#project-"]')) return;
+  /* where to crop a few dark, wide visuals in the tall desktop reel boxes (the lit subject sits off centre) */
+  const FOCUS = { 'media/reel/03-v1.mp4': '37% 50%', 'media/03/06.jpg': '38% 50%' };
   const light = src => {
     const m = (src || '').match(/media\/(?:web\/)?(\d+)[\/-](v\d+)\.mp4$/);
     return m ? `media/reel/${m[1]}-${m[2]}.mp4` : src;
@@ -1068,6 +1070,7 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
       if (src.style.objectPosition) el.style.objectPosition = src.style.objectPosition;
     }
     el.className = 'peek-media';
+    if (FOCUS[el.dataset.src]) el.style.setProperty('--pos-d', FOCUS[el.dataset.src]);
     return el;
   };
   const cache = new Map();                      /* "cat|#project-n" -> media list, shared by every copy of the name */

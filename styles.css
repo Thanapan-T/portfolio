@@ -2115,3 +2115,8 @@ body:not(.work-page) .project .info .ix-exp dd { margin: 0; font-size: .9rem; fo
   body:not(.work-page) .project .card.three.m-rows .thumb img,
   body:not(.work-page) .project .card.three.m-rows .thumb video { aspect-ratio: var(--nr) !important; width: 100%; height: auto; }
 }
+
+/* Desktop reels: a visual can set its own crop (--pos-d) so a dark scene shows its lit subject, not an empty middle */
+@media (min-width: 901px) {
+  .landing .reel > .fg, .landing .reel > .peek-media { object-position: var(--pos-d, 50% 50%); }
+}
