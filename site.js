@@ -1197,6 +1197,7 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
     c.flash = document.createElement('img'); c.flash.className = 'reel-flash'; c.flash.alt = '';
     c.title = document.createElement('div'); c.title.className = 'reel-title'; c.title.dataset.notr = '';
     c.reel.append(c.flash, c.wipe, c.title);
+    c.head = landing.querySelector(`.band-head.${c.key}`);
   });
   /* the stills load once the page has settled, so the fast shuffle never waits */
   Promise.resolve(window.curtainDone).then(() => setTimeout(() => cols.forEach(c => { c.stills = stillsOf(c); c.stills.forEach(src => { new Image().src = src; }); }), 3000));
@@ -1207,16 +1208,19 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
     c.flash.classList.remove('on');
     c.title.className = 'reel-title';
     c.title.textContent = '';
+    if (c.head) c.head.classList.remove('intro-on');
   };
   const intro = c => {
-    const WIPE = 450, FLASH = 260, CUTS = 9;
+    const WIPE = 450, FLASH = 260, CUTS = 9, LIFT = 250;
+    /* 0. the category heading at the top goes first */
+    if (c.head) c.head.classList.add('intro-on');
     /* 1. swipe up */
-    void c.wipe.offsetWidth; c.wipe.classList.add('in');
+    later(c, () => { void c.wipe.offsetWidth; c.wipe.classList.add('in'); }, LIFT);
     /* 2. the name writes itself, letter by letter */
     const chars = [...c.name].map(ch => { const sp = document.createElement('span'); sp.className = 'ch'; sp.textContent = ch; c.title.appendChild(sp); return sp; });
     const per = Math.max(25, Math.min(60, 700 / chars.length));
-    chars.forEach((sp, k) => later(c, () => sp.classList.add('on'), WIPE * 0.6 + k * per));
-    const typed = WIPE * 0.6 + chars.length * per + 150;
+    chars.forEach((sp, k) => later(c, () => sp.classList.add('on'), LIFT + WIPE * 0.6 + k * per));
+    const typed = LIFT + WIPE * 0.6 + chars.length * per + 150;
     /* 3. the panel swipes away into a fast shuffle of stills */
     later(c, () => {
       const stills = c.stills && c.stills.length ? c.stills : stillsOf(c);
@@ -1230,6 +1234,7 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
     later(c, () => {
       clearInterval(c.flashTimer); c.flashTimer = null;
       c.title.classList.add('gone');
+      if (c.head) c.head.classList.remove('intro-on');   /* the heading comes back, the work names under it */
       step(c);
       c.flash.classList.remove('on');
       c.timer = setInterval(() => step(c), STEP);

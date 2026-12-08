@@ -2055,3 +2055,6 @@ html:not([lang="th"]) .work-page #work .proc-text > .l-th { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .landing .reel > .reel-wipe.in, .landing .reel > .reel-wipe.out, .landing .reel-title .ch { transition: none; }
 }
+/* the category heading steps aside while its name writes itself in the middle */
+.landing .band-head h2 { transition: opacity .25s ease, transform .25s ease; }
+.landing .band-head.intro-on h2 { opacity: 0; transform: translateY(-.4em); }
