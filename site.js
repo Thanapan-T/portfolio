@@ -1074,18 +1074,20 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
       img.setAttribute('src', a.dataset.image);
       if (a.dataset.pos) img.style.objectPosition = a.dataset.pos;
       list = [build(img)];
-    } else if (a.dataset.images) {              /* several photos of the work */
-      list = a.dataset.images.trim().split(/\s+/).map(src => {
-        const img = document.createElement('img');
-        img.setAttribute('src', src);
-        return build(img);
-      });
-    } else if (a.dataset.videos) {              /* every video of the work (more than its card shows) */
-      list = a.dataset.videos.trim().split(/\s+/).map(src => {
-        const v = document.createElement('video');
-        v.setAttribute('src', src); v.setAttribute('poster', src.replace(/\.mp4$/, '.jpg'));
-        return build(v);
-      });
+    } else if (a.dataset.images || a.dataset.videos) {  /* the work's videos (more than its card shows), then photos */
+      const srcs = k => (a.dataset[k] || '').trim().split(/\s+/).filter(Boolean);
+      list = [
+        ...srcs('videos').map(src => {
+          const v = document.createElement('video');
+          v.setAttribute('src', src); v.setAttribute('poster', src.replace(/\.mp4$/, '.jpg'));
+          return build(v);
+        }),
+        ...srcs('images').map(src => {
+          const img = document.createElement('img');
+          img.setAttribute('src', src);
+          return build(img);
+        })
+      ];
     } else {
       const sec = document.querySelector(a.getAttribute('href'));
       const all = sec ? [...sec.querySelectorAll('.thumb img, .thumb video')] : [];
@@ -1126,12 +1128,15 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
     const reel = cat && landing.querySelector(`.reel[data-pick="${cat}"]`);
     return reel ? { reel, list: listFor(a, cat) } : null;
   };
-  const open = (a, first = 0) => {
+  const open = (a, first = null) => {
     const t = target(a);
     if (!t || !t.list.length) return;
     const { reel, list } = t;
     const was = current.get(reel);
-    if (was && was.list === list) return;       /* already showing this work */
+    if (was && was.list === list) {             /* already showing this work: the shuffle may still ask for another shot of it */
+      if (first !== null && first !== was.k) { was.k = Math.min(first, list.length - 1); show(reel, list, was.k); }
+      return;
+    }
     if (was) show(reel, was.list, -1);
     const st = { list, k: 0 };
     current.set(reel, st);
@@ -1141,7 +1146,7 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
         if (current.get(reel) === st && m === st.k) { st.k = (st.k + 1) % list.length; show(reel, list, st.k); }
       } : null;
     });
-    st.k = Math.min(first, list.length - 1);
+    st.k = Math.min(first || 0, list.length - 1);
     show(reel, list, st.k);
   };
   const close = a => {
@@ -1203,12 +1208,18 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
      random order with no work twice in a row (nor across two rounds) */
   const round = (c, last) => {
     const pool = shuffle(c.links.flatMap(a => { const t = target(a); return t ? t.list.map((_, k) => ({ a, k })) : []; }));
+    /* each cut goes to the work with the most shots still to show (ties at random), never the one just shown,
+       so a work with many shots (Early Ripe) comes round often but evenly spread */
+    const left = new Map();
+    pool.forEach(e => left.set(e.a, (left.get(e.a) || 0) + 1));
     const out = [];
     let prev = last;
     while (pool.length) {
-      let j = pool.findIndex(e => e.a !== prev);
-      if (j < 0) j = 0;                         /* only one work left: it has to repeat */
+      let j = -1;
+      pool.forEach((e, i) => { if (e.a !== prev && (j < 0 || left.get(e.a) > left.get(pool[j].a))) j = i; });
+      if (j < 0) j = 0;                         /* only one work left: it repeats, with a different shot */
       const e = pool.splice(j, 1)[0];
+      left.set(e.a, left.get(e.a) - 1);
       out.push(e); prev = e.a;
     }
     return out;
