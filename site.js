@@ -1502,9 +1502,20 @@ window.whenReelsReady = (() => {
     landing.style.setProperty('--lh', Math.max(0, Math.round(vh - top - lb)) + 'px');
   };
   set();
-  addEventListener('resize', set);
-  addEventListener('orientationchange', set);
-  if (window.visualViewport) visualViewport.addEventListener('resize', set);
+  /* the address bar showing / hiding while scrolling changes the screen height:
+     keep the panels still then (no sudden jump); if the height really changed,
+     ease to it once the visitor is back at the very top. Rotating resizes at once. */
+  let w = innerWidth, pending = false;
+  const ease = () => { landing.classList.add('lh-ease'); set(); };
+  const onResize = () => {
+    if (innerWidth !== w) { w = innerWidth; pending = false; landing.classList.remove('lh-ease'); set(); return; }
+    if (scrollY > 4) { pending = true; return; }
+    ease();
+  };
+  addEventListener('resize', onResize);
+  addEventListener('orientationchange', onResize);
+  if (window.visualViewport) visualViewport.addEventListener('resize', onResize);
+  addEventListener('scroll', () => { if (pending && scrollY <= 4) { pending = false; ease(); } }, { passive: true });
 })();
 
 /* Index: live Bangkok time under the location (.who-clock) */
