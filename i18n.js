@@ -312,9 +312,9 @@
     // ---- about
     'Bio': 'ประวัติ',
     'A multidisciplinary designer working between installation, real-time visuals and exhibition space. The work often begins with a Thai idiom or a landscape, such as water wearing away stone, fruit picked before it ripens or a river slowly clearing, and turns it into something people can stand inside, touch or interrupt.':
-      'เป็นนักออกแบบสหสาขาที่ทำงานระหว่างอินสตอลเลชัน ภาพเรียลไทม์ และพื้นที่นิทรรศการ ผลงานมักเริ่มจากสำนวนไทยหรือภูมิทัศน์ เช่น น้ำหยดลงหิน ผลไม้ที่ถูกเด็ดก่อนสุก หรือสายน้ำที่ค่อย ๆ ใสขึ้น แล้วเปลี่ยนให้เป็นสิ่งที่ผู้คนเข้าไปยืนอยู่ภายใน สัมผัส หรือขัดขวางได้',
+      'นักออกแบบสหสาขาที่ทำงานคาบเกี่ยวระหว่างงานอินสตอลเลชัน ภาพเคลื่อนไหวแบบเรียลไทม์ และการออกแบบพื้นที่นิทรรศการ ผลงานส่วนใหญ่มักเริ่มต้นจากสำนวนไทยหรือภาพธรรมชาติใกล้ตัว อย่างน้ำหยดลงหิน ผลไม้ที่ชิงสุกก่อนห่าม หรือแม่น้ำที่ค่อย ๆ ใสขึ้น แล้วถ่ายทอดออกมาเป็นพื้นที่ที่ผู้คนเดินเข้าไปอยู่ข้างใน สัมผัส หรือเข้าไปขัดจังหวะได้',
     'Using physical computing, sensors, light, material and TouchDesigner, the work treats the audience as part of the system: their presence changes the visuals, pauses the process, or shifts the colour of a space. Alongside installation, Thanapan creates live visuals for dub and club nights, key visuals and LED stage content for concerts, and designs exhibition spaces.':
-      'ด้วยฟิสิคัลคอมพิวติง เซนเซอร์ แสง วัสดุ และ TouchDesigner ผลงานมองผู้ชมเป็นส่วนหนึ่งของระบบ การมีอยู่ของพวกเขาเปลี่ยนภาพ หยุดกระบวนการ หรือเปลี่ยนสีของพื้นที่ นอกจากอินสตอลเลชัน Thanapan ยังสร้างภาพสดสำหรับค่ำคืนดนตรีดับและคลับ คีย์วิชวลและคอนเทนต์จอ LED สำหรับคอนเสิร์ต และออกแบบพื้นที่นิทรรศการ',
+      'ผลงานใช้ฟิสิคัลคอมพิวติง เซนเซอร์ แสง วัสดุ และ TouchDesigner โดยมองผู้ชมเป็นส่วนหนึ่งของระบบ เพียงแค่มีคนเข้ามาในพื้นที่ ภาพก็เปลี่ยนไป กระบวนการอาจหยุดลงชั่วคราว หรือสีของทั้งห้องก็เปลี่ยนตาม นอกจากงานอินสตอลเลชันแล้ว ยังทำภาพสด (live visuals) ให้กับปาร์ตี้ดนตรีดับและคลับ ออกแบบคีย์วิชวลและคอนเทนต์จอ LED บนเวทีคอนเสิร์ต รวมถึงออกแบบพื้นที่นิทรรศการด้วย',
     'Space & Installation': 'พื้นที่และอินสตอลเลชัน',
     'New Media Art': 'ศิลปะสื่อใหม่',
     'Immersive Experience': 'ประสบการณ์แบบอิมเมอร์ซีฟ',
@@ -385,8 +385,9 @@
 
   /* TH / EN changes only the descriptions of the works (the index project
      texts here; the work pages swap their .l-en / .l-th description blocks in
-     CSS). Titles, headings, labels, captions and buttons stay in English. */
-  const DESC = '.project .info';
+     CSS) and the bio on the About page. Titles, headings, labels, captions and
+     buttons stay in English. */
+  const DESC = '.project .info, .about-page .bio';
   const NOT_DESC = '.kind, .w-sec, h1, h2, h3, dt, dd, .caption, figcaption';
   const isDesc = n => { const el = n.parentElement; return !!(el && el.closest(DESC) && !el.closest(NOT_DESC)); };
   const apply = () => {
