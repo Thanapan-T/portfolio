@@ -716,15 +716,13 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
   requestAnimationFrame(tick);
 })();
 
-/* Index showreels: each category box cross-fades through its visuals.
-   On arrival they open with a fast shuffle (quick cuts that slow down, like an intro),
-   then keep cycling at a lively pace */
+/* Index showreels: each category box cross-fades through its visuals,
+   all three changing together */
 (() => {
   const reels = document.querySelectorAll('.landing .reel');
   if (!reels.length) return;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const CYCLE = 5000;                                        /* ms per visual after the intro */
-  const CUTS = [500, 520, 560, 620, 700, 800, 900, 1000, 1200];   /* the intro: ~6.8 s, slowing down */
+  const CYCLE = 5000;                                        /* ms per visual */
   /* one shared clock: the three boxes always change at the same moment */
   const ticking = new Set();
   let clock = null;
@@ -732,8 +730,6 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
   const leave = f => { ticking.delete(f); if (!ticking.size) { clearInterval(clock); clock = null; } };
   reels.forEach((reel, r) => {
     const items = [...reel.children];
-    /* the intro only cuts to visuals whose picture has arrived, so no cut is ever blank */
-    const stills = items.map(el => { const im = new Image(); im.src = el.tagName === 'VIDEO' ? el.poster : el.getAttribute('src'); return im; });
     /* each visual is shown whole (contain) over a blurred copy that fills the panel */
     const backs = items.map(el => {
       el.classList.add('fg');
@@ -746,13 +742,13 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
       return bg;
     });
     let i = 0, visible = false;
-    const show = (n, quick = false) => {
+    const show = n => {
       items.forEach((el, k) => {
         const on = k === n;
         el.classList.toggle('on', on);
         backs[k].classList.toggle('on', on);
         if (el.tagName === 'VIDEO') {
-          if (on && visible) {                               /* the intro's quick cuts play their clips too */
+          if (on && visible) {
             if (!el.src && el.dataset.src) { el.preload = 'auto'; el.src = el.dataset.src; }
             el.play().catch(() => {});
             /* not ready yet: try again as soon as it can play */
@@ -762,24 +758,10 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
       });
       /* the next visual starts loading while this one plays, so the change never waits */
       const nx = items[(n + 1) % items.length];
-      if (quick) return;
       if (visible && nx && nx.tagName === 'VIDEO' && !nx.getAttribute('src') && nx.dataset.src) { nx.preload = 'auto'; nx.src = nx.dataset.src; }
     };
     const advance = () => { i = (i + 1) % items.length; show(i); };
     const start = () => { if (!still) join(advance); };
-    const intro = () => new Promise(res => {
-      if (still || items.length < 2) return res();
-      reel.classList.add('burst');
-      let s = 0;
-      const next = () => {
-        if (s >= CUTS.length) { reel.classList.remove('burst'); return res(); }
-        const pool = items.map((_, k) => k).filter(k => k !== i && stills[k].complete && stills[k].naturalWidth);
-        if (pool.length) { i = pool[Math.floor(Math.random() * pool.length)]; show(i, true); }
-        setTimeout(next, CUTS[s++]);
-      };
-      next();
-    });
-    let introDone = false;
     const stop = () => leave(advance);
     /* each box opens on a different visual */
     i = r % items.length;
@@ -788,11 +770,6 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
     Promise.resolve(window.curtainDone).then(() => new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
       if (!visible) { stop(); show(i); return; }
-      if (!introDone) {                                      /* first time in view: the intro, then the cycle */
-        introDone = true;
-        intro().then(() => { show(i); if (visible) start(); });   /* all three cut together */
-        return;
-      }
       show(i); start();
     }).observe(reel));
   });
