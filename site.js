@@ -723,8 +723,8 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
   const reels = document.querySelectorAll('.landing .reel');
   if (!reels.length) return;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const CYCLE = 3200;                                        /* ms per visual after the intro */
-  const CUTS = [200, 200, 220, 240, 270, 310, 360, 430, 520, 620];   /* the intro: ~3.4 s, slowing down */
+  const CYCLE = 5000;                                        /* ms per visual after the intro */
+  const CUTS = [500, 520, 560, 620, 700, 800, 900, 1000, 1200];   /* the intro: ~6.8 s, slowing down */
   reels.forEach((reel, r) => {
     const items = [...reel.children];
     /* the intro only cuts to visuals whose picture has arrived, so no cut is ever blank */
