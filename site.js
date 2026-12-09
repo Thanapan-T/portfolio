@@ -169,10 +169,10 @@ window.lenis = lenis;
 const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ behavior: 'smooth' });
 
 (() => {
-  /* Work pages: copy the first image/video as a hero shown above the text on phones
-     (the original stays in the gallery on desktop and is hidden on phones) */
+  /* Work pages: copy the first image/video (or the one marked data-hero) as a hero shown
+     above the text on phones (the original stays in the gallery on desktop and is hidden on phones) */
   const workCols = document.querySelector('#work > .cols-12');
-  const first = workCols && workCols.querySelector('.span-8 figure.media');
+  const first = workCols && (workCols.querySelector('.span-8 figure.media[data-hero]') || workCols.querySelector('.span-8 figure.media'));
   if (first) {
     const hero = first.cloneNode(true);
     hero.classList.add('w-hero');
