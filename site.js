@@ -716,13 +716,19 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
   requestAnimationFrame(tick);
 })();
 
-/* Index showreels: each category box cross-fades through its visuals */
+/* Index showreels: each category box cross-fades through its visuals.
+   On arrival they open with a fast shuffle (quick cuts that slow down, like an intro),
+   then keep cycling at a lively pace */
 (() => {
   const reels = document.querySelectorAll('.landing .reel');
   if (!reels.length) return;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const CYCLE = 2600;                                        /* ms per visual after the intro */
+  const CUTS = [60, 60, 60, 60, 60, 60, 70, 70, 70, 70, 80, 90, 100, 120, 140, 170, 210, 260, 320];   /* the intro: ~2 s, slowing down */
   reels.forEach((reel, r) => {
     const items = [...reel.children];
+    /* the intro only cuts to visuals whose picture has arrived, so no cut is ever blank */
+    const stills = items.map(el => { const im = new Image(); im.src = el.tagName === 'VIDEO' ? el.poster : el.getAttribute('src'); return im; });
     /* each visual is shown whole (contain) over a blurred copy that fills the panel */
     const backs = items.map(el => {
       el.classList.add('fg');
@@ -735,13 +741,13 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
       return bg;
     });
     let i = 0, timer = null, visible = false;
-    const show = n => {
+    const show = (n, quick = false) => {
       items.forEach((el, k) => {
         const on = k === n;
         el.classList.toggle('on', on);
         backs[k].classList.toggle('on', on);
         if (el.tagName === 'VIDEO') {
-          if (on && visible) {
+          if (on && visible && !quick) {
             if (!el.src && el.dataset.src) { el.preload = 'auto'; el.src = el.dataset.src; }
             el.play().catch(() => {});
             /* not ready yet: try again as soon as it can play */
@@ -751,12 +757,26 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
       });
       /* the next visual starts loading while this one plays, so the change never waits */
       const nx = items[(n + 1) % items.length];
+      if (quick) return;
       if (visible && nx && nx.tagName === 'VIDEO' && !nx.getAttribute('src') && nx.dataset.src) { nx.preload = 'auto'; nx.src = nx.dataset.src; }
     };
     const start = () => {
       if (timer || still) return;
-      timer = setInterval(() => { i = (i + 1) % items.length; show(i); }, 4000);
+      timer = setInterval(() => { i = (i + 1) % items.length; show(i); }, CYCLE);
     };
+    const intro = () => new Promise(res => {
+      if (still || items.length < 2) return res();
+      reel.classList.add('burst');
+      let s = 0;
+      const next = () => {
+        if (s >= CUTS.length) { reel.classList.remove('burst'); return res(); }
+        const pool = items.map((_, k) => k).filter(k => k !== i && stills[k].complete && stills[k].naturalWidth);
+        if (pool.length) { i = pool[Math.floor(Math.random() * pool.length)]; show(i, true); }
+        setTimeout(next, CUTS[s++]);
+      };
+      next();
+    });
+    let introDone = false;
     const stop = () => { clearInterval(timer); timer = null; };
     /* stagger the three reels so they don't change at the same moment */
     i = r % items.length;
@@ -764,7 +784,13 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
     /* wait for the curtain to lift: decoding videos under it makes the intro stutter */
     Promise.resolve(window.curtainDone).then(() => new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
-      if (visible) { show(i); setTimeout(start, r * 700); } else { stop(); show(i); }
+      if (!visible) { stop(); show(i); return; }
+      if (!introDone) {                                      /* first time in view: the intro, then the cycle */
+        introDone = true;
+        setTimeout(() => intro().then(() => { show(i); if (visible) setTimeout(start, r * 700); }), r * 120);
+        return;
+      }
+      show(i); setTimeout(start, r * 700);
     }).observe(reel));
   });
   /* a browser that refused to autoplay (iOS Low Power Mode) gets it on the first touch or scroll */

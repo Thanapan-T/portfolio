@@ -2136,3 +2136,7 @@ body:not(.work-page) .project .info .ix-exp dd { margin: 0; font-size: .9rem; fo
 
 /* Early Ripe: Outcome and Process split into small named groups; each group keeps its free grid */
 .work-page #work .er-group:not(.first) { margin-top: 2rem; }
+
+/* Index showreels: the arrival shuffle cuts hard (no cross-fade) (site.js: .burst) */
+.landing .reel.burst > img,
+.landing .reel.burst > video { transition: none !important; }
