@@ -2136,3 +2136,12 @@ body:not(.work-page) .project .info .ix-exp dd { margin: 0; font-size: .9rem; fo
 
 /* Early Ripe: Outcome and Process split into small named groups; each group keeps its free grid */
 .work-page #work .er-group:not(.first) { margin-top: 2rem; }
+
+/* Index showreels: each change swipes up — the next visual rises into place as the last one leaves (site.js) */
+.landing .reel > .swipe-in  { animation: reel-in .9s cubic-bezier(.7, 0, .3, 1) both; transition: none; }
+.landing .reel > .swipe-out { animation: reel-out .9s cubic-bezier(.7, 0, .3, 1) both; transition: none; }
+@keyframes reel-in  { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes reel-out { from { transform: translateY(0); }    to { transform: translateY(-100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .landing .reel > .swipe-in, .landing .reel > .swipe-out { animation: none; }
+}

@@ -716,13 +716,14 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
   requestAnimationFrame(tick);
 })();
 
-/* Index showreels: each category box cross-fades through its visuals,
+/* Index showreels: each category box swipes up to its next visual,
    all three changing together */
 (() => {
   const reels = document.querySelectorAll('.landing .reel');
   if (!reels.length) return;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const CYCLE = 5000;                                        /* ms per visual */
+  const SWIPE = 900;                                         /* the swipe up (styles: .swipe-in / .swipe-out) */
   /* one shared clock: the three boxes always change at the same moment */
   const ticking = new Set();
   let clock = null;
@@ -742,12 +743,20 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
       return bg;
     });
     let i = 0, visible = false;
-    const show = n => {
+    /* from: the visual showing now; given, it swipes up and away as n swipes up into place */
+    const show = (n, from = null) => {
+      const swipe = from !== null && from !== n;
       items.forEach((el, k) => {
         const on = k === n;
-        el.classList.toggle('on', on);
-        backs[k].classList.toggle('on', on);
+        const leaving = swipe && k === from;
+        [el, backs[k]].forEach(x => {
+          x.classList.remove('swipe-in', 'swipe-out');
+          if (swipe && on) { void x.offsetWidth; x.classList.add('swipe-in'); }
+          if (leaving) x.classList.add('swipe-out');
+          x.classList.toggle('on', on || leaving);
+        });
         if (el.tagName === 'VIDEO') {
+          if (leaving) return;                               /* keeps playing while it slides out */
           if (on && visible) {
             if (!el.src && el.dataset.src) { el.preload = 'auto'; el.src = el.dataset.src; }
             el.play().catch(() => {});
@@ -756,11 +765,22 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
           } else el.pause();
         }
       });
+      /* once off screen, the one that left is put away without a fade */
+      if (swipe) setTimeout(() => {
+        [items[from], backs[from]].forEach(x => {
+          if (!x.classList.contains('swipe-out')) return;
+          x.style.transition = 'none';
+          x.classList.remove('swipe-out', 'on');
+          void x.offsetWidth;
+          x.style.transition = '';
+        });
+        if (items[from].tagName === 'VIDEO' && !items[from].classList.contains('on')) items[from].pause();
+      }, SWIPE + 50);
       /* the next visual starts loading while this one plays, so the change never waits */
       const nx = items[(n + 1) % items.length];
       if (visible && nx && nx.tagName === 'VIDEO' && !nx.getAttribute('src') && nx.dataset.src) { nx.preload = 'auto'; nx.src = nx.dataset.src; }
     };
-    const advance = () => { i = (i + 1) % items.length; show(i); };
+    const advance = () => { const was = i; i = (i + 1) % items.length; show(i, was); };
     const start = () => { if (!still) join(advance); };
     const stop = () => leave(advance);
     /* each box opens on a different visual */
