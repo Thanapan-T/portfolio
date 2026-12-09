@@ -279,8 +279,6 @@
       'ภาพสำหรับค่ำคืนของคลับ Diage ห่อหุ้มทั้งบูธดีเจและจอ LED',
     'Visuals for the DJ booth and LED wall at Diage 2026, a digital arts and electronic music festival at CLOUD 11, Bangkok (31 Oct to 1 Nov 2026).':
       'วิชวลสำหรับบูธดีเจและจอ LED ในงาน Diage 2026 เทศกาลดิจิทัลอาร์ตและดนตรีอิเล็กทรอนิกส์ ณ CLOUD 11 กรุงเทพฯ (31 ต.ค. – 1 พ.ย. 2026)',
-    'Colourful bubble fields and neon line-work for Yorsab; monochrome circuitry and network textures for NVST.':
-      'ฟองสีสันสดใสเต็มฉากและลายเส้นนีออนสำหรับ Yorsab ส่วน NVST เป็นลายวงจรและเท็กซ์เจอร์เครือข่ายโทนขาวดำ',
     'Two sets of shows: colourful bubble fields and neon line-work for Yorsab, and monochrome circuitry and network textures for NVST.':
       'วิชวลสองชุดสำหรับสองโชว์ ได้แก่ ฟองสีสันสดใสเต็มฉากและลายเส้นนีออนสำหรับ Yorsab และลายวงจรกับเท็กซ์เจอร์เครือข่ายโทนขาวดำสำหรับ NVST',
     'A digital sculpture of a huntress caught mid-motion, wrapped in flowing ribbons, fabric and feathers.':
