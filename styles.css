@@ -2151,3 +2151,6 @@ body:not(.work-page) .project .info .ix-exp dd { margin: 0; font-size: .9rem; fo
 .landing .reel.reveal.in { clip-path: inset(0 0 0 0); }
 .landing .reel.reveal.in > img,
 .landing .reel.reveal.in > video { transform: none; }
+
+/* About, Software: a tool still being learned reads quieter than the name */
+.cap-group .learning { font-weight: 400; color: var(--swatch-4); }

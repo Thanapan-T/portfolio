@@ -22,6 +22,7 @@
     'Live Visuals & Stage': 'ภาพเคลื่อนไหวสดและเวที',
     'Résumé (PDF)': 'เรซูเม่ (PDF)',
     'Download PDF': 'ดาวน์โหลด PDF',
+    '(Learning)': '(กำลังเรียนรู้)',
     // ---- custom cursor labels
     'View project': 'ดูผลงาน',
     'Enlarge': 'ขยายภาพ',
