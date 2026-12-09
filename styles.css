@@ -2125,3 +2125,11 @@ body:not(.work-page) .project .info .ix-exp dd { margin: 0; font-size: .9rem; fo
 @media (max-width: 900px) {
   .work-page #work .grid.proc-grid > figure.m-stack { grid-column: 1 / -1; }
 }
+
+/* Process rows built as .pairs (Khon: pixel map + Resolume, Kinect + tag video + booth):
+   on desktop each picture takes its set share (--wd) of the row; on phones site.js pairs them */
+.work-page #work .grid.pairs.proc-pairs { margin-bottom: 3rem; }
+.work-page #work .grid.pairs.proc-pairs > figure .caption { font-size: 9px; }
+@media (min-width: 901px) {
+  .work-page #work .grid.pairs > figure[style*="--wd"] { width: var(--wd); }
+}

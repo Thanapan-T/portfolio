@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,300..700;1,100..125,300..700&family=Noto+Sans+Thai:wght@400;600&display=block" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=20261209a">
+<link rel="stylesheet" href="../styles.css?v=20261209b">
 <script>try{var g=sessionStorage.getItem("grain");if(g)document.documentElement.style.setProperty("--grain","url("+g+")")}catch(e){}try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&(sessionStorage.getItem("curtain")||!sessionStorage.getItem("introSeen")||(performance.getEntriesByType("navigation")[0]||{}).type==="reload"))document.documentElement.classList.add("curtain-on")}catch(e){}</script>
 </head>
 <body class="work-page">
@@ -123,12 +123,15 @@
           <p>TouchDesigner แปลงตำแหน่งเป็นภาพฉายบนพื้น และใช้ pixel map จัดภาพฉายบนฉากหลังและพื้นให้ตรงกับเวที</p>
         </div>
       </div>
-      <div class="grid proc-grid" style="--columns:4">
+      <div class="grid proc-grid" style="--columns:4;margin-bottom:8px">
         <figure class="media"><img class="zoomable" src="../media/17/p1.jpg" alt="3D model of the venue with the stage, truss and audience area" loading="lazy"><figcaption class="caption">3D venue plan</figcaption></figure>
         <figure class="media"><img class="zoomable" src="../media/17/p2.jpg" alt="3D model of the stage with the projection wall, truss and floor" loading="lazy"><figcaption class="caption">3D stage and truss plan</figcaption></figure>
         <figure class="media"><img class="zoomable" src="../media/17/p3.jpg" alt="Top view of the stage model showing the UWB anchor positions" loading="lazy"><figcaption class="caption">Anchor layout</figcaption></figure>
         <figure class="media"><img class="zoomable" src="../media/17/p4.jpg" alt="Stage model showing a performer tracked by an anchor" loading="lazy"><figcaption class="caption">Tracking a performer</figcaption></figure>
-        <figure class="media wide"><img class="zoomable" src="../media/17/s11.jpg" alt="Pixel map for the backdrop and floor projections" loading="lazy"><figcaption class="caption">Projection pixel map</figcaption></figure>
+      </div>
+      <div class="grid pairs proc-pairs">
+        <figure class="media" style="--wd:70%"><img class="zoomable" src="../media/17/s11.jpg" alt="Pixel map for the backdrop and floor projections" loading="lazy"><figcaption class="caption">Projection pixel map</figcaption></figure>
+        <figure class="media" style="--wd:calc(30% - 8px)"><img class="zoomable" src="../media/17/r1.jpg" alt="Resolume slice mapping the projection" loading="lazy"><figcaption class="caption">Mapping in Resolume</figcaption></figure>
       </div>
       <div class="proc-text w-text">
         <p class="proc-sub">04 — Custom show control</p>
@@ -156,9 +159,10 @@
           <p>หน้าจอติดตามแท็กเปิดไว้ข้างภาพใน TouchDesigner ตลอดการแสดง</p>
         </div>
       </div>
-      <div class="grid proc-grid" style="--columns:2">
-        <figure class="media"><img class="zoomable" src="../media/17/s6.jpg" alt="An anchor set on boxes at the edge of the stage" loading="lazy"><figcaption class="caption">Anchor at the stage edge</figcaption></figure>
-        <figure class="media"><img class="zoomable" src="../media/17/s5.jpg" alt="Control booth with monitors, a lit keyboard and a tablet" loading="lazy"><figcaption class="caption">Control booth</figcaption></figure>
+      <div class="grid pairs proc-pairs">
+        <figure class="media" style="--wd:calc((100% - 16px) * .229)"><img class="zoomable" src="../media/17/s6.jpg" alt="An anchor set on boxes at the edge of the stage" loading="lazy"><figcaption class="caption">Anchor at the stage edge</figcaption></figure>
+        <figure class="media" style="--wd:calc((100% - 16px) * .229)"><video data-autoplay muted loop playsinline preload="none" poster="../media/17/v11.jpg" src="../media/17/v11.mp4"></video><figcaption class="caption">Tag distances live in TouchDesigner</figcaption></figure>
+        <figure class="media" style="--wd:calc((100% - 16px) * .542)"><img class="zoomable" src="../media/17/s5.jpg" alt="Control booth with monitors, a lit keyboard and a tablet" loading="lazy"><figcaption class="caption">Control booth</figcaption></figure>
         <figure class="media wide"><img class="zoomable" src="../media/17/p5-raw.jpg" alt="Laptop running TouchDesigner beside the stage during the show" loading="lazy"><figcaption class="caption">TouchDesigner during the show</figcaption></figure>
       </div>
     </div>
