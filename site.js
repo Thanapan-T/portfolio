@@ -752,7 +752,7 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
         el.classList.toggle('on', on);
         backs[k].classList.toggle('on', on);
         if (el.tagName === 'VIDEO') {
-          if (on && visible && !quick) {
+          if (on && visible) {                               /* the intro's quick cuts play their clips too */
             if (!el.src && el.dataset.src) { el.preload = 'auto'; el.src = el.dataset.src; }
             el.play().catch(() => {});
             /* not ready yet: try again as soon as it can play */
