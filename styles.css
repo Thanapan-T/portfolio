@@ -2120,3 +2120,8 @@ body:not(.work-page) .project .info .ix-exp dd { margin: 0; font-size: .9rem; fo
 @media (min-width: 901px) {
   .landing .reel > .fg, .landing .reel > .peek-media { object-position: var(--pos-d, 50% 50%); }
 }
+
+/* Phones, work pages: a picture in a process grid that is too detailed to read at half width (e.g. a system diagram) gets its own row */
+@media (max-width: 900px) {
+  .work-page #work .grid.proc-grid > figure.m-stack { grid-column: 1 / -1; }
+}
