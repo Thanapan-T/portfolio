@@ -7,7 +7,7 @@
     // ---- navigation / shared
     'Works': 'ผลงาน',
     'About': 'เกี่ยวกับ',
-    'Multidisciplinary Designer': 'นักออกแบบสหสาขา',
+    'Multidisciplinary Designer': 'Multidisciplinary Designer',
     'Instagram': 'อินสตาแกรม',
     'Contact': 'ติดต่อ',
     'See more': 'ดูเพิ่มเติม',
@@ -177,7 +177,7 @@
     'Fire scene — video': 'ฉากไฟ — วิดีโอ',
     'Whole stage — video': 'มุมมองทั้งเวที — วิดีโอ',
     'Interactive stage visuals': 'ภาพบนเวทีแบบมีปฏิสัมพันธ์',
-    'Projected visuals and electronics for a Khon stage production. Custom-built UWB tags track each performer, and TouchDesigner turns their positions into light on the floor that follows every dancer.': 'ภาพฉายและระบบอิเล็กทรอนิกส์สำหรับการแสดงโขน แท็ก UWB ที่ทำขึ้นเองคอยติดตามตำแหน่งนักแสดงแต่ละคน แล้ว TouchDesigner แปลงตำแหน่งเหล่านั้นเป็นแสงบนพื้นเวทีที่เคลื่อนตามนักแสดงทุกคน',
+    'Projected visuals and electronics for a Khon stage production. Custom-built UWB tags track each performer, and TouchDesigner turns their positions into light on the floor that follows every dancer.': 'โปรเจคการแสดงโขนรูปแบบใหม่ผ่านระบบ แท็ก UWB ที่ทำขึ้นเอง เพื่อติดตามตำแหน่งนักแสดงโขนแต่ละคน เพื่อนำข้อมูลส่งต่อไปที่ TouchDesigner และแปลงตำแหน่งเป็นแสงและ Visual บนพื้นเวที เพื่อถ่ายทอดอารมณ์ความรู้สึกและนาฏยศัพท์ของตัวละครเหล่านั้น',
     'Passage Upon the Sea': 'นฤมิตรข้ามสมุทร',
     'Up on the River': 'ตำน้ำพริกละลายแม่น้ำ',
     'Poster — fishing-tool wisdom': 'โปสเตอร์ — ภูมิปัญญาอุปกรณ์ตกปลา',
@@ -245,7 +245,7 @@
     'Physical computing, sensor integration, creative coding, real-time visuals, spatial design':
       'ฟิสิคัลคอมพิวติง การใช้เซนเซอร์ ครีเอทีฟโค้ดดิง ภาพเรียลไทม์ การออกแบบพื้นที่',
     'A diorama and light-driven materials installation inspired by the shifting landscape and ecological narrative of the Rio Tinto.':
-      'งานศิลปะจัดวางในรูปแบบไดโอรามาที่ใช้วัสดุและแสงเป็นหัวใจ ได้แรงบันดาลใจจากภูมิทัศน์ที่เปลี่ยนแปลงไปและเรื่องราวทางนิเวศของแม่น้ำ Rio Tinto',
+      'งาน installation ในรูปแบบ Diorama ผ่านแรงบันดาลใจจากภูมิทัศน์ที่เปลี่ยนแปลงไปและเรื่องราวทางนิเวศของแม่น้ำ Rio Tinto',
     'The work traces water moving from murky translucency to luminous purity, a symbol of “stop and change”, reminding us that purity is only achieved through deliberate effort and creative reimagination.':
       'ผลงานเป็นตัวแทนของแม่น้ำที่ไล่ไปจากความขุ่นมัวไปสู่ความใส เป็นสัญลักษณ์ของ “หยุดและเปลี่ยน” ที่ย้ำเตือนว่าความบริสุทธิ์จะเกิดขึ้นได้ก็ต่อเมื่อเราตั้งใจลงมือ และไม่ตำน้ำพริกละลายแม่น้ำ',
     'The work traces water moving from murky translucency to luminous purity. Designed as a point of pause, it asks the audience to recognise that purity, environmental or conceptual, never happens passively: it is a symbol of “stop and change”, achieved only through deliberate effort and creative reimagination.':
@@ -253,7 +253,7 @@
     'Spatial crafting, material experimentation, lighting & diffusion, environmental storytelling':
       'งานสร้างพื้นที่ การทดลองวัสดุ แสงและการกระจายแสง การเล่าเรื่องสิ่งแวดล้อม',
     'An unofficial audio-reactive tour poster for Creepy Nuts’ 2026 Asia Tour.':
-      'โปสเตอร์ทัวร์ Creepy Nuts 2026 Asia Tour แบบเคลื่อนไหวตามเสียงเพลง',
+      'โปสเตอร์ทัวร์ Creepy Nuts 2026 Asia Tour',
     'The poster breathes with the music: a curved wall of speakers, striped light and red type pulse, warp and glitch in time with the track, turning a static tour announcement into a moving visual.':
       'โปสเตอร์ที่หายใจไปพร้อมกับดนตรี กำแพงลำโพงโค้ง แสงเป็นริ้ว และตัวอักษรสีแดง ต่างเต้น บิดเบี้ยว และกลิตช์ไปตามจังหวะเพลง เปลี่ยนประกาศทัวร์ที่เคยนิ่ง ๆ ให้กลายเป็นภาพเคลื่อนไหว',
     'Two pieces for the Freshmen Night 2026 concert, under the theme “รับเพื่อนก้าวใหม่ Doll House”: the key visual for the whole event, and the LED stage visuals for Violette Wautier’s set.':
@@ -261,9 +261,9 @@
     'The key visual carries the event identity across the opening sequence and the ultra-wide stage screen. For Violette Wautier, drifting petal fields accompany her song “Give Up Give In” behind the performance.':
       'คีย์วิชวลถ่ายทอดอัตลักษณ์ของงานทั้งในช่วงเปิดงานและบนจอเวทีแบบอัลตราไวด์ ส่วนโชว์ของ Violette Wautier มีทุ่งกลีบดอกไม้ลอยล่องอยู่ด้านหลัง ประกอบเพลง “Give Up Give In”',
     'Real-time projected visuals for a live dub performance.':
-      'ภาพฉายแบบเรียลไทม์ประกอบการแสดงสดดนตรี Dub ของพี่อาร์ต Cool dub Club',
+      'ภาพฉายแบบเรียลไทม์ประกอบการแสดงสดดนตรี Dub ของพี่อาร์ม Cool dub Club',
     'Mandala-like geometry, scanned forms and generative motion built in TouchDesigner and performed live alongside the music.':
-      'Generative Art จาก TouchDesigner และระบบ patchdeck ที่สร้างขึ้นเพื่อ VJ',
+      'Generative Art จาก TouchDesigner และระบบ patchdeck ที่สร้างขึ้นเพื่อ VJ ในงานนี้โดยเฉพาะ',
     'Visuals for Diage club nights, wrapping the DJ booth and LED wall.':
       'ภาพสำหรับค่ำคืนของคลับ Diage ห่อหุ้มทั้งบูธดีเจและจอ LED',
     'Visuals for the DJ booth and LED wall at Diage 2026, a digital arts and electronic music festival at CLOUD 11, Bangkok (31 Oct to 1 Nov 2026).':
@@ -273,11 +273,11 @@
     'Two sets of shows: colourful bubble fields and neon line-work for Yorsab, and monochrome circuitry and network textures for NVST.':
       'วิชวลสองชุดสำหรับสองโชว์ ได้แก่ ฟองสีสันสดใสเต็มฉากและลายเส้นนีออนสำหรับ Yorsab และลายวงจรกับเท็กซ์เจอร์เครือข่ายโทนขาวดำสำหรับ NVST',
     'A digital sculpture of a huntress caught mid-motion, wrapped in flowing ribbons, fabric and feathers.':
-      'ประติมากรรมดิจิทัลรูปนักล่าหญิงที่หยุดนิ่งกลางความเคลื่อนไหว ห่อหุ้มด้วยริบบิ้น ผืนผ้า และขนนกที่พลิ้วไหว',
+      'งาน Figurines ส่วนตัวที่ทำขึ้นจาก Concept ของการล่าเหยื่อ เป็นส่วนหนึ่งของ collection การจับปลา จากแรงบันดาลใจจากชาวประมงเอเชีย',
     'Sculpted as a single white figure so that form, movement and silhouette carry the piece, each ribbon and fold leading the eye through the pose.':
       'ปั้นเป็นฟิกเกอร์สีขาวล้วน เพื่อให้รูปทรง การเคลื่อนไหว และซิลูเอตเป็นตัวเล่าเรื่อง ริบบิ้นและรอยพับทุกเส้นนำสายตาไปตามท่วงท่า',
     'A series of illustrated postcards built around ribbons, wings and hearts coming undone.':
-      'ชุดโปสการ์ดภาพประกอบที่ถ่ายทอดริบบิ้น ปีก และหัวใจที่ค่อย ๆ คลายปมออก',
+      'ชุดโปสการ์ดงานส่วนตัว จากคาแรคเตอร์',
     'Each card is a small scene of figures tangled in bows, petals and pink light, painted as a set that can be collected and given.':
       'การ์ดแต่ละใบคือฉากเล็ก ๆ ของตัวละครที่พันอยู่กับโบว์ กลีบดอกไม้ และแสงสีชมพู วาดขึ้นเป็นชุดให้สะสมหรือมอบให้กัน',
     'RibbonGaze, an artist booth at Illust Fusion EXPO.':
@@ -289,11 +289,11 @@
     'The RibbonGaze motif turned into a small, light-catching object, made as a limited special alongside the illustration merchandise.':
       'หยิบลวดลาย RibbonGaze มาทำเป็นชิ้นงานเล็ก ๆ ที่รับแสงได้สวย ผลิตจำนวนจำกัดเป็นรุ่นพิเศษควบคู่กับสินค้าภาพประกอบ',
     'Lilith, a sorceress and paladin seated on her throne, sculpted in 3D from an original character sketch.':
-      'ลิลิธ จอมเวทและพาลาดินผู้ประทับบนบัลลังก์ ปั้นเป็นโมเดล 3D จากภาพสเก็ตช์ตัวละครออริจินัล',
+      'งานปั้นคาแรคเตอร์ commission figurines ด้วยโปรแกรม ZBrush',
     'A white figure wrapped in red thorns and ribbons, presented as a turntable so the throne, spear and folds can be read from every side.':
       'ฟิกเกอร์สีขาวที่พันด้วยหนามและริบบิ้นสีแดง นำเสนอแบบหมุนรอบตัว ให้เห็นบัลลังก์ หอก และรอยพับของผ้าได้ครบทุกด้าน',
     'A 3D-printed figure rising from a pile of sinking objects, marked with red paper and pins.':
-      'ฟิกเกอร์พิมพ์ 3 มิติที่โผล่ขึ้นจากกองสิ่งของที่กำลังจมลง มีกระดาษสีแดงและหมุดปักเป็นจุดสังเกต',
+      'ฟิกเกอร์พิมพ์ 3 มิติที่โผล่ขึ้นจากกองสิ่งของที่กำลังจมลง',
     'White prints of a girl, books, frames and debris are assembled on a plinth; small red notes and push-pins pick out where attention lands.':
       'งานพิมพ์สีขาวรูปเด็กผู้หญิง หนังสือ กรอบรูป และเศษซากต่าง ๆ ถูกนำมาประกอบกันบนแท่น โดยมีกระดาษโน้ตสีแดงและหมุดปักเล็ก ๆ ชี้จุดที่สายตาควรหยุดมอง',
     'An unofficial lyric video for MUQUE’s “Goodluck Havefun” (G.L.H.F).':
@@ -313,9 +313,9 @@
     // ---- about
     'Bio': 'ประวัติ',
     'A multidisciplinary designer working between installation, real-time visuals and exhibition space. The work often begins with a Thai idiom or a landscape, such as water wearing away stone, fruit picked before it ripens or a river slowly clearing, and turns it into something people can stand inside, touch or interrupt.':
-      'นักออกแบบสหสาขาที่ทำงานคาบเกี่ยวระหว่างงานอินสตอลเลชัน ภาพเคลื่อนไหวแบบเรียลไทม์ และการออกแบบพื้นที่นิทรรศการ ผลงานส่วนใหญ่มักเริ่มต้นจากสำนวนไทยหรือภาพธรรมชาติใกล้ตัว อย่างน้ำหยดลงหิน ผลไม้ที่ชิงสุกก่อนห่าม หรือแม่น้ำที่ค่อย ๆ ใสขึ้น แล้วถ่ายทอดออกมาเป็นพื้นที่ที่ผู้คนเดินเข้าไปอยู่ข้างใน สัมผัส หรือเข้าไปขัดจังหวะได้',
+      'นักออกแบบ Multidisciplinary ที่ทำงานเกี่ยวกับงาน Installation, Real-time visual และ Exhibition design ผลงานส่วนใหญ่มักเริ่มต้นจากสำนวนไทยหรือภาพธรรมชาติใกล้ตัว อย่างน้ำหยดลงหิน ชิงสุกก่อนห่าม ตำน้ำพริกละลายแม่น้ำ',
     'Using physical computing, sensors, light, material and TouchDesigner, the work treats the audience as part of the system: their presence changes the visuals, pauses the process, or shifts the colour of a space. Alongside installation, Thanapan creates live visuals for dub and club nights, key visuals and LED stage content for concerts, and designs exhibition spaces.':
-      'ผลงานใช้ฟิสิคัลคอมพิวติง เซนเซอร์ แสง วัสดุ และ TouchDesigner โดยมองผู้ชมเป็นส่วนหนึ่งของระบบ เพียงแค่มีคนเข้ามาในพื้นที่ ภาพก็เปลี่ยนไป กระบวนการอาจหยุดลงชั่วคราว หรือสีของทั้งห้องก็เปลี่ยนตาม นอกจากงานอินสตอลเลชันแล้ว ยังทำภาพสด (live visuals) ให้กับปาร์ตี้ดนตรีดับและคลับ ออกแบบคีย์วิชวลและคอนเทนต์จอ LED บนเวทีคอนเสิร์ต รวมถึงออกแบบพื้นที่นิทรรศการด้วย',
+      'ด้วยการใช้ระบบ เซนเซอร์ แสง วัสดุ และ TouchDesigner เพื่อสร้าง immersive experience ให้กับคนที่เข้ามาในพื้นที่ ให้เกิดความเปลี่ยนแปลง นอกจากงาน installation ยังสนใจการทำภาพสด (live visuals) ให้กับปาร์ตี้ดนตรีและคลับ การออกแบบคีย์วิชวลและคอนเทนต์จอ LED บนเวทีคอนเสิร์ต และการทำ Technical assistance ให้กับศิลปิน',
     'Space & Installation': 'พื้นที่และอินสตอลเลชัน',
     'New Media Art': 'ศิลปะสื่อใหม่',
     'Immersive Experience': 'ประสบการณ์แบบอิมเมอร์ซีฟ',
