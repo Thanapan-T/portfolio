@@ -725,6 +725,11 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const CYCLE = 5000;                                        /* ms per visual after the intro */
   const CUTS = [500, 520, 560, 620, 700, 800, 900, 1000, 1200];   /* the intro: ~6.8 s, slowing down */
+  /* one shared clock: the three boxes always change at the same moment */
+  const ticking = new Set();
+  let clock = null;
+  const join = f => { ticking.add(f); if (!clock) clock = setInterval(() => ticking.forEach(g => g()), CYCLE); };
+  const leave = f => { ticking.delete(f); if (!ticking.size) { clearInterval(clock); clock = null; } };
   reels.forEach((reel, r) => {
     const items = [...reel.children];
     /* the intro only cuts to visuals whose picture has arrived, so no cut is ever blank */
@@ -740,7 +745,7 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
       reel.insertBefore(bg, el);
       return bg;
     });
-    let i = 0, timer = null, visible = false;
+    let i = 0, visible = false;
     const show = (n, quick = false) => {
       items.forEach((el, k) => {
         const on = k === n;
@@ -760,10 +765,8 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
       if (quick) return;
       if (visible && nx && nx.tagName === 'VIDEO' && !nx.getAttribute('src') && nx.dataset.src) { nx.preload = 'auto'; nx.src = nx.dataset.src; }
     };
-    const start = () => {
-      if (timer || still) return;
-      timer = setInterval(() => { i = (i + 1) % items.length; show(i); }, CYCLE);
-    };
+    const advance = () => { i = (i + 1) % items.length; show(i); };
+    const start = () => { if (!still) join(advance); };
     const intro = () => new Promise(res => {
       if (still || items.length < 2) return res();
       reel.classList.add('burst');
@@ -777,8 +780,8 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
       next();
     });
     let introDone = false;
-    const stop = () => { clearInterval(timer); timer = null; };
-    /* stagger the three reels so they don't change at the same moment */
+    const stop = () => leave(advance);
+    /* each box opens on a different visual */
     i = r % items.length;
     show(i);
     /* wait for the curtain to lift: decoding videos under it makes the intro stutter */
@@ -787,10 +790,10 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
       if (!visible) { stop(); show(i); return; }
       if (!introDone) {                                      /* first time in view: the intro, then the cycle */
         introDone = true;
-        setTimeout(() => intro().then(() => { show(i); if (visible) setTimeout(start, r * 700); }), r * 120);
+        intro().then(() => { show(i); if (visible) start(); });   /* all three cut together */
         return;
       }
-      show(i); setTimeout(start, r * 700);
+      show(i); start();
     }).observe(reel));
   });
   /* a browser that refused to autoplay (iOS Low Power Mode) gets it on the first touch or scroll */
