@@ -1588,3 +1588,29 @@ window.whenReelsReady = (() => {
   }), { rootMargin: '150% 0px' });
   cards.forEach(c => io.observe(c));
 })();
+
+/* Works page (Digital Design): a thumbnail with data-cycle steps slowly through more
+   pictures of its work in a random order, with hard cuts (no fade); each one is on its
+   own beat so the grid keeps moving. It waits while pointed at, off screen, or until
+   the next picture has loaded. */
+(() => {
+  const thumbs = [...document.querySelectorAll('.works .post-thumb img[data-cycle]')];
+  if (!thumbs.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const STEP = 2600;
+  thumbs.forEach((img, n) => {
+    const list = [img.getAttribute('src'), ...img.dataset.cycle.split(/\s+/).filter(Boolean)];
+    let k = 0, vis = false, warmed = false;
+    new IntersectionObserver(([e]) => {
+      vis = e.isIntersecting;
+      if (vis && !warmed) { warmed = true; list.slice(1).forEach(src => { new Image().src = src; }); }
+    }, { rootMargin: '200px' }).observe(img);
+    setTimeout(() => setInterval(() => {
+      if (!vis || document.hidden || img.closest('.post:hover')) return;
+      let j = Math.floor(Math.random() * (list.length - 1));
+      if (j >= k) j++;                                     /* never the one showing */
+      const next = new Image();
+      next.onload = () => { k = j; img.src = list[j]; };
+      next.src = list[j];
+    }, STEP), n * 450);
+  });
+})();
