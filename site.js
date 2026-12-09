@@ -716,14 +716,13 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
   requestAnimationFrame(tick);
 })();
 
-/* Index showreels: each category box swipes up to its next visual,
+/* Index showreels: each category box cross-fades through its visuals,
    all three changing together */
 (() => {
   const reels = document.querySelectorAll('.landing .reel');
   if (!reels.length) return;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const CYCLE = 5000;                                        /* ms per visual */
-  const SWIPE = 900;                                         /* the swipe up (styles: .swipe-in / .swipe-out) */
   /* one shared clock: the three boxes always change at the same moment */
   const ticking = new Set();
   let clock = null;
@@ -743,20 +742,12 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
       return bg;
     });
     let i = 0, visible = false;
-    /* from: the visual showing now; given, it swipes up and away as n swipes up into place */
-    const show = (n, from = null) => {
-      const swipe = from !== null && from !== n;
+    const show = n => {
       items.forEach((el, k) => {
         const on = k === n;
-        const leaving = swipe && k === from;
-        [el, backs[k]].forEach(x => {
-          x.classList.remove('swipe-in', 'swipe-out');
-          if (swipe && on) { void x.offsetWidth; x.classList.add('swipe-in'); }
-          if (leaving) x.classList.add('swipe-out');
-          x.classList.toggle('on', on || leaving);
-        });
+        el.classList.toggle('on', on);
+        backs[k].classList.toggle('on', on);
         if (el.tagName === 'VIDEO') {
-          if (leaving) return;                               /* keeps playing while it slides out */
           if (on && visible) {
             if (!el.src && el.dataset.src) { el.preload = 'auto'; el.src = el.dataset.src; }
             el.play().catch(() => {});
@@ -765,22 +756,11 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
           } else el.pause();
         }
       });
-      /* once off screen, the one that left is put away without a fade */
-      if (swipe) setTimeout(() => {
-        [items[from], backs[from]].forEach(x => {
-          if (!x.classList.contains('swipe-out')) return;
-          x.style.transition = 'none';
-          x.classList.remove('swipe-out', 'on');
-          void x.offsetWidth;
-          x.style.transition = '';
-        });
-        if (items[from].tagName === 'VIDEO' && !items[from].classList.contains('on')) items[from].pause();
-      }, SWIPE + 50);
       /* the next visual starts loading while this one plays, so the change never waits */
       const nx = items[(n + 1) % items.length];
       if (visible && nx && nx.tagName === 'VIDEO' && !nx.getAttribute('src') && nx.dataset.src) { nx.preload = 'auto'; nx.src = nx.dataset.src; }
     };
-    const advance = () => { const was = i; i = (i + 1) % items.length; show(i, was); };
+    const advance = () => { i = (i + 1) % items.length; show(i); };
     const start = () => { if (!still) join(advance); };
     const stop = () => leave(advance);
     /* each box opens on a different visual */
@@ -793,6 +773,15 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
       show(i); start();
     }).observe(reel));
   });
+  /* on arrival the three columns open with the same masked slide-up as the work thumbnails
+     (styles: .reel.reveal), one just after the other; the classes go once it has played */
+  if (!still) {
+    reels.forEach((reel, r) => { reel.style.setProperty('--ri', r); reel.classList.add('reveal'); });
+    Promise.resolve(window.curtainDone).then(() => requestAnimationFrame(() => requestAnimationFrame(() => {
+      reels.forEach(reel => reel.classList.add('in'));
+      setTimeout(() => reels.forEach(reel => reel.classList.remove('reveal', 'in')), 1500);
+    })));
+  }
   /* a browser that refused to autoplay (iOS Low Power Mode) gets it on the first touch or scroll */
   const kick = () => document.querySelectorAll('.landing .reel video.on').forEach(v => { if (v.paused) v.play().catch(() => {}); });
   /* watchdog: a showreel or preview video showing on screen never stays stopped */

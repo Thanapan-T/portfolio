@@ -2137,11 +2137,17 @@ body:not(.work-page) .project .info .ix-exp dd { margin: 0; font-size: .9rem; fo
 /* Early Ripe: Outcome and Process split into small named groups; each group keeps its free grid */
 .work-page #work .er-group:not(.first) { margin-top: 2rem; }
 
-/* Index showreels: each change swipes up — the next visual rises into place as the last one leaves (site.js) */
-.landing .reel > .swipe-in  { animation: reel-in .9s cubic-bezier(.7, 0, .3, 1) both; transition: none; }
-.landing .reel > .swipe-out { animation: reel-out .9s cubic-bezier(.7, 0, .3, 1) both; transition: none; }
-@keyframes reel-in  { from { transform: translateY(100%); } to { transform: translateY(0); } }
-@keyframes reel-out { from { transform: translateY(0); }    to { transform: translateY(-100%); } }
-@media (prefers-reduced-motion: reduce) {
-  .landing .reel > .swipe-in, .landing .reel > .swipe-out { animation: none; }
+/* Index showreels: on arrival each column opens with the work thumbnails' masked slide-up —
+   the frame opens upward from its bottom edge while the visual rises into place (site.js) */
+.landing .reel.reveal {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path .7s cubic-bezier(.77, 0, .18, 1) calc(var(--ri, 0) * .12s);
 }
+.landing .reel.reveal > img,
+.landing .reel.reveal > video {
+  transform: translateY(30%);
+  transition: opacity 1.2s ease, transform .85s cubic-bezier(.22, 1, .36, 1) calc(var(--ri, 0) * .12s);
+}
+.landing .reel.reveal.in { clip-path: inset(0 0 0 0); }
+.landing .reel.reveal.in > img,
+.landing .reel.reveal.in > video { transform: none; }
