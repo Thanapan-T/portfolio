@@ -1631,9 +1631,9 @@ body.work-page .project .span-2.w-head > h2:not(.th) { font-size: clamp(1.8rem, 
 body.work-page .w-head .w-kicker { margin-bottom: 1.4rem; }
 @media (max-width: 900px) { body.work-page .project .span-2.w-head > h2:not(.th) { font-size: 2rem; } }
 /* more air in the work-page text column */
-body.work-page .w-meta { margin: 3.4rem 0 2.6rem; }
-body.work-page .w-meta dt { padding-top: 2rem; }
-body.work-page .w-meta dd { margin-top: .9rem; padding-bottom: 2rem; line-height: 1.75; }
+body.work-page .w-meta { margin: 2.8rem 0 2rem; }
+body.work-page .w-meta dt { padding-top: 1.35rem; }
+body.work-page .w-meta dd { margin-top: .6rem; padding-bottom: 1.35rem; line-height: 1.65; }
 body.work-page .project .w-text p.w-sec { margin-bottom: 1.6rem; }
 body.work-page .w-text p:not(.w-sec) { line-height: 1.9; margin: 0 0 1.8em; }
 @media (min-width: 901px) { body.work-page .w-head { padding-right: 1rem; } body.work-page .info.w-text { padding-right: 2.4rem; } }
