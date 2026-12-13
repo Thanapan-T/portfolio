@@ -967,7 +967,6 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
     const href = a.getAttribute('href') || '';
     if (href.startsWith('mailto:')) return 'Send email';
     if (/instagram\.com/.test(href)) return 'Instagram';
-    if (/youtube\.com|youtu\.be/.test(href)) return 'YouTube';
     if (href === '#' || href === '#top') return 'Back to top';
     if (a.matches('.role')) return 'All works';
     if (a.matches('.name')) return 'Home';
