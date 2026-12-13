@@ -779,7 +779,7 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
     reels.forEach((reel, r) => { reel.style.setProperty('--ri', r); reel.classList.add('reveal'); });
     Promise.resolve(window.curtainDone).then(() => requestAnimationFrame(() => requestAnimationFrame(() => {
       reels.forEach(reel => reel.classList.add('in'));
-      setTimeout(() => reels.forEach(reel => reel.classList.remove('reveal', 'in')), 1500);
+      setTimeout(() => reels.forEach(reel => reel.classList.remove('reveal', 'in')), 900);
     })));
   }
   /* a browser that refused to autoplay (iOS Low Power Mode) gets it on the first touch or scroll */
@@ -900,6 +900,7 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
       p.style.setProperty('--d', (gi * .15 + li * .07).toFixed(2) + 's');
     });
   });
+  if (document.querySelector('.landing')) return;   /* index text no longer animates: only the photos do */
   sec.classList.add('cap-anim');
   Promise.resolve(window.curtainDone).then(() => {
     const io = new IntersectionObserver(([e]) => {
@@ -1433,6 +1434,7 @@ window.whenReelsReady = (() => {
 (() => {
   const sec = document.querySelector('.see-more');
   if (!sec || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  return;   /* index text no longer animates: only the photos do */
   sec.classList.add('sm-anim');
   Promise.resolve(window.curtainDone).then(() => {
     const io = new IntersectionObserver(([e]) => {
@@ -1449,6 +1451,7 @@ window.whenReelsReady = (() => {
 (() => {
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (document.body.classList.contains('works-page')) return;   /* the Works grid has no text animation */
+  if (document.querySelector('.landing')) return;                /* the index: only its photos animate */
   const SEL = 'main h1, main h2, main h3, main p, main dt, main dd, main li, main .caption, main td, main .tags, main .kind, main .w-kicker, main .post-title, main .post-tag,' +
               'section h2, section h3, section p, section dt, section dd, section .caption, section .tags, footer p, footer li, footer .foot-bottom > *, .works-filter';
   const SKIP = '.site-nav, .site-nav-bottom, .lang-toggle, .landing .band, .band-track, .bio, .cap-list, .see-more, .curtain, .reel, figure figure';
@@ -1505,7 +1508,7 @@ window.whenReelsReady = (() => {
   landing.classList.add('m-enter');
   Promise.resolve(window.curtainDone).then(() => requestAnimationFrame(() => requestAnimationFrame(() => {
     landing.classList.add('m-enter-in');
-    setTimeout(() => landing.classList.remove('m-enter', 'm-enter-in'), 2200);
+    setTimeout(() => landing.classList.remove('m-enter', 'm-enter-in'), 1100);
   })));
 })();
 
