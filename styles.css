@@ -2179,7 +2179,10 @@ body:not(.work-page) .project .info .ix-exp dd { margin: 0; font-size: .9rem; fo
 
 /* address: in the footer it hangs under its arrow; on About the English line
    sits over the Thai one, beside the pin */
-.foot-links a.addr { padding-left: 1.15em; text-indent: -1.15em; }
+.foot-links a.addr { display: inline-flex; }          /* the arrow is its own box: every line starts where the first one does */
+.addr-lines > span, .addr-th > span { display: block; }               /* one line per part: street / area / district / province */
+.foot-links .addr-lines { line-height: 1.5; }
 .link-list a.addr-item { align-items: flex-start; }
 .link-list a.addr-item svg { margin-top: .15em; }
-.link-list .addr-th { display: block; margin-top: .35em; letter-spacing: 0; color: var(--swatch-3); }
+.link-list .addr-lines { line-height: 1.5; }
+.link-list .addr-th { display: block; margin-top: .5em; letter-spacing: 0; color: var(--swatch-3); }
