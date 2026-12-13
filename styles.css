@@ -2195,10 +2195,3 @@ body:not(.work-page) .project .info .ix-exp dd { margin: 0; font-size: .9rem; fo
   .foot-loc { grid-template-columns: 1fr; row-gap: .9rem; }
   .foot-loc > * { grid-column: 1 / -1; }
 }
-
-/* top-left link: the name on laptops, "Home" on phones */
-.site-nav .name .nm-home { display: none; }
-@media (max-width: 900px) {
-  .site-nav .name .nm-full { display: none; }
-  .site-nav .name .nm-home { display: inline; }
-}
