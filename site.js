@@ -146,7 +146,7 @@ window.curtainDone = (() => {
    or the library did not load; everything below falls back to native scroll. */
 const lenis = (() => {
   if (!window.Lenis || matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
-  const l = new Lenis({ lerp: 0.18, smoothWheel: true });   /* subtle: catches up with the wheel quickly */
+  const l = new Lenis({ lerp: 0.3, smoothWheel: true });   /* very subtle: settles almost as soon as the wheel stops */
   const raf = t => { l.raf(t); requestAnimationFrame(raf); };
   requestAnimationFrame(raf);
   /* pause while the quick view (body.no-scroll) is open */
