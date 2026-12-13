@@ -763,8 +763,8 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
     const advance = () => { i = (i + 1) % items.length; show(i); };
     const start = () => { if (!still) join(advance); };
     const stop = () => leave(advance);
-    /* each box opens on a different visual */
-    i = r % items.length;
+    /* each box opens on a different visual, unless it names its own (data-start) */
+    i = (reel.dataset.start !== undefined ? +reel.dataset.start || 0 : r) % items.length;
     show(i);
     /* wait for the curtain to lift: decoding videos under it makes the intro stutter */
     Promise.resolve(window.curtainDone).then(() => new IntersectionObserver(([e]) => {
