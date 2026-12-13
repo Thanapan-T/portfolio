@@ -2179,10 +2179,26 @@ body:not(.work-page) .project .info .ix-exp dd { margin: 0; font-size: .9rem; fo
 
 /* address: in the footer it hangs under its arrow; on About the English line
    sits over the Thai one, beside the pin */
-.foot-links a.addr { display: inline-flex; }          /* the arrow is its own box: every line starts where the first one does */
 .addr-lines > span, .addr-th > span { display: block; }               /* one line per part: street / area / district / province */
-.foot-links .addr-lines { line-height: 1.5; }
 .link-list a.addr-item { align-items: flex-start; }
 .link-list a.addr-item svg { margin-top: .15em; }
 .link-list .addr-lines { line-height: 1.5; }
 .link-list .addr-th { display: block; margin-top: .5em; letter-spacing: 0; color: var(--swatch-3); }
+
+/* footer: Location gets a row of its own under the links, on the same grid:
+   label in the name column, English under the contact links, Thai beside it */
+.foot-loc {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter);
+  align-items: start; padding: 2rem 0; border-bottom: 1px solid var(--swatch-5);
+  font-size: var(--t-body); line-height: 1.5;
+}
+.foot-label { margin: 0; grid-column: 1 / span 2; font-weight: 600; color: var(--swatch-2); }
+.foot-addr { grid-column: 3 / span 4; justify-self: start; display: inline-flex; color: var(--swatch-3); }
+.foot-addr::before { content: "\2198\FE0E\00a0"; color: var(--swatch-4); font-family: "Archivo", "Helvetica Neue", Arial, sans-serif; font-variant-emoji: text; }
+.foot-addr:hover { color: var(--swatch-1); opacity: 1; }
+.foot-addr-th { margin: 0; grid-column: 7 / span 4; color: var(--swatch-3); }
+@media (max-width: 900px) {
+  .foot-loc { grid-template-columns: 1fr; row-gap: .9rem; }
+  .foot-loc > * { grid-column: 1 / -1; }
+  .foot-addr-th { padding-left: 1.15em; }   /* lines up with the English text after its arrow */
+}
