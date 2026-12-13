@@ -912,7 +912,7 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
 })();
 
 /* Custom cursor: a dot that becomes the category icon over a work (hexagon =
-   Exhibition, circles = Live Visuals & Stage, square = Digital Design), with a
+   Exhibition, circles = Live Visuals & Audio, square = Digital Design), with a
    small label saying what a click will do. Mouse/trackpad only. */
 (() => {
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
