@@ -2176,3 +2176,10 @@ body:not(.work-page) .project .info .ix-exp dd { margin: 0; font-size: .9rem; fo
 .foot-name .name-th,
 .bio-name .name-th { display: block; margin: .3em 0 0; }
 .bio.intro .bio-name .name-th { display: block; }
+
+/* address: in the footer it hangs under its arrow; on About the English line
+   sits over the Thai one, beside the pin */
+.foot-links a.addr { padding-left: 1.15em; text-indent: -1.15em; }
+.link-list a.addr-item { align-items: flex-start; }
+.link-list a.addr-item svg { margin-top: .15em; }
+.link-list .addr-th { display: block; margin-top: .35em; letter-spacing: 0; color: var(--swatch-3); }
