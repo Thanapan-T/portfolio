@@ -1393,6 +1393,18 @@ html.curtain-on::before {
   animation: grain .6s steps(6) infinite;
 }
 html.curtain-on::before { position: fixed; z-index: 10001; }
+/* page change: the cover already carries the word the curtain arrives with
+   ({About}, {Work}…), set as data-curtain by the <head> snippet, so it doesn't
+   blink out while the next page loads. Same type as .curtain-line; kerning off
+   because there every letter is its own box. */
+html.curtain-on[data-curtain]::after {
+  content: attr(data-curtain);
+  display: flex; align-items: center; justify-content: center;
+  padding-bottom: .06em;            /* .curtain-line's uneven padding (.08em top, .14em bottom) */
+  color: #e6e6e6; font-family: var(--font); -webkit-font-smoothing: antialiased;
+  font-size: clamp(2.2rem, 6.2vw, 6.5rem); font-weight: 500; font-stretch: 112%;
+  letter-spacing: -.01em; line-height: 1; white-space: pre; font-kerning: none;
+}
 @keyframes grain {                  /* offsets stay inside the 15% overscan (11% of 1.3x = 14.3%) */
   0%   { transform: translate(0, 0); }
   17%  { transform: translate(-8%, 5%); }

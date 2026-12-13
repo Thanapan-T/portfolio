@@ -124,11 +124,15 @@ window.curtainDone = (() => {
     document.querySelectorAll('video').forEach(v => v.pause());   /* free the GPU for the slide */
     const chars = label ? fill(tr(label), false) : (line.innerHTML = '', []);
     chars.forEach(c => (c.style.transform = 'translateY(110%)'));
+    curtain.style.transform = 'translateY(100%)';   /* parked just below the screen */
     document.body.appendChild(curtain);
     const go = () => { location.href = a.href; };
-    curtain.animate([{ transform: 'translateY(100%)' }, { transform: 'none' }], { duration: label ? 550 : 340, easing: EASE_IO, fill: 'both' })
-      .finished.then(() => run(chars, [{ transform: 'translateY(110%)' }, { transform: 'none' }], { duration: 400, easing: EASE_OUT }, 25))
-      .then(go);
+    /* one still frame first, so the browser builds the curtain (and its grain layer)
+       before it moves: otherwise the slide skips its first frames */
+    requestAnimationFrame(() => requestAnimationFrame(() =>
+      curtain.animate([{ transform: 'translateY(100%)' }, { transform: 'none' }], { duration: label ? 550 : 340, easing: EASE_IO, fill: 'both' })
+        .finished.then(() => run(chars, [{ transform: 'translateY(110%)' }, { transform: 'none' }], { duration: 400, easing: EASE_OUT }, 25))
+        .then(go)));
     setTimeout(go, label ? 1500 : 900);   /* safety if animations stall */
   }, true);
 
