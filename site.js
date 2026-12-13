@@ -142,9 +142,31 @@ window.curtainDone = (() => {
   return Promise.race([arrive(), safety]).then(() => { curtain.remove(); root.classList.remove('curtain-on'); });
 })();
 
-/* Native scrolling (the Lenis smooth-scroll library was removed); in-page links
-   glide through the CSS scroll-behavior: smooth on <html>. */
-const smoothScrollTo = el => el.scrollIntoView({ behavior: 'smooth' });
+/* Smooth scrolling (Lenis). Skipped when the visitor asks for reduced motion
+   or the library did not load; everything below falls back to native scroll. */
+const lenis = (() => {
+  if (!window.Lenis || matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
+  const l = new Lenis({ lerp: 0.18, smoothWheel: true });   /* subtle: catches up with the wheel quickly */
+  const raf = t => { l.raf(t); requestAnimationFrame(raf); };
+  requestAnimationFrame(raf);
+  /* pause while the quick view (body.no-scroll) is open */
+  new MutationObserver(() => document.body.classList.contains('no-scroll') ? l.stop() : l.start())
+    .observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  /* in-page links (#project-7, Top) glide instead of jumping */
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || a.closest('.quick-view')) return;   /* the viewer's Close link is not a jump to the top */
+    const id = a.getAttribute('href').slice(1);
+    const target = id ? document.getElementById(id) : 0;
+    if (target === null) return;
+    e.preventDefault();
+    l.scrollTo(target || 0);
+    if (id) history.replaceState(null, '', '#' + id);
+  });
+  return l;
+})();
+window.lenis = lenis;
+const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ behavior: 'smooth' });
 
 (() => {
   /* Work pages: copy the first image/video (or the one marked data-hero) as a hero shown
