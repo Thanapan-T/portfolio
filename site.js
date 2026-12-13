@@ -913,7 +913,7 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
 })();
 
 /* Custom cursor: a dot that becomes the category icon over a work (hexagon =
-   Exhibition, circles = Live Visuals & Audio, square = Digital Design), with a
+   Exhibition, circles = Live Visuals & Stage, square = Design & Experiment), with a
    small label saying what a click will do. Mouse/trackpad only. */
 (() => {
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
@@ -1592,7 +1592,7 @@ window.whenReelsReady = (() => {
   cards.forEach(c => io.observe(c));
 })();
 
-/* Works page (Digital Design): a thumbnail with data-cycle steps slowly through more
+/* Works page (Design & Experiment): a thumbnail with data-cycle steps slowly through more
    pictures of its work in a random order, with hard cuts (no fade); each one is on its
    own beat so the grid keeps moving. It waits while pointed at, off screen, or until
    the next picture has loaded. */
