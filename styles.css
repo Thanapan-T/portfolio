@@ -2177,13 +2177,8 @@ body:not(.work-page) .project .info .ix-exp dd { margin: 0; font-size: .9rem; fo
 .bio-name .name-th { display: block; margin: .3em 0 0; }
 .bio.intro .bio-name .name-th { display: block; }
 
-/* address: in the footer it hangs under its arrow; on About the English line
-   sits over the Thai one, beside the pin */
-.addr-lines > span, .addr-th > span { display: block; }               /* one line per part: street / area / district / province */
-.link-list a.addr-item { align-items: flex-start; }
-.link-list a.addr-item svg { margin-top: .15em; }
-.link-list .addr-lines { line-height: 1.5; }
-.link-list .addr-th { display: block; margin-top: .5em; letter-spacing: 0; color: var(--swatch-3); }
+/* footer address: one line per part (street / area / district + province) */
+.addr-lines > span { display: block; }
 
 /* footer: Location gets a row of its own under the links, on the same grid:
    label in the name column, the address under the contact links */
