@@ -2160,3 +2160,7 @@ body:not(.work-page) .project .info .ix-exp dd { margin: 0; font-size: .9rem; fo
 .bio-name .name-th { color: var(--swatch-3); }
 .bio.intro .bio-name .name-th { display: inline-block; transform: translateY(110%); animation: bio-rise 1s cubic-bezier(.22, 1, .36, 1) var(--d, 0s) forwards; }
 @media (max-width: 600px) { .site-nav .name-th { display: none; } }
+/* Thai name sits on its own line under the English name (footer + About heading) */
+.foot-name .name-th,
+.bio-name .name-th { display: block; margin: .3em 0 0; }
+.bio.intro .bio-name .name-th { display: block; }
