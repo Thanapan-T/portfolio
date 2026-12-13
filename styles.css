@@ -2153,3 +2153,10 @@ body:not(.work-page) .project .info .ix-exp dd { margin: 0; font-size: .9rem; fo
 
 /* About, Software: a tool still being learned reads quieter than the name */
 .cap-group .learning { font-weight: 400; color: var(--swatch-4); }
+
+/* Thai name beside the English name (nav, footer, About heading) */
+.name-th { font-weight: 400; letter-spacing: 0; text-transform: none; margin-left: .6em; }
+.site-nav .name-th { opacity: .75; }
+.bio-name .name-th { color: var(--swatch-3); }
+.bio.intro .bio-name .name-th { display: inline-block; transform: translateY(110%); animation: bio-rise 1s cubic-bezier(.22, 1, .36, 1) var(--d, 0s) forwards; }
+@media (max-width: 600px) { .site-nav .name-th { display: none; } }
