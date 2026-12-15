@@ -1229,29 +1229,13 @@
   .expertise p:not(.ex-group) { margin-bottom: .25em; }
 
   /* Category icons (from Identity & resume.ai), in place of I / II / III */
-  .cat-icon { display: inline-block; width: 1.9rem; height: 1.9rem; fill: currentColor; vertical-align: -.35em; }
+  .cat-icon { display: inline-block; width: 1.9rem; height: 1.9rem; fill: currentColor; vertical-align: -.35em; object-fit: contain; }
   .expertise .ex-num .cat-icon { width: 1.5rem; height: 1.5rem; }
   /* small icon in front of each work's category label */
   .cat-icon.sm { width: 1.25em; height: 1.25em; margin-right: .55em; vertical-align: -.28em; }
 
-  /* Icon motion: the hexagon and square turn one step (60° / 90°) with
-     ease-in-out, then rest; the hand-drawn shapes are not symmetric, so the
-     steps keep going round to a full turn instead of snapping back. The
-     circle's core breathes. */
-  @media (prefers-reduced-motion: no-preference) {
-    .cat-icon { transform-origin: 50% 50%; animation: 3.2s cubic-bezier(.65, 0, .35, 1) infinite; }
-    .cat-icon.ic-hex    { animation-name: icon-turn-60; animation-duration: 19.2s; }
-    .cat-icon.ic-square { animation-name: icon-turn-90; animation-duration: 12.8s; animation-delay: .5s; }
-    .cat-icon.ic-circle { animation: none; }   /* the ring keeps its size; only the core pulses */
-    .cat-icon.ic-circle .core {
-      transform-box: fill-box; transform-origin: 50% 50%;
-      animation: icon-breathe 3.2s cubic-bezier(.65, 0, .35, 1) .25s infinite;
-    }
-  }
-  /* one 3.2s step per slice: rest 15 %, turn to 55 %, rest */
-  @keyframes icon-turn-60 { 0%, 2.5% { transform: rotate(0); } 9.167%, 19.167% { transform: rotate(60deg); } 25.833%, 35.833% { transform: rotate(120deg); } 42.5%, 52.5% { transform: rotate(180deg); } 59.167%, 69.167% { transform: rotate(240deg); } 75.833%, 85.833% { transform: rotate(300deg); } 92.5%, 100% { transform: rotate(360deg); } }
-  @keyframes icon-turn-90 { 0%, 3.75% { transform: rotate(0); } 13.75%, 28.75% { transform: rotate(90deg); } 38.75%, 53.75% { transform: rotate(180deg); } 63.75%, 78.75% { transform: rotate(270deg); } 88.75%, 100% { transform: rotate(360deg); } }
-  @keyframes icon-breathe { 0%, 100% { transform: scale(1); }  50% { transform: scale(.55); } }
+  /* Icon motion lives in the images themselves (TouchDesigner loops, media/icons/*.webp);
+     a still PNG stands in when the visitor asks for reduced motion. */
 
   /* Index: Capabilities block + "Selected Works" heading before the projects.
      Label sits in the title column; the lists start where the images do. */

@@ -927,17 +927,20 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
     illustration: ['ic-square', 'M-16.9 -16.6C-16.3 -17.3 -15.9 -17.3 -14 -17.3C-12 -17.4 -8.4 -17 -5.3 -16.9C-2.2 -16.8 1.6 -16.4 4.6 -16.5C7.7 -16.5 11.2 -16.9 13.2 -17C15.3 -17.2 16.6 -18 17.2 -17.3C17.7 -16.6 16.5 -15.1 16.5 -12.9C16.4 -10.7 16.9 -7.2 16.9 -4.2C17 -1.2 17 2.2 16.9 5.1C16.8 8.1 16.3 11.4 16.3 13.3C16.2 15.2 17.1 16.1 16.5 16.6C15.9 17.1 14.5 16.3 12.6 16.3C10.6 16.3 7.6 16.7 4.7 16.8C1.8 16.8 -1.8 16.3 -4.9 16.4C-7.9 16.4 -11.5 16.7 -13.6 16.9C-15.6 17.1 -16.5 18 -17.1 17.5C-17.7 17.1 -17.3 16.1 -17.2 14.1C-17.2 12.1 -16.9 8.8 -16.8 5.7C-16.8 2.6 -16.9 -1.4 -17 -4.5C-17.1 -7.6 -17.3 -10.7 -17.3 -12.8C-17.3 -14.8 -17.4 -15.8 -16.9 -16.6ZM-12.9 0.3C-12.9 0.2 -12.9 0.2 -12.9 0.1C-12.9 -2.6 -12.9 -6 -12.9 -8.1C-12.9 -10.2 -13.3 -11.6 -12.7 -12.4C-12.1 -13.2 -11.3 -12.9 -9.2 -13C-7.1 -13 -3.2 -12.8 -0.3 -12.7C2.7 -12.6 6.3 -12.3 8.4 -12.3C10.5 -12.4 11.8 -13.3 12.5 -12.8C13.3 -12.2 12.9 -11.2 12.9 -9C12.8 -8 12.7 -6.6 12.6 -5C12.7 -5 12.4 -4.4 12.3 -4.3C12.1 -3.9 11.7 -3.5 11.6 -3.1C11.4 -2.6 11.5 -2.3 11.7 -2C11.9 -1.6 12 -1.4 12.1 -1.3C12.2 -1 12.3 -0.7 12.4 -0.3C12.5 0.4 12.5 1 12.4 1.7C12.4 1.9 12.4 2.1 12.4 2.3C12.4 3.3 12.4 4.2 12.5 5.2C12.6 6.8 12.7 8.3 12.7 9.3C12.7 11.4 13.4 12.2 12.7 12.8C11.9 13.4 10.4 12.7 8.2 12.6C6.1 12.6 2.6 12.6 -0.3 12.5C-3.2 12.4 -7.2 12.2 -9.3 12.3C-11.4 12.3 -12.4 13.3 -12.9 12.6C-13.5 12 -12.6 10.5 -12.6 8.4C-12.6 7.6 -12.6 6.6 -12.7 5.5C-12.7 5.1 -12.6 4.8 -12.5 4.5C-12.1 3.4 -11.3 3.1 -12.1 2C-12.3 1.8 -12.4 1.7 -12.4 1.6C-12.8 1.1 -13 0.7 -12.9 0.3ZM-6.8 -6.5C-5.8 -7.7 -2.6 -6.8 -0.4 -6.8C1.9 -6.8 5.3 -7.8 6.5 -6.7C7.6 -5.5 6.4 -2 6.5 0.2C6.5 2.4 7.6 5.6 6.6 6.7C5.5 7.7 2.3 6.5 0 6.6C-2.2 6.6 -5.8 7.9 -6.9 6.9C-8.1 5.9 -6.8 2.6 -6.7 0.4C-6.7 -1.9 -7.9 -5.3 -6.8 -6.5Z'],
   };
   const tr = s => (window.tr ? window.tr(s) : s);
+  /* the animated category logos (exhibition / live / digital), relative to this script */
+  const ICON_FILE = { exhibition: 'exhibition', live: 'live', illustration: 'digital' };
+  const ICON_BASE = (document.querySelector('script[src*="site.js"]')?.src || '').replace(/site\.js.*$/, '') + 'media/icons/';
 
   const cur = document.createElement('div');
   cur.className = 'cursor';
   cur.setAttribute('aria-hidden', 'true');
   cur.dataset.notr = '';
   cur.innerHTML = '<span class="cursor-mark"><span class="cursor-dot"></span>' +
-    '<svg class="cat-icon" viewBox="-20 -20 40 40"><path fill-rule="evenodd"/></svg></span>' +
+    '<img class="cat-icon" alt=""></span>' +
     '<span class="cursor-label"></span>';
   document.body.appendChild(cur);
   document.documentElement.classList.add('has-cursor');
-  const icon = cur.querySelector('svg'), label = cur.querySelector('.cursor-label');
+  const icon = cur.querySelector('img.cat-icon'), label = cur.querySelector('.cursor-label');
 
   /* work pages: the category comes from the icon in the page heading */
   const kick = document.querySelector('.w-kicker .cat-icon');
@@ -986,8 +989,7 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
       shownCat = cat;
       if (cat) {
         icon.setAttribute('class', 'cat-icon ' + SHAPES[cat][0]);
-        const [d, core] = SHAPES[cat][1].split('|');   /* circles: ring + pulsing core */
-        icon.innerHTML = `<path fill-rule="evenodd" d="${d}"/>` + (core ? `<path class="core" d="${core}"/>` : '');
+        icon.src = ICON_BASE + ICON_FILE[cat] + (matchMedia('(prefers-reduced-motion: reduce)').matches ? '.png' : '.webp');
       }
     }
     cur.classList.toggle('is-cat', !!cat);
