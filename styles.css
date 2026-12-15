@@ -1309,12 +1309,12 @@
   .cursor.down .cursor-mark { scale: .8; }
   .cursor-mark { transition: scale .15s ease; }
   .cursor-label {
-    position: absolute; left: 22px; top: 0; transform: translate(-6px, -50%);
-    white-space: nowrap; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em;
+    position: absolute; left: 12px; top: 0; transform: translate(-6px, -50%);
+    white-space: nowrap; font-size: .55rem; text-transform: uppercase; letter-spacing: .08em;
     font-stretch: 110%; line-height: 1;
     opacity: 0; transition: opacity .25s ease, transform .35s cubic-bezier(.65, 0, .35, 1);
   }
-  .cursor.is-cat .cursor-label { left: 26px; }
+  .cursor.is-cat .cursor-label { left: 17px; }   /* just past the 24px logo */
   .cursor.is-action .cursor-label { opacity: 1; transform: translate(0, -50%); }
   /* over "{ See more }": the dot swells into a disc that inverts the text under it */
   .cursor.is-blob:not(.is-cat) .cursor-dot { scale: 6; transition: opacity .3s ease, scale .5s cubic-bezier(.22, 1, .36, 1); }
