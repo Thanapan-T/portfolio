@@ -1556,12 +1556,13 @@ window.whenReelsReady = (() => {
 })();
 
 /* Phones, index: three-up cards as rows instead of masonry columns. The first
-   picture runs full width; after it, two pictures share a row at one height when
-   that stays a useful size, otherwise (wide videos and photos) each gets the
-   full width. Shapes come from the files themselves, measured as a card nears
+   picture runs full width; after it, two pictures share a row at one height
+   (two 16:9 pictures still pair up, so long works take less scrolling); only
+   very wide ones run full width. Shapes come from the files themselves, measured as a card nears
    the screen (styles: .card.three.m-rows, --w, --nr). */
 (() => {
-  const cards = document.querySelectorAll('body:not(.work-page) .project .card.three');
+  const cards = [...document.querySelectorAll('body:not(.work-page) .project .card.three, body:not(.work-page) .project .card.two')]
+    .filter(c => c.querySelectorAll(':scope > figure').length > 2);   /* two-up cards only when they hold more than a pair (Khon) */
   if (!cards.length) return;
   const ratio = m => new Promise(res => {
     if (!m) return res(1.5);
@@ -1574,13 +1575,20 @@ window.whenReelsReady = (() => {
     im.src = src;
   });
   const lay = card => {
-    const figs = [...card.children].filter(f => f.matches('figure'));
+    const figs = [...card.querySelectorAll('figure')];   /* Khon's small strip included (styles: display: contents) */
     const media = figs.map(f => f.querySelector('.thumb img, .thumb video'));
     Promise.all(media.map(ratio)).then(rs => {
+      /* a very tall picture (RamaDub's portrait) would fill a whole phone screen:
+         it takes the crop it has on desktop (--r), or 4:5 */
+      media.forEach((m, k) => {
+        if (!m || rs[k] >= .8) return;
+        const r = (m.style.getPropertyValue('--r') || '').split('/').map(Number);
+        rs[k] = r.length === 2 && r[0] && r[1] ? r[0] / r[1] : .8;
+      });
       media.forEach((m, k) => m && m.style.setProperty('--nr', rs[k]));
       let i = 1;
       while (i < figs.length) {
-        if (i + 1 < figs.length && rs[i] + rs[i + 1] <= 3.2) {
+        if (i + 1 < figs.length && rs[i] + rs[i + 1] <= 3.6) {   /* two 16:9 pictures share a row: long works stay short */
           const s = rs[i] + rs[i + 1];
           figs[i].style.setProperty('--w', `calc((100% - 8px) * ${rs[i] / s})`);
           figs[i + 1].style.setProperty('--w', `calc((100% - 8px) * ${rs[i + 1] / s})`);
