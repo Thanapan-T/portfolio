@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,300..700;1,100..125,300..700&family=Noto+Sans+Thai:wght@400;600&display=block" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261215b">
+<link rel="stylesheet" href="styles.css?v=20261215c">
 <script>try{var g=sessionStorage.getItem("grain");if(g)document.documentElement.style.setProperty("--grain","url("+g+")")}catch(e){}try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&(sessionStorage.getItem("curtain")||!sessionStorage.getItem("introSeen")||(performance.getEntriesByType("navigation")[0]||{}).type==="reload")){var d=document.documentElement;d.classList.add("curtain-on");var l=sessionStorage.getItem("curtain");if(l&&l!=="-")d.setAttribute("data-curtain","{"+l+"}")}}catch(e){}</script>
 </head>
 <body>
@@ -245,8 +245,10 @@
         <figure><a class="thumb" href="work/17.html"><video data-autoplay muted loop playsinline preload="none" poster="media/17/v9.jpg" src="media/17/v9.mp4"></video></a><figcaption class="caption">Battle scene — <button class="sound-btn" type="button">Sound on</button></figcaption></figure>
         <figure><a class="thumb" href="work/17.html"><video data-autoplay muted loop playsinline preload="none" poster="media/17/v2.jpg" src="media/17/v2.mp4"></video></a><figcaption class="caption">Palace scene — <button class="sound-btn" type="button">Sound on</button></figcaption></figure>
         <figure><a class="thumb" href="work/17.html"><img src="media/17/04-raw.jpg" alt="Two Khon performers fighting in front of a fiery projected backdrop" loading="lazy" style="--r:16/9"></a><figcaption class="caption">Fire scene</figcaption></figure>
-        <figure><a class="thumb" href="work/17.html"><video data-autoplay muted loop playsinline preload="none" poster="media/17/v1.jpg" src="media/17/v1.mp4"></video></a><figcaption class="caption">Floor test</figcaption></figure>
-        <figure><a class="thumb" href="work/17.html"><img src="media/17/tag-cad.jpg" alt="3D model of the UWB tag enclosure" loading="lazy"></a><figcaption class="caption">Tag enclosure</figcaption></figure>
+        <div class="full mini-pair">   <!-- two smaller pictures, together one tile wide, equal heights -->
+          <figure style="--ar:1.7778"><a class="thumb" href="work/17.html"><video data-autoplay muted loop playsinline preload="none" poster="media/17/v1.jpg" src="media/17/v1.mp4"></video></a><figcaption class="caption">Floor test</figcaption></figure>
+          <figure style="--ar:1.2857"><a class="thumb" href="work/17.html"><img src="media/17/tag-cad.jpg" alt="3D model of the UWB tag enclosure" loading="lazy"></a><figcaption class="caption">Tag enclosure</figcaption></figure>
+        </div>
       </div>
     </div>
   </div>
