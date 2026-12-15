@@ -235,10 +235,11 @@
   .card.three { grid-template-columns: repeat(3, 1fr); }
   .card figure { margin: 0; }
   .card .full { grid-column: 1 / -1; }   /* spans the whole card (wide video) */
-  /* a pair of smaller pictures: together one tile wide, side by side at one height
-     (each figure grows by its own ratio, set as --ar on the figure) */
-  .card .mini-pair { display: flex; gap: .5rem; width: calc(50% - .25rem); align-items: flex-start; }
-  .card .mini-pair > figure { flex: var(--ar, 1) 1 0; min-width: 0; }
+  /* a strip of smaller pictures, all at one height: each group and each figure
+     grows by its own width:height ratio (--ar); --gaps = the gaps inside a group */
+  .card .mini-row { display: flex; gap: .5rem; align-items: flex-start; }
+  .card .mini-group { display: flex; gap: .5rem; align-items: flex-start; flex: var(--ar, 1) 1 var(--gaps, 0px); min-width: 0; }
+  .card .mini-group > figure { flex: var(--ar, 1) 1 0; min-width: 0; }
   .card .thumb { display: block; overflow: hidden; background: #0c0c0d; }
   .card .thumb:hover { opacity: 1; }
   .card .thumb img,
@@ -1482,7 +1483,8 @@ html.curtain-on[data-curtain]::after {
   body:not(.work-page) .card.three > figure:first-child { column-span: all; }
   /* two-picture cards: both full width, so every project's lead pictures are the same size */
   body:not(.work-page) .card.two { grid-template-columns: 1fr; }
-  body:not(.work-page) .card .mini-pair { width: 100%; }   /* phones: the pair spans the screen */
+  body:not(.work-page) .card .mini-row { flex-direction: column; gap: 8px; }   /* phones: pair, then trio, each across the screen */
+  body:not(.work-page) .card .mini-group { width: 100%; flex: none; }
   body:not(.work-page) .card .caption {
     margin-top: 3px; font-size: 9px; letter-spacing: .08em; color: var(--swatch-5);
   }
@@ -1994,6 +1996,7 @@ html:not([lang="th"]) .work-page #work .proc-text > .l-th { display: none; }
 @media (max-width: 900px) {
   .work-page #work .grid.proc-grid { display: grid !important; grid-template-columns: 1fr 1fr; gap: 6px; }
   .work-page #work .grid.proc-grid > figure { width: auto !important; }
+  .work-page #work .grid.proc-grid.trio { grid-template-columns: repeat(3, 1fr); }
 }
 
 /* Index landing without lists (.no-lists): the categories are showreels only;
