@@ -1546,7 +1546,7 @@ window.whenReelsReady = (() => {
   addEventListener('scroll', () => { if (pending && scrollY <= 4) { pending = false; ease(); } }, { passive: true });
 })();
 
-/* Index: live Bangkok time under the location (.who-clock) */
+/* Index: live Thai time (Asia/Bangkok time zone) under the location (.who-clock) */
 (() => {
   const el = document.querySelector('.who-clock');
   if (!el) return;
