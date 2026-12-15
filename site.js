@@ -1575,7 +1575,7 @@ window.whenReelsReady = (() => {
     im.src = src;
   });
   const lay = card => {
-    const figs = [...card.querySelectorAll('figure')];   /* Khon's small strip included (styles: display: contents) */
+    const figs = [...card.children].filter(f => f.matches('figure'));   /* Khon's process strip keeps its own smaller rows (styles) */
     const media = figs.map(f => f.querySelector('.thumb img, .thumb video'));
     Promise.all(media.map(ratio)).then(rs => {
       /* a very tall picture (RamaDub's portrait) would fill a whole phone screen:
@@ -1586,7 +1586,7 @@ window.whenReelsReady = (() => {
         rs[k] = r.length === 2 && r[0] && r[1] ? r[0] / r[1] : .8;
       });
       media.forEach((m, k) => m && m.style.setProperty('--nr', rs[k]));
-      let i = 1;
+      let i = card.classList.contains('two') && !figs[0].matches('.full') ? 0 : 1;   /* a two-up card pairs from the first picture unless that one leads full width */
       while (i < figs.length) {
         if (i + 1 < figs.length && rs[i] + rs[i + 1] <= 3.6) {   /* two 16:9 pictures share a row: long works stay short */
           const s = rs[i] + rs[i + 1];

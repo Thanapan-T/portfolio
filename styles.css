@@ -2115,8 +2115,13 @@ body:not(.work-page) .project .info .ix-exp dd { margin: 0; font-size: .9rem; fo
 @media (max-width: 900px) {
   body:not(.work-page) .project .card.m-rows { display: flex; flex-wrap: wrap; gap: 0 8px; column-count: auto; }
   body:not(.work-page) .project .card.m-rows figure { width: var(--w, 100%); margin: 0 0 8px; flex: none; }
-  body:not(.work-page) .project .card.m-rows .mini-row,
-  body:not(.work-page) .project .card.m-rows .mini-group { display: contents; }   /* Khon's strip joins the rows */
+  /* Khon's process strip: smaller than the show pictures above it, one row at one
+     height (4.2857 = the four pictures' ratios added up; 24px = their three gaps) */
+  body:not(.work-page) .project .card.m-rows .mini-row { display: flex; flex-wrap: wrap; gap: 0 8px; width: 100%; }
+  body:not(.work-page) .project .card.m-rows .mini-group { display: contents; }
+  body:not(.work-page) .project .card.m-rows .mini-row figure { width: calc((100% - 24px) * var(--ar) / 4.2857); }
+  body:not(.work-page) .project .card.m-rows .mini-row .thumb img,
+  body:not(.work-page) .project .card.m-rows .mini-row .thumb video { aspect-ratio: var(--ar) !important; }
   body:not(.work-page) .project .card.m-rows .thumb img,
   body:not(.work-page) .project .card.m-rows .thumb video { aspect-ratio: var(--nr) !important; width: 100%; height: auto; }
 }
@@ -2188,4 +2193,12 @@ body:not(.work-page) .project .info .ix-exp dd { margin: 0; font-size: .9rem; fo
 @media (max-width: 900px) {
   .foot-loc { grid-template-columns: 1fr; row-gap: .9rem; }
   .foot-loc > * { grid-column: 1 / -1; }
+}
+
+/* A minor gallery (MUQUE's poster exploration): small thumbnails, never bigger than the outcome */
+.work-page #work .grid.minor { gap: 0 6px; }
+.work-page #work .grid.minor > figure { margin: 0 0 6px; }
+@media (max-width: 900px) {
+  .work-page #work .grid.minor:not(.video-grid) > figure { width: calc((100% - 24px) / 5) !important; margin: 0 0 6px; }
+  .work-page #work .grid.minor:not(.video-grid) { gap: 0 6px; }
 }
