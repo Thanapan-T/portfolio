@@ -1483,7 +1483,7 @@ html.curtain-on[data-curtain]::after {
   body:not(.work-page) .card.three > figure:first-child { column-span: all; }
   /* two-picture cards: both full width, so every project's lead pictures are the same size */
   body:not(.work-page) .card.two { grid-template-columns: 1fr; }
-  body:not(.work-page) .card .mini-row { flex-direction: column; gap: 8px; }   /* phones: pair, then trio, each across the screen */
+  body:not(.work-page) .card .mini-row { width: 100% !important; }   /* phones, before site.js lays the card out in rows */
   body:not(.work-page) .card .mini-group { width: 100%; flex: none; }
   body:not(.work-page) .card .caption {
     margin-top: 3px; font-size: 9px; letter-spacing: .08em; color: var(--swatch-5);
@@ -2115,11 +2115,11 @@ body:not(.work-page) .project .info .ix-exp dd { margin: 0; font-size: .9rem; fo
 @media (max-width: 900px) {
   body:not(.work-page) .project .card.m-rows { display: flex; flex-wrap: wrap; gap: 0 8px; column-count: auto; }
   body:not(.work-page) .project .card.m-rows figure { width: var(--w, 100%); margin: 0 0 8px; flex: none; }
-  /* Khon's process strip: smaller than the show pictures above it, one row at one
-     height (4.2857 = the four pictures' ratios added up; 24px = their three gaps) */
-  body:not(.work-page) .project .card.m-rows .mini-row { display: flex; flex-wrap: wrap; gap: 0 8px; width: 100%; }
+  /* Khon's process pair: lower than the show pictures above it (about 2/3 of the
+     screen wide, left-aligned); 3.6 sets that height from the pair's ratios */
+  body:not(.work-page) .project .card.m-rows .mini-row { display: flex; flex-direction: row; flex-wrap: wrap; gap: 0 8px; width: 100% !important; }
   body:not(.work-page) .project .card.m-rows .mini-group { display: contents; }
-  body:not(.work-page) .project .card.m-rows .mini-row figure { width: calc((100% - 24px) * var(--ar) / 4.2857); }
+  body:not(.work-page) .project .card.m-rows .mini-row figure { width: calc((100% - 8px) * var(--ar) / 3.6); }
   body:not(.work-page) .project .card.m-rows .mini-row .thumb img,
   body:not(.work-page) .project .card.m-rows .mini-row .thumb video { aspect-ratio: var(--ar) !important; }
   body:not(.work-page) .project .card.m-rows .thumb img,
