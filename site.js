@@ -218,7 +218,7 @@ const smoothScrollTo = el => lenis ? lenis.scrollTo(el) : el.scrollIntoView({ be
       const a = rest[i], b = rest[i + 1];
       Promise.all([ratio(a), ratio(b)]).then(([ra, rb]) => {
         /* side by side they would be too short (wide videos and renders): one per row on phones */
-        if (ra + rb > 3.2) { a.classList.add('m-solo'); b.classList.add('m-solo'); return; }
+        if (ra + rb > (+g.dataset.pairMax || 3.2)) {   /* a grid can allow wider pairs (data-pair-max): small process rows */ a.classList.add('m-solo'); b.classList.add('m-solo'); return; }
         a.style.setProperty('--w', `calc((100% - 8px) * ${ra / (ra + rb)})`);
         b.style.setProperty('--w', `calc((100% - 8px) * ${rb / (ra + rb)})`);
       });
